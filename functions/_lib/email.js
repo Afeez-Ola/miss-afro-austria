@@ -17,7 +17,8 @@ export async function queueEmail(env, { to, subject, body, kind = 'notification'
     .bind(id, to, subject, body, kind, createdAt)
     .run();
 
-  if (!env.RESEND_API_KEY) {
+  const sender = env.EMAIL_FROM?.trim();
+  if (!env.RESEND_API_KEY || !sender) {
     return { id, status: 'queued' };
   }
 
@@ -29,7 +30,7 @@ export async function queueEmail(env, { to, subject, body, kind = 'notification'
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: env.EMAIL_FROM || 'Miss Afro Austria <onboarding@resend.dev>',
+        from: sender,
         to: [to],
         subject,
         text: body,

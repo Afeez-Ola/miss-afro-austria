@@ -10,7 +10,7 @@ import CampaignGallery from '../components/CampaignGallery.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Ornament from '../components/Ornament.astro';
-import heroPortrait from '../assets/hero-portrait.jpg';
+import heroPortrait from '../assets/hero-portrait.webp';
 import aboutPortrait from '../assets/archive-portrait.webp';
 import ArchivePortraitCredit from '../components/ArchivePortraitCredit.astro';
 import { benefits, eligibility, faqs, site } from '../data/site.js';
@@ -87,8 +87,8 @@ const description =
             <Image
               class="hero__image"
               src={heroPortrait}
-              alt="A crowned contestant wearing a Miss Afro Austria sash and a gold embellished gown"
-              widths={[360, 480, 636]}
+              alt="Campaign portrait of a smiling woman wearing a crystal crown and gold evening gown"
+              widths={[360, 480, 640, 800, 1024]}
               sizes="(max-width: 960px) 80vw, 30rem"
               format="webp"
               quality={88}
