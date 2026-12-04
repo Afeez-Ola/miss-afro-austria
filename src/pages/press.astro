@@ -5,7 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/content.css';
 import heroPortrait from '../assets/hero-portrait.jpg';
-import aboutPortrait from '../assets/about-portrait.jpg';
+import aboutPortrait from '../assets/archive-portrait.webp';
+import ArchivePortraitCredit from '../components/ArchivePortraitCredit.astro';
 import posterApply from '../assets/poster-apply.jpg';
 import posterStory from '../assets/poster-story.jpg';
 import { site } from '../data/site.js';
@@ -122,8 +123,8 @@ const description =
           <figcaption>Campaign Portrait I · Vienna 2027</figcaption>
         </figure>
         <figure class="press-photo">
-          <Image src={aboutPortrait} alt="Crowned contestant in kente cloth" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
-          <figcaption>Heritage & Kente · Vienna 2027</figcaption>
+          <Image src={aboutPortrait} alt="Prissy Gomes wearing her Miss Afrique 2021 crown and sash" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption><ArchivePortraitCredit /></figcaption>
         </figure>
         <figure class="press-photo">
           <Image src={posterApply} alt="Applications open campaign poster" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />

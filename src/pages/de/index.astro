@@ -11,7 +11,8 @@ import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Ornament from '../../components/Ornament.astro';
 import heroPortrait from '../../assets/hero-portrait.jpg';
-import aboutPortrait from '../../assets/about-portrait.jpg';
+import aboutPortrait from '../../assets/archive-portrait.webp';
+import ArchivePortraitCredit from '../../components/ArchivePortraitCredit.astro';
 import { benefitsDe, eligibilityDe, faqsDe, siteDe } from '../../data/site-de.js';
 
 const homeFaqs = faqsDe.slice(0, 6);
@@ -143,14 +144,14 @@ const description =
         <div class="story__portrait">
           <Image
             src={aboutPortrait}
-            alt="Porträt einer gekrönten Teilnehmerin in Kente-Stoff für Miss Afro Austria 2027"
+            alt="Prissy Gomes trägt die Krone und Schärpe von Miss Afrique 2021"
             widths={[300, 430, 536]}
             sizes="(max-width: 960px) 60vw, 22rem"
             format="webp"
             quality={84}
             loading="lazy"
           />
-          <span class="story__portrait-caption">Kampagne 2027 · Iroko Events International</span>
+          <span class="story__portrait-caption"><ArchivePortraitCredit lang="de" /></span>
         </div>
 
         <div class="story__years">

@@ -5,7 +5,8 @@ import PageHero from '../components/PageHero.astro';
 import Pillars from '../components/Pillars.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import aboutPortrait from '../assets/about-portrait.jpg';
+import aboutPortrait from '../assets/archive-portrait.webp';
+import ArchivePortraitCredit from '../components/ArchivePortraitCredit.astro';
 import { site } from '../data/site.js';
 
 const description =
@@ -37,17 +38,14 @@ const description =
         <figure class="about-story__portrait">
           <Image
             src={aboutPortrait}
-            alt="A crowned woman in kente cloth, photographed for the Miss Afro Austria 2027 campaign"
+            alt="Prissy Gomes wearing her Miss Afrique 2021 crown and sash"
             widths={[360, 536, 760]}
             sizes="(max-width: 960px) 90vw, 34vw"
             format="webp"
             quality={86}
             loading="lazy"
           />
-          <figcaption class="about-story__caption">
-            <span>The 2027 campaign</span>
-            <span>Vienna, Austria</span>
-          </figcaption>
+          <figcaption class="about-story__caption"><ArchivePortraitCredit /></figcaption>
         </figure>
         <p class="about-story__mark">
           “Carrying the torch of excellence.”

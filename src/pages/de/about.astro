@@ -5,7 +5,8 @@ import PageHero from '../../components/PageHero.astro';
 import Pillars from '../../components/Pillars.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
-import aboutPortrait from '../../assets/about-portrait.jpg';
+import aboutPortrait from '../../assets/archive-portrait.webp';
+import ArchivePortraitCredit from '../../components/ArchivePortraitCredit.astro';
 import { siteDe } from '../../data/site-de.js';
 
 const description =
@@ -34,17 +35,14 @@ const description =
         <figure class="about-story__portrait">
           <Image
             src={aboutPortrait}
-            alt="Gekrönte Teilnehmerin in Kente-Stoff für Miss Afro Austria 2027"
+            alt="Prissy Gomes trägt die Krone und Schärpe von Miss Afrique 2021"
             widths={[360, 536, 760]}
             sizes="(max-width: 960px) 90vw, 34vw"
             format="webp"
             quality={86}
             loading="lazy"
           />
-          <figcaption class="about-story__caption">
-            <span>Kampagne 2027</span>
-            <span>Wien, Österreich</span>
-          </figcaption>
+          <figcaption class="about-story__caption"><ArchivePortraitCredit lang="de" /></figcaption>
         </figure>
         <p class="about-story__mark">„Die Fackel der Exzellenz weitertragen.“</p>
       </div>

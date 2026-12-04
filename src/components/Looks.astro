@@ -1,9 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import africanAttire from '../assets/look-1.webp';
+import casualWear from '../assets/look-2.webp';
+import swimwear from '../assets/look-3.webp';
+import eveningGown from '../assets/look-4.webp';
 import { looks } from '../data/site.js';
 import { looksDe } from '../data/site-de.js';
 
 const { lang = 'en' } = Astro.props;
 const isDe = lang === 'de';
+const images = [africanAttire, casualWear, swimwear, eveningGown];
 const items = isDe ? looksDe : looks;
 ---
 
@@ -29,10 +35,10 @@ const items = isDe ? looksDe : looks;
 
     <div class="looks__grid" data-reveal>
       {
-        items.map((look) => (
-          <article class:list={['look', look.theme]}>
+        items.map((look, index) => (
+          <article class="look">
+            <Image class="look__image" src={images[index]} alt="" loading="lazy" decoding="async" />
             <div class="look__content">
-              <span class="look__no">{look.no}</span>
               <h3 class="look__title">{look.title}</h3>
               <p class="look__copy">{look.copy}</p>
             </div>
