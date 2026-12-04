@@ -1,31 +1,40 @@
 ---
 import { site } from '../data/site.js';
+import { siteDe } from '../data/site-de.js';
+
+const { lang = 'en' } = Astro.props;
+const isDe = lang === 'de';
+const activeSite = isDe ? siteDe : site;
 ---
 
 <div
   class="countdown"
   data-countdown
-  data-deadline={site.deadlineISO}
+  data-deadline={activeSite.deadlineISO}
   role="timer"
-  aria-label={`Time remaining to apply. Applications close ${site.deadlineLabel}.`}
+  aria-label={
+    isDe
+      ? `Verbleibende Zeit bis zum Bewerbungsschluss am ${activeSite.deadlineLabel}.`
+      : `Time remaining to apply. Applications close ${activeSite.deadlineLabel}.`
+  }
 >
   <div class="countdown__cell">
     <span class="countdown__num" data-days>00</span>
-    <span class="countdown__unit">Days</span>
+    <span class="countdown__unit">{isDe ? 'Tage' : 'Days'}</span>
   </div>
   <span class="countdown__sep" aria-hidden="true"></span>
   <div class="countdown__cell">
     <span class="countdown__num" data-hours>00</span>
-    <span class="countdown__unit">Hours</span>
+    <span class="countdown__unit">{isDe ? 'Std' : 'Hours'}</span>
   </div>
   <span class="countdown__sep" aria-hidden="true"></span>
   <div class="countdown__cell">
     <span class="countdown__num" data-minutes>00</span>
-    <span class="countdown__unit">Mins</span>
+    <span class="countdown__unit">{isDe ? 'Min' : 'Mins'}</span>
   </div>
   <span class="countdown__sep" aria-hidden="true"></span>
   <div class="countdown__cell">
     <span class="countdown__num" data-seconds>00</span>
-    <span class="countdown__unit">Secs</span>
+    <span class="countdown__unit">{isDe ? 'Sek' : 'Secs'}</span>
   </div>
 </div>

@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/content.css';
+import { site } from '../data/site.js';
+
+const description =
+  'The Miss Afro Austria 2027 journal — announcements, contestant stories, partner news and the road to the Vienna finale.';
+---
+
+<BaseLayout title={`Journal — ${site.name}`} description={description}>
+  <PageHero
+    kicker="The journal"
+    title="Notes from the<br /><em>2027 season.</em>"
+    lede="Announcements, contestant introductions, partner stories and the road to the Vienna finale — written as the season unfolds."
+    breadcrumb="Journal"
+    asideLabel="The latest"
+    asideValue="Stories from the season"
+    asideItems={[
+      'Announcements from the team',
+      'Contestant introductions',
+      'Partner and community stories',
+      'The road to the grand finale',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container">
+      <div data-news-list>
+        <div class="content-head">
+          <div>
+            <p class="kicker">Latest stories</p>
+            <h2 class="display" style="font-size: clamp(1.9rem, 3.4vw, 2.8rem);">
+              From the <em>journal.</em>
+            </h2>
+          </div>
+          <div class="cast-filters">
+            <label class="sr-only" for="news-category">Filter by category</label>
+            <select id="news-category" data-news-category>
+              <option value="">All categories</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="content-loading" data-news-loading>Loading the journal…</p>
+        <div class="journal-grid" data-news-grid></div>
+
+        <div class="empty-state" data-news-empty hidden>
+          <p class="kicker" style="justify-content: center;">The journal</p>
+          <h2 class="empty-state__title">The next chapter is being written.</h2>
+          <p class="empty-state__copy">
+            The 2027 season is just beginning. Applications are open, and the first stories
+            will be published here.
+          </p>
+          <div class="empty-state__actions">
+            <a class="btn btn--gold" href="/apply/">
+              Apply for 2027
+              <Icon name="arrowRight" size={15} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <article class="journal-article" data-news-article hidden>
+        <a class="journal-back" href="/news/" data-news-back>← All stories</a>
+        <p class="journal-article__meta" data-article-meta></p>
+        <h2 class="journal-article__title" data-article-title></h2>
+        <div class="journal-article__image" data-article-image hidden></div>
+        <div class="journal-article__body" data-article-body></div>
+        <div class="journal-article__foot">
+          <p class="small muted">Follow the 2027 season — applications close {site.deadlineLabel}.</p>
+          <div class="portal-actions" style="margin-top: 1rem;">
+            <a class="btn btn--gold" href="/apply/">
+              Apply for 2027
+              <Icon name="arrowRight" size={15} />
+            </a>
+            <a class="btn btn--ink" href="/contestants/">Meet the contestants</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  import { initJournal } from '../scripts/public-content.js';
+  initJournal();
+</script>

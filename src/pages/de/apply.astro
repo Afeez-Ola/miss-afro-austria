@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { eligibilityDe, faqsDe, siteDe } from '../../data/site-de.js';
+
+const applyFaqs = faqsDe.slice(0, 5);
+const description =
+  'Bewerben Sie sich für Miss Afro Austria 2027 über das offizielle Portal. Offen für Frauen (18–25) afrikanischer Herkunft mit Wohnsitz oder Teilnahmeberechtigung in Österreich.';
+---
+
+<BaseLayout title={`Bewerbung — ${siteDe.name}`} description={description} lang="de" alternateHref="/apply/">
+  <PageHero
+    lang="de"
+    kicker="Bewerbung · Saison 2027"
+    title="Nimm deinen <em>Platz ein.</em>"
+    lede="Die Bewerbung für Miss Afro Austria 2027 ist offen. Bring deine Herkunft, deine Geschichte und deine Ambition mit — den Rest erarbeiten wir gemeinsam."
+    breadcrumb="Bewerben"
+    asideLabel="Bewerbungsschluss"
+    asideValue={siteDe.deadlineLabel}
+    asideItems={[
+      'Alter 18–25 Jahre',
+      'Frauen afrikanischer Herkunft',
+      'Wohnsitz oder Teilnahmerecht in Österreich',
+      'Finale: Wien, Sommer 2027',
+    ]}
+  />
+
+  <section class="section section--paper" id="start">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">Das Bewerberinnen-Portal</p>
+        <h2 class="display">Sicher & einfach <em>bewerben.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          Deine Bewerbung läuft direkt über unser geschütztes Portal: Konto erstellen, Entwurf
+          automatisch speichern, zwei Fotos hochladen und den Status jederzeit einsehen.
+        </p>
+        <ol class="partner-list" style="margin-top: 1.8rem;">
+          <li><strong>Über dich</strong> — Kontaktdaten, Stadt, Herkunft und Aufenthaltsstatus.</li>
+          <li><strong>Deine Geschichte</strong> — persönliches Statement (200–300 Wörter) & Casting-Stadt.</li>
+          <li><strong>Fotos</strong> — ein Porträt- und ein Ganzkörperfoto sicher hochladen.</li>
+          <li><strong>Prüfen & absenden</strong> — Angaben kontrollieren und direkt einreichen.</li>
+        </ol>
+      </div>
+
+      <aside class="eligibility-card" data-reveal data-reveal-delay="100">
+        <p class="eligibility-card__kicker">Jetzt starten</p>
+        <h2 class="eligibility-card__title">Dein nächstes Kapitel.</h2>
+        <p class="eligibility-card__deadline">
+          <Icon name="calendar" size={15} />
+          Frist: {siteDe.deadlineLabel}
+        </p>
+        <ul class="checklist">
+          {eligibilityDe.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <div data-guest-cta>
+          <a class="btn btn--gold btn--wide" href="/portal/register/" style="margin-top: 1.6rem;">
+            Bewerberinnen-Konto erstellen
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost btn--wide" href="/portal/login/" style="margin-top: 0.6rem;">
+            Bereits registriert? Anmelden
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+
+        <div data-user-cta hidden>
+          <a class="btn btn--gold btn--wide" href="/portal/apply/" style="margin-top: 1.6rem;">
+            Bewerbung fortsetzen
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost btn--wide" href="/portal/" style="margin-top: 0.6rem;">
+            Zum Dashboard
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+
+        <p class="eligibility-card__fine" style="margin-top: 1.2rem;">
+          Die Bewerbung ist kostenlos. Offizielle Kanäle: diese Website, {siteDe.email} und {siteDe.phone}.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <Faq lang="de" items={applyFaqs} title="Vor dem Absenden." kicker="Fragen zur Bewerbung" />
+</BaseLayout>
+
+<script>
+  import { api } from '../../scripts/api.js';
+  api('/api/auth/me')
+    .then(() => {
+      document.querySelectorAll('[data-guest-cta]').forEach((el) => {
+        if (el instanceof HTMLElement) el.hidden = true;
+      });
+      document.querySelectorAll('[data-user-cta]').forEach((el) => {
+        if (el instanceof HTMLElement) el.hidden = false;
+      });
+    })
+    .catch(() => {});
+</script>

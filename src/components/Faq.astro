@@ -1,31 +1,45 @@
 ---
 import { faqs, site } from '../data/site.js';
+import { faqsDe } from '../data/site-de.js';
 
 const {
-  items = faqs,
+  lang = 'en',
+  items,
   limit,
-  title = 'Questions, answered.',
-  kicker = 'Before you apply',
-  lede = 'The details that matter most — eligibility, the application, the season and the stage.',
+  title,
+  kicker,
+  lede,
   id = 'faq',
   showContact = true,
 } = Astro.props;
 
-const list = (limit ? items.slice(0, limit) : items) as Array<{ q: string; a: string }>;
+const isDe = lang === 'de';
+const resolvedItems = items || (isDe ? faqsDe : faqs);
+const resolvedTitle = title || (isDe ? 'Fragen & Antworten.' : 'Questions, answered.');
+const resolvedKicker = kicker || (isDe ? 'Vor der Bewerbung' : 'Before you apply');
+const resolvedLede =
+  lede ||
+  (isDe
+    ? 'Die wichtigsten Details im Überblick — Teilnahmebedingungen, Bewerbung, Saison und Finale.'
+    : 'The details that matter most — eligibility, the application, the season and the stage.');
+
+const list = (limit ? resolvedItems.slice(0, limit) : resolvedItems) as Array<{ q: string; a: string }>;
 ---
 
 <section class="section faq" id={id}>
   <div class="container faq__grid">
     <div class="faq__intro" data-reveal>
-      <p class="kicker">{kicker}</p>
-      <h2 class="display">{title}</h2>
-      <p class="lede">{lede}</p>
+      <p class="kicker">{resolvedKicker}</p>
+      <h2 class="display">{resolvedTitle}</h2>
+      <p class="lede">{resolvedLede}</p>
       {
         showContact && (
           <p class="faq__contact">
-            Still wondering? Write to <a href={`mailto:${site.email}`}>{site.email}</a> or
-            message <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-            A member of the team will reply.
+            {isDe ? 'Noch Fragen? Schreiben Sie an ' : 'Still wondering? Write to '}
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {isDe ? ' oder per ' : ' or message '}
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+            {isDe ? ' Unser Team antwortet persönlich.' : ' A member of the team will reply.'}
           </p>
         )
       }

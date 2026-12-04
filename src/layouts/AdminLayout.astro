@@ -8,6 +8,10 @@ const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const links = [
   { label: 'Overview', href: '/admin/', key: '/admin' },
   { label: 'Applications', href: '/admin/applications/', key: '/admin/applications' },
+  { label: 'Contestants', href: '/admin/contestants/', key: '/admin/contestants' },
+  { label: 'Journal', href: '/admin/news/', key: '/admin/news' },
+  { label: 'Enquiries', href: '/admin/enquiries/', key: '/admin/enquiries' },
+  { label: 'Newsletter', href: '/admin/newsletter/', key: '/admin/newsletter' },
   { label: 'Emails', href: '/admin/emails/', key: '/admin/emails' },
 ];
 ---
@@ -42,7 +46,7 @@ const links = [
             links.map((link) => (
               <a href={link.href} aria-current={path === link.key ? 'page' : undefined}>
                 {link.label}
-                <span>↗</span>
+                <span>→</span>
               </a>
             ))
           }

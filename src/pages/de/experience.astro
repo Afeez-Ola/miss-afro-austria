@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Roadmap from '../../components/Roadmap.astro';
+import Looks from '../../components/Looks.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { requirementsDe, siteDe } from '../../data/site-de.js';
+
+const description =
+  'Das Erlebnis Miss Afro Austria 2027: regionale Castings, Leadership-Bootcamp, vier Looks und das große Galafinale in Wien.';
+---
+
+<BaseLayout title={`Das Erlebnis 2027 — ${siteDe.name}`} description={description} lang="de" alternateHref="/experience/">
+  <PageHero
+    lang="de"
+    kicker="Das Erlebnis 2027"
+    title="Mehr als ein <em>Pageant.</em>"
+    lede="Regionale Castings, ein Leadership-Bootcamp und ein Finale in Wien. Miss Afro Austria 2027 ist eine ganze Saison für Vorbereitung, Sichtbarkeit und Wirkung."
+    breadcrumb="Erlebnis"
+    asideLabel="Die Saison"
+    asideValue="Vier Phasen, eine Krone"
+    asideItems={[
+      `Bewerbungsschluss: ${siteDe.deadlineLabel}`,
+      'Regionale Castings im Q1 2027',
+      'Leadership-Bootcamp im Frühling',
+      'Galafinale in Wien, Sommer 2027',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container partner-split">
+      <div data-reveal>
+        <p class="kicker">Die Auswahl</p>
+        <h2 class="display">Worauf die Jury <em>achtet.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          Wir suchen kein einzelnes Schönheitsideal, sondern Persönlichkeiten mit Präsenz,
+          Haltung und einer Geschichte, die bewegt.
+        </p>
+        <ol class="partner-list" style="margin-top: 2rem;">
+          <li>Präsenz und Ausstrahlung — auf der Bühne und im persönlichen Gespräch.</li>
+          <li>Kulturelles Storytelling — echte Verbundenheit mit Herkunft und Community.</li>
+          <li>Kommunikation — Klarheit, Wärme und Selbstvertrauen.</li>
+          <li>Leadership-Potenzial — Initiative, Neugier und Lernbereitschaft.</li>
+          <li>Purpose — ein gesellschaftliches Projekt, das über die Krone hinaus wirkt.</li>
+        </ol>
+      </div>
+
+      <aside class="eligibility-card" data-reveal data-reveal-delay="100">
+        <p class="eligibility-card__kicker">Was du brauchst</p>
+        <h2 class="eligibility-card__title">Deine Bewerbung in 5 Schritten.</h2>
+        <p class="eligibility-card__deadline">
+          <Icon name="calendar" size={15} />
+          Frist: {siteDe.deadlineLabel}
+        </p>
+        <ul class="checklist">
+          {requirementsDe.map((item) => <li>{item.title} — {item.copy}</li>)}
+        </ul>
+        <a class="btn btn--gold btn--wide" href={siteDe.applyPath}>
+          Zur Bewerbung
+          <Icon name="arrowRight" size={15} />
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <Roadmap lang="de" />
+  <Looks lang="de" />
+  <CtaBand lang="de" />
+</BaseLayout>

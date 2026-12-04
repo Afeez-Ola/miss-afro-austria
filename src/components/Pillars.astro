@@ -1,24 +1,36 @@
 ---
 import Icon from './Icon.astro';
 import { pillars } from '../data/site.js';
+import { pillarsDe } from '../data/site-de.js';
+
+const { lang = 'en' } = Astro.props;
+const isDe = lang === 'de';
+const items = isDe ? pillarsDe : pillars;
 ---
 
 <section class="section pillars" id="pillars">
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <p class="kicker kicker--light">The three pillars of 2027</p>
-        <h2 class="display">More than a crown.<br /><em>A calling.</em></h2>
+        <p class="kicker kicker--light">{isDe ? 'Die drei Säulen von 2027' : 'The three pillars of 2027'}</p>
+        {isDe ? (
+          <h2 class="display">Mehr als eine Krone.<br /><em>Eine Berufung.</em></h2>
+        ) : (
+          <h2 class="display">More than a crown.<br /><em>A calling.</em></h2>
+        )}
       </div>
       <p class="section-head__aside lede" data-reveal data-reveal-delay="120">
-        Miss Afro Austria is built on three commitments — to be seen, to remember, and to
-        make the platform count for something beyond the stage.
+        {
+          isDe
+            ? 'Miss Afro Austria steht auf drei Grundwerten — sichtbar sein, Herkunft erinnern und die Plattform über die Bühne hinaus wirken lassen.'
+            : 'Miss Afro Austria is built on three commitments — to be seen, to remember, and to make the platform count for something beyond the stage.'
+        }
       </p>
     </div>
 
     <div class="pillars__grid" data-reveal>
       {
-        pillars.map((pillar, index) => (
+        items.map((pillar, index) => (
           <article class="pillar" data-reveal data-reveal-delay={String(index * 110)}>
             <div class="pillar__top">
               <span class="pillar__icon">
@@ -30,7 +42,7 @@ import { pillars } from '../data/site.js';
             <p class="pillar__copy">{pillar.copy}</p>
             <div class="pillar__link">
               <a class="link-arrow" href={pillar.link}>
-                Explore the pillar
+                {isDe ? 'Mehr erfahren' : 'Explore the pillar'}
                 <Icon name="arrowRight" size={14} />
               </a>
             </div>

@@ -2,7 +2,12 @@
 import Icon from './Icon.astro';
 import Skyline from './Skyline.astro';
 import { nav, site } from '../data/site.js';
+import { navDe, siteDe } from '../data/site-de.js';
 
+const { lang = 'en', switchHref } = Astro.props;
+const isDe = lang === 'de';
+const activeSite = isDe ? siteDe : site;
+const activeNav = isDe ? navDe : nav;
 const year = new Date().getFullYear();
 ---
 
@@ -22,35 +27,38 @@ const year = new Date().getFullYear();
         />
         <div>
           <span class="footer__name">Miss Afro Austria</span>
-          <span class="footer__edition">2027 · Carrying the torch</span>
+          <span class="footer__edition">{isDe ? '2027 · Die Fackel weitertragen' : '2027 · Carrying the torch'}</span>
         </div>
       </div>
       <p class="footer__blurb">
-        A new chapter of African beauty, heritage and leadership in the heart of Europe.
-        Presented by {site.organizer}, {site.established}.
+        {
+          isDe
+            ? `Ein neues Kapitel afrikanischer Schönheit, Herkunft und Leadership im Herzen Europas. Präsentiert von ${activeSite.organizer}, ${activeSite.established}.`
+            : `A new chapter of African beauty, heritage and leadership in the heart of Europe. Presented by ${activeSite.organizer}, ${activeSite.established}.`
+        }
       </p>
       <div class="footer__contact">
-        <a href={`mailto:${site.email}`}>
+        <a href={`mailto:${activeSite.email}`}>
           <Icon name="mail" size={15} />
-          {site.email}
+          {activeSite.email}
         </a>
-        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+        <a href={activeSite.whatsapp} target="_blank" rel="noopener noreferrer">
           <Icon name="phone" size={15} />
-          {site.phone} · WhatsApp
+          {activeSite.phone} · WhatsApp
         </a>
         <span style="display: inline-flex; align-items: center; gap: 0.55rem;">
           <Icon name="pin" size={15} />
-          {site.city}
+          {activeSite.city}
         </span>
       </div>
     </div>
 
     <div class="footer__col">
-      <h2 class="footer__title">Explore</h2>
+      <h2 class="footer__title">{isDe ? 'Entdecken' : 'Explore'}</h2>
       <nav class="footer__links" aria-label="Footer">
-        <a href="/">Home</a>
+        <a href={isDe ? '/de/' : '/'}>{isDe ? 'Startseite' : 'Home'}</a>
         {
-          nav.map((link) => (
+          activeNav.map((link) => (
             <a href={link.href}>{link.label}</a>
           ))
         }
@@ -58,40 +66,71 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__col">
-      <h2 class="footer__title">The 2027 season</h2>
+      <h2 class="footer__title">{isDe ? 'Saison 2027' : 'The 2027 season'}</h2>
       <div class="footer__links">
-        <a href="/experience/#roadmap">Roadmap</a>
-        <a href="/experience/#looks">The four looks</a>
-        <a href="/apply/#eligibility">Eligibility</a>
-        <a href="/partners/">Partner with us</a>
-        <a href="/contact/#faq">Questions</a>
+        <a href={isDe ? '/de/experience/#roadmap' : '/experience/#roadmap'}>{isDe ? 'Fahrplan 2027' : 'Roadmap'}</a>
+        <a href={isDe ? '/de/experience/#looks' : '/experience/#looks'}>{isDe ? 'Die vier Looks' : 'The four looks'}</a>
+        <a href="/hall-of-fame/">Hall of Fame</a>
+        <a href={isDe ? '/de/press/' : '/press/'}>{isDe ? 'Pressekit & Dossier' : 'Press kit & deck'}</a>
+        <a href={isDe ? '/de/partners/' : '/partners/'}>{isDe ? 'Partner werden' : 'Partner with us'}</a>
+        <a href="/newsletter/">Newsletter (EN/DE)</a>
+        <a href={isDe ? '/de/contact/#faq' : '/contact/#faq'}>{isDe ? 'Häufige Fragen' : 'Questions'}</a>
       </div>
     </div>
 
     <div class="footer__col footer__apply-col">
-      <h2 class="footer__title">Applications close</h2>
-      <p class="footer__apply">{site.deadlineLabel}</p>
+      <h2 class="footer__title">{isDe ? 'Bewerbungsschluss' : 'Applications close'}</h2>
+      <p class="footer__apply">{activeSite.deadlineLabel}</p>
       <p class="small" style="margin: 0.35rem 0 0;">
-        The grand finale takes place in Vienna, summer 2027.
+        {isDe ? 'Das große Galafinale findet im Sommer 2027 in Wien statt.' : 'The grand finale takes place in Vienna, summer 2027.'}
       </p>
       <div class="footer__cta">
-        <a class="btn btn--gold btn--small" href={site.applyPath}>
-          Apply now
+        <a class="btn btn--gold btn--small" href={activeSite.applyPath}>
+          {isDe ? 'Jetzt bewerben' : 'Apply now'}
           <Icon name="arrowRight" size={14} />
         </a>
       </div>
+
+      <form class="footer__newsletter" data-newsletter-form data-lang={lang} novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+        <label class="footer__newsletter-label" for="footer-nl-email">
+          {isDe ? 'Saison-Updates (DE / EN)' : 'Season updates (EN / DE)'}
+        </label>
+        <div class="footer__newsletter-row">
+          <input id="footer-nl-email" name="email" type="email" placeholder={isDe ? 'ihre@email.at' : 'you@example.com'} required />
+          <select name="language" aria-label={isDe ? 'Sprache wählen' : 'Newsletter language'}>
+            <option value="en" selected={!isDe}>EN</option>
+            <option value="de" selected={isDe}>DE</option>
+          </select>
+          <button class="btn btn--gold btn--small" type="submit">{isDe ? 'Senden' : 'Join'}</button>
+        </div>
+        <label class="footer__newsletter-consent">
+          <input type="checkbox" name="consent" required />
+          <span>
+            {isDe ? 'DSGVO-Einwilligung' : 'GDPR consent'} (<a href="/privacy/">{isDe ? 'Datenschutz' : 'Privacy'}</a>) · Double Opt-in
+          </span>
+        </label>
+        <p class="footer__newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 
   <Skyline />
 
   <div class="container footer__bottom">
-    <p>© {year} {site.organizer}. All rights reserved.</p>
+    <p>© {year} {activeSite.organizer}. {isDe ? 'Alle Rechte vorbehalten.' : 'All rights reserved.'}</p>
     <div class="footer__legal">
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-      <a href="/imprint/">Imprint</a>
-      <a href={`mailto:${site.email}?subject=Website%20enquiry`}>Website enquiries</a>
+      <a href={switchHref || (isDe ? '/' : '/de/')}>{isDe ? 'English (EN)' : 'Deutsch (DE)'}</a>
+      <a href="/privacy/">{isDe ? 'Datenschutz' : 'Privacy'}</a>
+      <a href="/terms/">{isDe ? 'Nutzungsbedingungen' : 'Terms'}</a>
+      <a href="/imprint/">{isDe ? 'Impressum' : 'Imprint'}</a>
+      <a href={isDe ? '/de/press/' : '/press/'}>{isDe ? 'Presse' : 'Press'}</a>
+      <a href={`mailto:${activeSite.email}?subject=Website%20enquiry`}>{isDe ? 'Anfragen' : 'Website enquiries'}</a>
     </div>
   </div>
 </footer>
+
+<script>
+  import { initNewsletterForms } from '../scripts/engagement.js';
+  initNewsletterForms();
+</script>

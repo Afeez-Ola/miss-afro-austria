@@ -1,6 +1,11 @@
 ---
 import Icon from './Icon.astro';
 import { site } from '../data/site.js';
+import { siteDe } from '../data/site-de.js';
+
+const { lang = 'en' } = Astro.props;
+const isDe = lang === 'de';
+const activeSite = isDe ? siteDe : site;
 ---
 
 <section class="cta-band">
@@ -17,29 +22,38 @@ import { site } from '../data/site.js';
       />
     </div>
     <p class="kicker kicker--light kicker--bare" style="justify-content: center;" data-reveal>
-      Applications close {site.deadlineLabel}
+      {isDe ? `Bewerbungsschluss: ${activeSite.deadlineLabel}` : `Applications close ${activeSite.deadlineLabel}`}
     </p>
-    <h2 class="cta-band__title" data-reveal data-reveal-delay="80">
-      Your reign begins <em>here.</em>
-    </h2>
+    {isDe ? (
+      <h2 class="cta-band__title" data-reveal data-reveal-delay="80">
+        Deine Reise beginnt <em>hier.</em>
+      </h2>
+    ) : (
+      <h2 class="cta-band__title" data-reveal data-reveal-delay="80">
+        Your reign begins <em>here.</em>
+      </h2>
+    )}
     <p class="cta-band__copy" data-reveal data-reveal-delay="140">
-      Step forward for the 2027 season. Bring your heritage, your intelligence and your
-      purpose — we will build the stage around you.
+      {
+        isDe
+          ? 'Geh den Schritt in die Saison 2027. Bring deine Herkunft, deine Intelligenz und deine Mission mit — wir bauen die Bühne um dich herum.'
+          : 'Step forward for the 2027 season. Bring your heritage, your intelligence and your purpose — we will build the stage around you.'
+      }
     </p>
     <div class="cta-band__actions" data-reveal data-reveal-delay="180">
-      <a class="btn btn--gold" href={site.applyPath}>
-        Apply for Miss Afro Austria 2027
+      <a class="btn btn--gold" href={activeSite.applyPath}>
+        {isDe ? 'Für Miss Afro Austria 2027 bewerben' : 'Apply for Miss Afro Austria 2027'}
         <Icon name="arrowRight" size={15} />
       </a>
-      <a class="btn btn--ghost" href={site.emailPartners}>
-        Partner with us
+      <a class="btn btn--ghost" href={activeSite.emailPartners}>
+        {isDe ? 'Partner werden' : 'Partner with us'}
         <Icon name="arrowUpRight" size={15} />
       </a>
     </div>
     <div class="cta-band__facts" data-reveal data-reveal-delay="220">
-      <span>Vienna · Summer 2027</span>
-      <span>Open to ages 18–25</span>
-      <span>Finale in Vienna</span>
+      <span>{isDe ? 'Wien · Sommer 2027' : 'Vienna · Summer 2027'}</span>
+      <span>{isDe ? 'Alter 18–25 Jahre' : 'Open to ages 18–25'}</span>
+      <span>{isDe ? 'Finale in Wien' : 'Finale in Vienna'}</span>
     </div>
   </div>
 </section>

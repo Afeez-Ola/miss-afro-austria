@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/content.css';
+import { siteDe } from '../../data/site-de.js';
+
+const description =
+  'Offizielles Pressekit, Faktenblatt, Logos und Zugang zum Partnerschaftsdossier für Miss Afro Austria 2027.';
+---
+
+<BaseLayout title={`Pressekit & Dossier — ${siteDe.name}`} description={description} lang="de" alternateHref="/press/">
+  <PageHero
+    lang="de"
+    kicker="Presse & Partnerschaften · 2027"
+    title="Pressekit &<br /><em>Partnerdossier.</em>"
+    lede="Offizielle Logos, Faktenblatt und Veranstalterprofil — sowie sofortiger Zugang zum Partnerschaftsdossier 2027 nach einer kurzen Vorstellung."
+    breadcrumb="Presse"
+    asideLabel="Presse- & Partnerkontakt"
+    asideValue={siteDe.email}
+    asideItems={[
+      `Veranstalter: ${siteDe.organizer} (${siteDe.established})`,
+      'Castings: Wien, Graz, Linz, Salzburg',
+      `Bewerbungsschluss: ${siteDe.deadlineLabel}`,
+      'Galafinale: Wien, Sommer 2027',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">Faktenblatt</p>
+        <h2 class="display">Die Edition 2027<br /><em>im Überblick.</em></h2>
+        <dl class="facts-table" style="margin-top: 1.8rem;">
+          <div class="facts-row"><dt>Offizieller Titel</dt><dd>Miss Afro Austria 2027</dd></div>
+          <div class="facts-row"><dt>Veranstalter</dt><dd>Iroko Events International (gegr. 1994)</dd></div>
+          <div class="facts-row"><dt>Gründer</dt><dd>Kulturbotschafter Otunba Omotunde Komolafe</dd></div>
+          <div class="facts-row"><dt>Ursprung</dt><dd>Miss Afro Hungary · Budapest, 2001</dd></div>
+          <div class="facts-row"><dt>Bewerbungsfrist</dt><dd>{siteDe.deadlineLabel}</dd></div>
+          <div class="facts-row"><dt>Regionale Castings</dt><dd>Q1 2027 · Wien, Graz, Linz & Salzburg</dd></div>
+          <div class="facts-row"><dt>Finale</dt><dd>Sommer 2027 · Wien, Österreich</dd></div>
+          <div class="facts-row"><dt>Offizielle Kanäle</dt><dd>{siteDe.email} · {siteDe.phone}</dd></div>
+        </dl>
+      </div>
+
+      <div data-reveal data-reveal-delay="100">
+        <p class="kicker">Marken- & Logo-Paket</p>
+        <h2 class="display" style="font-size: clamp(1.9rem, 3vw, 2.6rem); margin-top: 0.9rem;">
+          Offizielle <em>Downloads.</em>
+        </h2>
+        <div class="press-assets">
+          <a class="press-asset" href="/brand/logo.png" download="miss-afro-austria-crest.png">
+            <img src="/brand/logo-256.webp" alt="Miss Afro Austria Wappen" width="72" height="72" />
+            <div>
+              <strong>Offizielles Wappen (PNG)</strong>
+              <span>Hochauflösend & freigestellt</span>
+            </div>
+            <Icon name="arrowUpRight" size={16} />
+          </a>
+          <a class="press-asset" href="/og.jpg" download="miss-afro-austria-2027-banner.jpg">
+            <img src="/og.jpg" alt="Miss Afro Austria 2027 Key Visual" width="72" height="40" style="aspect-ratio: 16/10; object-fit: cover;" />
+            <div>
+              <strong>Kampagnen-Key-Visual (JPG)</strong>
+              <span>1200 × 630 Pressebild</span>
+            </div>
+            <Icon name="arrowUpRight" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory" id="enquiry">
+    <div class="container partner-split" style="align-items: start;">
+      <div>
+        <p class="kicker">Partnerschaftsdossier & Presseakkreditierung</p>
+        <h2 class="display">Dossier 2027 <em>freischalten.</em></h2>
+        <form class="enquiry-form" data-enquiry-form data-lang="de" novalidate style="margin-top: 1.6rem;">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <div class="enquiry-grid">
+            <div class="enquiry-field">
+              <label for="de-eq-kind">Anfrageart</label>
+              <select id="de-eq-kind" name="kind">
+                <option value="partnership">Partnerschaft / Sponsoring</option>
+                <option value="press">Presse & Medienakkreditierung</option>
+                <option value="general">Kulturinstitution / Location</option>
+              </select>
+            </div>
+            <div class="enquiry-field">
+              <label for="de-eq-name">Name *</label>
+              <input id="de-eq-name" name="name" type="text" required placeholder="Ihr Name" />
+            </div>
+            <div class="enquiry-field">
+              <label for="de-eq-email">E-Mail *</label>
+              <input id="de-eq-email" name="email" type="email" required placeholder="name@unternehmen.at" />
+            </div>
+            <div class="enquiry-field">
+              <label for="de-eq-org">Unternehmen / Redaktion</label>
+              <input id="de-eq-org" name="organisation" type="text" placeholder="Organisation" />
+            </div>
+            <div class="enquiry-field enquiry-field--full">
+              <label for="de-eq-message">Kurze Nachricht</label>
+              <textarea id="de-eq-message" name="message" rows="4" placeholder="Ziele, Zeitraum oder Presseanfrage"></textarea>
+            </div>
+          </div>
+          <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+            <button class="btn btn--gold" type="submit" data-enquiry-submit>
+              Dossier freischalten & absenden
+              <Icon name="arrowRight" size={15} />
+            </button>
+            <p class="enquiry-status" data-enquiry-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="eligibility-card" data-deck-locked>
+        <p class="eligibility-card__kicker">Inhalt des Dossiers</p>
+        <h2 class="eligibility-card__title">Sofort verfügbar.</h2>
+        <ul class="checklist" style="margin-top: 1.2rem;">
+          <li>Zielgruppenprofil für Wien, Graz, Linz & Salzburg.</li>
+          <li>Saisonkalender Q4 2026 bis Sommer 2027.</li>
+          <li>Leistungspakete für Presenting-, Kategorie- & Medienpartner.</li>
+          <li>Druckfähige Übersicht direkt zum Speichern als PDF.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="container" data-partnership-deck id="partnership-deck" hidden style="margin-top: 3rem;">
+      <article class="deck-brief">
+        <div class="deck-brief__head">
+          <div>
+            <p class="kicker">Miss Afro Austria 2027 · Freigeschaltet</p>
+            <h2 class="display" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">Partnerschafts- & Pressedossier 2027</h2>
+          </div>
+          <button class="btn btn--ink btn--small" type="button" data-print-deck>Drucken / Als PDF speichern</button>
+        </div>
+        <div class="deck-brief__grid">
+          <div>
+            <h3>01 · Zielgruppe & Reichweite</h3>
+            <p>Österreichs afrikanische Diaspora, junge Frauen (18–25), Kulturinstitutionen, Kreative sowie ein internationales Publikum aus dem Erbe von Miss Afro Hungary (seit 2001).</p>
+          </div>
+          <div>
+            <h3>02 · Saison-Meilensteine</h3>
+            <p>Bewerbungen bis 28. Februar 2027 → Regionale Castings Q1 2027 → Leadership-Bootcamp im Frühling → Galafinale im Sommer 2027 in Wien.</p>
+          </div>
+          <div>
+            <h3>03 · Partner-Leistungen</h3>
+            <p>Bühnen- und Award-Integration, redaktionelle Journal-Beiträge, VIP-Hospitality in Wien, Mentoring-Einbindung und Logopräsenz.</p>
+          </div>
+          <div>
+            <h3>04 · Direkter Kontakt</h3>
+            <p>Für individuelle Konzepte und Interviews: {siteDe.email} · {siteDe.phone} · {siteDe.city}.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initEnquiryForm } from '../../scripts/engagement.js';
+  initEnquiryForm();
+</script>

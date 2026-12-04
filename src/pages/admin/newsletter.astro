@@ -1,0 +1,38 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Newsletter</h1>
+      <p data-subscriber-summary>Loading subscribers…</p>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Name</th>
+              <th>Language</th>
+              <th>Status</th>
+              <th>Topics & Updated</th>
+            </tr>
+          </thead>
+          <tbody data-subscriber-rows>
+            <tr><td colspan="5" class="admin-empty">Loading subscribers…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminNewsletter } from '../../scripts/admin-content.js';
+  initAdminNewsletter();
+</script>

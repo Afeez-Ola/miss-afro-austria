@@ -1,22 +1,29 @@
 ---
 import Icon from './Icon.astro';
 import { nav, site } from '../data/site.js';
+import { navDe, siteDe } from '../data/site-de.js';
+
+const { lang = 'en', switchHref } = Astro.props;
+const isDe = lang === 'de';
+const activeSite = isDe ? siteDe : site;
+const activeNav = isDe ? navDe : nav;
 
 const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
 const currentPath = normalize(Astro.url.pathname);
-const menuLinks = [{ label: 'Home', href: '/' }, ...nav];
+const menuLinks = [{ label: isDe ? 'Startseite' : 'Home', href: isDe ? '/de/' : '/' }, ...activeNav];
+const targetSwitch = switchHref || (isDe ? '/' : '/de/');
 ---
 
 <header class="site-header" data-header>
   <div class="announce">
     <div class="container announce__inner">
-      <span class="announce__long">Applications for 2027 are open</span>
+      <span class="announce__long">{isDe ? 'Bewerbungen für 2027 sind offen' : 'Applications for 2027 are open'}</span>
       <span class="announce__dot announce__long" aria-hidden="true"></span>
-      <span class="announce__long">Deadline</span>
-      <span class="announce__short">Applications close</span>
-      <span class="announce__date">{site.deadlineLabel}</span>
-      <a href={site.applyPath}>
-        Apply now
+      <span class="announce__long">{isDe ? 'Frist' : 'Deadline'}</span>
+      <span class="announce__short">{isDe ? 'Bewerbungsschluss' : 'Applications close'}</span>
+      <span class="announce__date">{activeSite.deadlineLabel}</span>
+      <a href={activeSite.applyPath}>
+        {isDe ? 'Jetzt bewerben' : 'Apply now'}
         <Icon name="arrowUpRight" size={12} />
       </a>
     </div>
@@ -24,7 +31,7 @@ const menuLinks = [{ label: 'Home', href: '/' }, ...nav];
 
   <div class="header-bar">
     <div class="container header-bar__inner">
-      <a class="brand" href="/">
+      <a class="brand" href={isDe ? '/de/' : '/'}>
         <img
           class="brand__logo"
           src="/brand/logo-256.webp"
@@ -35,13 +42,13 @@ const menuLinks = [{ label: 'Home', href: '/' }, ...nav];
         />
         <span class="brand__text">
           <span class="brand__name">Miss Afro Austria</span>
-          <span class="brand__edition">2027 · Vienna</span>
+          <span class="brand__edition">{isDe ? '2027 · Wien' : '2027 · Vienna'}</span>
         </span>
       </a>
 
-      <nav class="nav" aria-label="Primary">
+      <nav class="nav" aria-label={isDe ? 'Hauptnavigation' : 'Primary'}>
         {
-          nav.map((link) => (
+          activeNav.map((link) => (
             <a
               class="nav__link"
               href={link.href}
@@ -54,8 +61,18 @@ const menuLinks = [{ label: 'Home', href: '/' }, ...nav];
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn--gold btn--small" href={site.applyPath}>
-          Apply now
+        <a
+          class="lang-switch"
+          href={targetSwitch}
+          aria-label={isDe ? 'Switch to English' : 'Auf Deutsch wechseln'}
+          title={isDe ? 'English' : 'Deutsch'}
+        >
+          <span class:list={[!isDe && 'is-active']}>EN</span>
+          <span aria-hidden="true">/</span>
+          <span class:list={[isDe && 'is-active']}>DE</span>
+        </a>
+        <a class="btn btn--gold btn--small" href={activeSite.applyPath}>
+          {isDe ? 'Jetzt bewerben' : 'Apply now'}
           <Icon name="arrowRight" size={14} />
         </a>
         <button
@@ -103,18 +120,23 @@ const menuLinks = [{ label: 'Home', href: '/' }, ...nav];
     </nav>
 
     <div class="menu-dialog__foot">
-      <a class="btn btn--gold" href={site.applyPath}>
-        Apply for 2027
+      <a class="btn btn--gold" href={activeSite.applyPath}>
+        {isDe ? 'Für 2027 bewerben' : 'Apply for 2027'}
         <Icon name="arrowRight" size={15} />
       </a>
       <div class="menu-dialog__contact">
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
-        <span>{site.city}</span>
+        <a href={`mailto:${activeSite.email}`}>{activeSite.email}</a>
+        <a href={`tel:${activeSite.phoneHref}`}>{activeSite.phone}</a>
+        <span>{activeSite.city}</span>
       </div>
       <p class="small" style="color: var(--gold-300); margin: 0;">
-        Applications close {site.deadlineLabel}.
+        {isDe ? `Bewerbungsschluss: ${activeSite.deadlineLabel}.` : `Applications close ${activeSite.deadlineLabel}.`}
       </p>
+      <a class="lang-switch" href={targetSwitch} style="justify-self: start; margin-top: 0.4rem;">
+        <span class:list={[!isDe && 'is-active']}>EN</span>
+        <span aria-hidden="true">/</span>
+        <span class:list={[isDe && 'is-active']}>DE</span>
+      </a>
     </div>
   </div>
 </dialog>

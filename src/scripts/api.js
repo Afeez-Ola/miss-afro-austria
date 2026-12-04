@@ -38,6 +38,55 @@ export async function api(path, options = {}) {
   return data;
 }
 
+export async function uploadWithProgress(path, formData, onProgress) {
+  let csrf = getCookie('maa_csrf');
+  if (!csrf) {
+    await fetch('/api/auth/me', { credentials: 'same-origin' }).catch(() => {});
+    csrf = getCookie('maa_csrf');
+  }
+
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', path);
+    xhr.withCredentials = true;
+    if (csrf) xhr.setRequestHeader('X-CSRF-Token', csrf);
+
+    xhr.upload.addEventListener('progress', (event) => {
+      if (!onProgress || !event.lengthComputable || event.total <= 0) return;
+      const percent = Math.min(100, Math.max(0, Math.round((event.loaded / event.total) * 100)));
+      onProgress(percent);
+    });
+
+    xhr.addEventListener('load', () => {
+      let data = {};
+      try {
+        data = JSON.parse(xhr.responseText || '{}');
+      } catch {
+        data = {};
+      }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        resolve(data);
+        return;
+      }
+      const error = new Error(data.error || 'Upload failed. Please try again.');
+      error.status = xhr.status;
+      error.code = data.code;
+      error.errors = data.errors || {};
+      reject(error);
+    });
+
+    xhr.addEventListener('error', () => {
+      reject(new Error('Network error while uploading. Please check your connection.'));
+    });
+
+    xhr.addEventListener('abort', () => {
+      reject(new Error('Upload cancelled.'));
+    });
+
+    xhr.send(formData);
+  });
+}
+
 let toastTimer;
 
 export function showToast(message, type = 'info') {

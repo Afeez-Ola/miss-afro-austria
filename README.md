@@ -18,22 +18,25 @@ More screenshots in [`docs/preview/`](docs/preview/).
 
 ## What is in this build
 
-A fully static, editorial marketing site with:
+An editorial marketing site with a first-party applicant portal and admin review dashboard.
 
 - **Home** — hero, live countdown to 28 February 2027, legacy story, three pillars,
   four-phase roadmap, the four looks, benefits, eligibility, campaign gallery with
   lightbox, partner tiers, FAQ and final application call.
 - **The story** — the 2001 Budapest legacy, the 2027 vision and purpose beyond the crown.
 - **Experience** — selection criteria, what to prepare, roadmap, bootcamp and finale.
-- **Apply** — eligibility, requirements, a complete application form with photo uploads
-  and a branded thank-you page.
+- **Apply** — eligibility, requirements and a gateway into the applicant portal.
+- **Applicant portal** — account creation, four-step application, autosave, secure R2
+  photo uploads, submission and live status tracking.
+- **Admin portal** — application stats, search/filter, review, statuses, internal notes,
+  R2 photo previews, CSV export and an email outbox.
 - **Partners** — partnership proposition, audience, tiers and contact routes.
 - **Contact** — official channels, application/partnership/press notes and full FAQ.
 - **Legal** — privacy policy, terms and imprint.
 - **SEO** — canonical URLs, Open Graph/Twitter cards, JSON-LD (Organization + FAQ),
   sitemap, robots.txt and a web manifest.
-
-No analytics, no advertising cookies, no third-party JavaScript. Fonts are self-hosted.
+- **Privacy** — no analytics, no advertising cookies, no third-party front-end JavaScript.
+  Portal and admin pages are `noindex`.
 
 ## Tech stack
 
@@ -41,8 +44,14 @@ No analytics, no advertising cookies, no third-party JavaScript. Fonts are self-
 - Custom CSS design system — plum, champagne gold, ivory and Austrian crimson
 - Self-hosted variable fonts — Bodoni Moda + Jost
 - Astro Assets for responsive WebP images
-- Vanilla JS for the countdown, mobile menu, reveals, lightbox and form validation
+- Cloudflare Pages Functions for the API, auth and admin
+- Cloudflare D1 for users, sessions, applications, events and the email outbox
+- Cloudflare R2 for applicant photographs
+- Vanilla JS for the countdown, mobile menu, reveals, lightbox, portal and admin
 - Deployed on Cloudflare Pages from GitHub
+
+## Tech stack
+
 
 ## Local development
 
@@ -61,6 +70,14 @@ npm run preview
 
 `npm run build` outputs to `dist/`.
 
+For the full stack locally (Pages Functions + D1 + R2), build first and run Wrangler:
+
+```bash
+npx wrangler d1 migrations apply miss-afro-austria --local --config wrangler.toml
+npm run build
+npx wrangler pages dev dist --config wrangler.toml
+```
+
 ## Deployment
 
 Cloudflare Pages is connected to this GitHub repository:
@@ -72,9 +89,12 @@ Cloudflare Pages is connected to this GitHub repository:
 | Build output directory | `dist` |
 | Root directory | `/` |
 | Node version | 22 |
+| D1 binding | `DB` → `miss-afro-austria` |
+| R2 binding | `MEDIA` → `miss-afro-austria-media` |
 
 Every push to `main` triggers a production deployment. Pull requests create preview
-deployments.
+deployments. D1 and R2 bindings are declared in `wrangler.toml`; the Cloudflare project
+picks them up on build.
 
 To change the canonical domain, update **both**:
 
@@ -83,22 +103,48 @@ To change the canonical domain, update **both**:
 
 Then add the custom domain in Cloudflare Pages → Custom domains.
 
-## The application form
+## The applicant portal
 
-The form posts to [FormSubmit](https://formsubmit.co) and is delivered to
-`irokoawards@gmail.com`. It includes a honeypot, native validation, age check, word-count
-check, 5 MB photo limit and a redirect to `/thank-you/`.
+The old FormSubmit form has been replaced by a first-party portal:
 
-**Before launch, activate the form:** submit one real test application from the live site.
-FormSubmit sends an activation email to `irokoawards@gmail.com`; click the activation link
-inside it. Until that happens, the first submission may be held. After activation,
-submissions and photo attachments arrive as a table email.
+| Route | Purpose |
+| --- | --- |
+| `/portal/register/` | Create an applicant account |
+| `/portal/login/` | Sign in |
+| `/portal/` | Applicant dashboard, status and progress |
+| `/portal/apply/` | Four-step application with autosave and uploads |
+| `/admin/` | Team overview |
+| `/admin/applications/` | Search, filter and open applications |
+| `/admin/application/?id=…` | Review an application, set a status, add notes |
+| `/admin/emails/` | Email outbox |
 
-To change the recipient, update the `action` URL in
-`src/components/ApplicationForm.astro` and the contact details in `src/data/site.js`.
+- **Sessions** are HttpOnly, Secure and SameSite=Lax; passwords use PBKDF2-SHA256.
+- **CSRF** uses a double-submit cookie plus an Origin check on every mutation.
+- **Photos** are stored privately in R2 and streamed only through authenticated routes.
+- **Statuses** are `draft → submitted → under_review → shortlisted / audition → finalist`,
+  plus `declined` and `withdrawn`. Every change is recorded in `application_events`.
+- **Admin access** is granted to any email listed in `ADMIN_EMAILS` (currently
+  `irokoawards@gmail.com`). Register normally with that email to create the first admin
+  account. You can change the list in `wrangler.toml`.
+- **Emails** are queued in D1 and sent through Resend when `RESEND_API_KEY` is set. Without
+  it, nothing is lost: every message is visible in `/admin/emails/`.
 
-> Note: FormSubmit supports attachments, but very large total attachments can be rejected.
-> The form asks for max 5 MB per photo and offers an email/portfolio-link fallback.
+### Database migrations
+
+```bash
+npx wrangler d1 migrations apply miss-afro-austria --remote --config wrangler.toml
+```
+
+### First admin account
+
+1. Open `/portal/register/` and register with `irokoawards@gmail.com`.
+2. The account is created with the `admin` role automatically.
+3. Sign in and open `/admin/`.
+
+To use Resend, add the secret in Cloudflare Pages → Settings → Environment variables:
+`RESEND_API_KEY`, and optionally `EMAIL_FROM` (a verified sender).
+
+To change the admin recipient, update `ADMIN_EMAILS` in `wrangler.toml` and redeploy.
 
 ## Editing content
 
@@ -126,10 +172,11 @@ Keep the same filenames and the site will pick them up. Run `npm run build` afte
 
 ## Pre-launch checklist
 
-- [ ] Activate the FormSubmit form with a test submission.
+- [ ] Register the first admin account with `irokoawards@gmail.com`.
 - [ ] Complete the **imprint** with the registered company name, address, company register
       number and VAT ID (Austrian ECG/ECG requirements). The current imprint is marked
       pending.
+- [ ] Add a `RESEND_API_KEY` and verified sender for live email delivery.
 - [ ] Confirm the legal wording of the privacy policy, terms and photo consent with counsel.
 - [ ] Confirm the application fee policy and refund/withdrawal wording.
 - [ ] Add confirmed venue, date and ticket details when available.
@@ -144,23 +191,28 @@ Keep the same filenames and the site will pick them up. Run `npm run build` afte
 
 ```text
 miss-afro-austria/
-├─ public/                  # static assets, fonts, icons, OG image, robots, manifest
+├─ functions/              # Pages Functions API, auth, admin, media
+├─ migrations/             # D1 schema
+├─ public/                 # static assets, fonts, icons, OG image, robots, manifest
 ├─ src/
-│  ├─ assets/               # optimised source imagery
-│  ├─ components/           # header, footer, hero sections, form, gallery, FAQ…
-│  ├─ data/site.js          # editable page data
-│  ├─ layouts/BaseLayout.astro
-│  ├─ pages/                # routes
-│  └─ styles/global.css     # design system
+│  ├─ assets/              # optimised source imagery
+│  ├─ components/          # header, footer, hero sections, gallery, FAQ…
+│  ├─ data/site.js         # editable page data
+│  ├─ layouts/             # BaseLayout, PortalLayout, AdminLayout
+│  ├─ pages/               # marketing, portal and admin routes
+│  ├─ scripts/             # client portal and admin logic
+│  └─ styles/              # design system + portal styles
 ├─ astro.config.mjs
+├─ wrangler.toml
 └─ package.json
 ```
 
 ## Next steps
 
-See [`docs/features.md`](docs/features.md) for the competitor-inspired feature roadmap:
-application portal, contestant directory, voting, ticketing/livestream, news, alumni,
-multilingual support and sponsor reporting.
+See [`docs/features.md`](docs/features.md) for the competitor-inspired feature roadmap.
+The application portal is now live; the next phases are the contestant directory and
+journal, ticketing/livestream, press kit, EN/DE, alumni, public voting, merch and sponsor
+reporting.
 
 ---
 

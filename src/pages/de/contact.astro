@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import { faqsDe, siteDe } from '../../data/site-de.js';
+
+const description =
+  'Kontakt zu Miss Afro Austria 2027 für Bewerbungen, Partnerschaften, Presse und allgemeine Anfragen.';
+---
+
+<BaseLayout title={`Kontakt — ${siteDe.name}`} description={description} lang="de" alternateHref="/contact/">
+  <PageHero
+    lang="de"
+    kicker="Kontakt"
+    title="Wir sind <em>erreichbar.</em>"
+    lede="Ob Bewerbung, Partnerschaft oder Presseanfrage — das Team hinter Miss Afro Austria 2027 ist nur eine Nachricht entfernt."
+    breadcrumb="Kontakt"
+    asideLabel="Offizielle Kanäle"
+    asideValue="Ein Team, ein Postfach"
+    asideItems={[
+      'Bewerbungen & Teilnahmebedingungen',
+      'Partnerschaften & Sponsoring',
+      'Presse & Medien',
+      'Community & Veranstaltungen',
+    ]}
+  />
+
+  <section class="section contact">
+    <div class="container">
+      <div class="contact-grid">
+        <article class="contact-card" data-reveal>
+          <span class="contact-card__icon"><Icon name="mail" size={20} /></span>
+          <p class="contact-card__label">E-Mail</p>
+          <p class="contact-card__value"><a href={`mailto:${siteDe.email}`}>{siteDe.email}</a></p>
+          <p class="contact-card__copy">Offizielles Postfach für Bewerbungen, Partner, Presse und Fragen.</p>
+        </article>
+
+        <article class="contact-card" data-reveal data-reveal-delay="90">
+          <span class="contact-card__icon"><Icon name="phone" size={20} /></span>
+          <p class="contact-card__label">Telefon & WhatsApp</p>
+          <p class="contact-card__value"><a href={`tel:${siteDe.phoneHref}`}>{siteDe.phone}</a></p>
+          <p class="contact-card__copy">Telefonisch oder direkt über WhatsApp erreichbar.</p>
+        </article>
+
+        <article class="contact-card" data-reveal data-reveal-delay="180">
+          <span class="contact-card__icon"><Icon name="pin" size={20} /></span>
+          <p class="contact-card__label">Standort</p>
+          <p class="contact-card__value">Wien, Österreich</p>
+          <p class="contact-card__copy">Das Galafinale 2027 findet im Sommer 2027 in Wien statt.</p>
+        </article>
+      </div>
+
+      <div class="contact-notes">
+        <div>
+          <h2 class="contact-note__title">Nur offizielle Kanäle</h2>
+          <p class="contact-note__copy">
+            Miss Afro Austria verlangt niemals eine Bewerbungsgebühr über Social-Media-Direktnachrichten.
+            Unsere einzigen offiziellen Kanäle sind diese Website,
+            <a href={`mailto:${siteDe.email}`}>{siteDe.email}</a> und <a href={`tel:${siteDe.phoneHref}`}>{siteDe.phone}</a>.
+          </p>
+        </div>
+        <div>
+          <h2 class="contact-note__title">Veranstalter</h2>
+          <p class="contact-note__copy">
+            Präsentiert von {siteDe.organizer} ({siteDe.established}). Rechtliche Hinweise finden Sie
+            unter <a href="/privacy/">Datenschutz</a>, <a href="/terms/">Nutzungsbedingungen</a> und <a href="/imprint/">Impressum</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq lang="de" items={faqsDe} id="faq" />
+</BaseLayout>

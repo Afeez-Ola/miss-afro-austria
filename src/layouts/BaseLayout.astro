@@ -11,12 +11,25 @@ const {
   noindex = false,
   schema,
   bodyClass = '',
+  lang = 'en',
+  alternateHref,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? new URL('https://miss-afro-austria.pages.dev');
 const canonical = new URL(Astro.url.pathname, siteUrl);
 const imageUrl = new URL(image, siteUrl);
 const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const DE_MIRRORS = new Set(['/', '/about', '/experience', '/apply', '/partners', '/press', '/contact']);
+const defaultSwitch =
+  lang === 'de'
+    ? normalizedPath.replace(/^\/de/, '') || '/'
+    : DE_MIRRORS.has(normalizedPath)
+      ? `/de${normalizedPath === '/' ? '/' : `${normalizedPath}/`}`
+      : '/de/';
+const switchHref = alternateHref || defaultSwitch;
+const alternateUrl = new URL(switchHref, siteUrl);
 
 const organisation = {
   '@context': 'https://schema.org',
@@ -45,7 +58,7 @@ const schemas = [organisation, ...extraSchemas];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,6 +69,8 @@ const schemas = [organisation, ...extraSchemas];
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={lang === 'de' ? 'en' : 'de'} href={alternateUrl} />
     <meta name="robots" content={robots} />
 
     <meta property="og:type" content="website" />
@@ -67,7 +82,7 @@ const schemas = [organisation, ...extraSchemas];
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Miss Afro Austria 2027 — the official mark on a deep plum background" />
-    <meta property="og:locale" content="en_AT" />
+    <meta property="og:locale" content={lang === 'de' ? 'de_AT' : 'en_AT'} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -101,12 +116,12 @@ const schemas = [organisation, ...extraSchemas];
     }
   </head>
   <body class={bodyClass}>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <Header />
+    <a class="skip-link" href="#main">{lang === 'de' ? 'Zum Inhalt springen' : 'Skip to content'}</a>
+    <Header lang={lang} switchHref={switchHref} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} switchHref={switchHref} />
 
     <script>
       // Header state ---------------------------------------------------------

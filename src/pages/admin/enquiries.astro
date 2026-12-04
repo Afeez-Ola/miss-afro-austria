@@ -1,0 +1,40 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Enquiries</h1>
+      <p>Press requests, partnership brief unlocks and sponsorship conversations.</p>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Organisation</th>
+              <th>Interest</th>
+              <th>Status</th>
+              <th>Received</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody data-enquiry-rows>
+            <tr><td colspan="7" class="admin-empty">Loading enquiries…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminEnquiries } from '../../scripts/admin-content.js';
+  initAdminEnquiries();
+</script>

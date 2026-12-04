@@ -1,0 +1,268 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/content.css';
+import heroPortrait from '../assets/hero-portrait.jpg';
+import aboutPortrait from '../assets/about-portrait.jpg';
+import posterApply from '../assets/poster-apply.jpg';
+import posterStory from '../assets/poster-story.jpg';
+import { site } from '../data/site.js';
+
+const description =
+  'Official press kit, brand assets, fact sheet, organiser biography and partnership deck access for Miss Afro Austria 2027.';
+---
+
+<BaseLayout title={`Press kit & partner deck — ${site.name}`} description={description} lang="en" alternateHref="/de/press/">
+  <PageHero
+    kicker="Press & partnerships · 2027"
+    title="Press kit &<br /><em>partner brief.</em>"
+    lede="Official logos, campaign photography, fact sheet and organiser biography — plus instant access to the 2027 partnership brief after a short introduction."
+    breadcrumb="Press"
+    asideLabel="Media & partner desk"
+    asideValue={site.email}
+    asideItems={[
+      `Presented by ${site.organizer} (${site.established})`,
+      'Regional auditions: Vienna, Graz, Linz, Salzburg',
+      'Applications close 28 February 2027',
+      'Grand gala finale: Vienna, summer 2027',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">Fact sheet</p>
+        <h2 class="display">The 2027 edition<br /><em>at a glance.</em></h2>
+        <p class="lede" style="margin-top: 1.1rem;">
+          Miss Afro Austria 2027 brings a 26-year Afro-European cultural platform to Vienna,
+          building on Miss Afro Hungary (established in Budapest in 2001).
+        </p>
+
+        <dl class="facts-table" style="margin-top: 1.8rem;">
+          <div class="facts-row"><dt>Official title</dt><dd>Miss Afro Austria 2027</dd></div>
+          <div class="facts-row"><dt>Organiser</dt><dd>Iroko Events International (est. 1994)</dd></div>
+          <div class="facts-row"><dt>Founder & director</dt><dd>Cultural Ambassador Otunba Omotunde Komolafe</dd></div>
+          <div class="facts-row"><dt>Origin legacy</dt><dd>Miss Afro Hungary · Budapest, 2001</dd></div>
+          <div class="facts-row"><dt>Application window</dt><dd>Open now until {site.deadlineLabel}</dd></div>
+          <div class="facts-row"><dt>Eligibility</dt><dd>Women aged 18–25 of African origin, resident in Austria or legally eligible</dd></div>
+          <div class="facts-row"><dt>Regional auditions</dt><dd>Q1 2027 · Vienna, Graz, Linz & Salzburg</dd></div>
+          <div class="facts-row"><dt>Bootcamp & finale</dt><dd>Spring 2027 bootcamp · Summer 2027 grand gala finale in Vienna</dd></div>
+          <div class="facts-row"><dt>Official channels</dt><dd>{site.email} · {site.phone}</dd></div>
+        </dl>
+      </div>
+
+      <div data-reveal data-reveal-delay="100">
+        <p class="kicker">Brand & logo pack</p>
+        <h2 class="display" style="font-size: clamp(1.9rem, 3vw, 2.6rem); margin-top: 0.9rem;">
+          Official marks & <em>downloads.</em>
+        </h2>
+        <p class="small muted" style="margin-top: 0.8rem;">
+          Please retain clear space around the crest and do not alter colours or proportions.
+          Credit campaign images to “Miss Afro Austria / Iroko Events International”.
+        </p>
+
+        <div class="press-assets">
+          <a class="press-asset" href="/brand/logo.png" download="miss-afro-austria-crest.png">
+            <img src="/brand/logo-256.webp" alt="Miss Afro Austria crest" width="72" height="72" />
+            <div>
+              <strong>Official Crest (PNG)</strong>
+              <span>High-resolution transparent mark</span>
+            </div>
+            <Icon name="arrowUpRight" size={16} />
+          </a>
+
+          <a class="press-asset" href="/brand/logo.webp" download="miss-afro-austria-crest.webp">
+            <img src="/brand/logo-256.webp" alt="Miss Afro Austria crest WebP" width="72" height="72" />
+            <div>
+              <strong>Official Crest (WebP)</strong>
+              <span>Optimised web asset</span>
+            </div>
+            <Icon name="arrowUpRight" size={16} />
+          </a>
+
+          <a class="press-asset" href="/og.jpg" download="miss-afro-austria-2027-banner.jpg">
+            <img src="/og.jpg" alt="Miss Afro Austria 2027 banner" width="72" height="40" style="aspect-ratio: 16/10; object-fit: cover;" />
+            <div>
+              <strong>Campaign Key Visual (JPG)</strong>
+              <span>1200 × 630 landscape press card</span>
+            </div>
+            <Icon name="arrowUpRight" size={16} />
+          </a>
+        </div>
+
+        <article class="card" style="margin-top: 1.5rem; background: #fffdf9; border: 1px solid var(--line-dark); padding: 1.4rem;">
+          <p class="kicker">Organiser biography</p>
+          <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-top: 0.5rem;">Iroko Events International</h3>
+          <p class="small muted" style="margin-top: 0.6rem; line-height: 1.7;">
+            Founded in 1994 and led by cultural ambassador Otunba Omotunde Komolafe, Iroko Events
+            International produces cultural festivals, diaspora initiatives and pageants across
+            Central Europe — launching Miss Afro Hungary in Budapest in 2001 and expanding the
+            flagship format to Vienna for Miss Afro Austria 2027.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="content-head">
+        <div>
+          <p class="kicker">Press imagery</p>
+          <h2 class="display" style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">Campaign <em>visuals.</em></h2>
+        </div>
+        <p class="lede">Approved editorial stills for press coverage and partner announcements.</p>
+      </div>
+
+      <div class="press-gallery">
+        <figure class="press-photo">
+          <Image src={heroPortrait} alt="Miss Afro Austria 2027 campaign portrait" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Campaign Portrait I · Vienna 2027</figcaption>
+        </figure>
+        <figure class="press-photo">
+          <Image src={aboutPortrait} alt="Crowned contestant in kente cloth" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Heritage & Kente · Vienna 2027</figcaption>
+        </figure>
+        <figure class="press-photo">
+          <Image src={posterApply} alt="Applications open campaign poster" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Applications Open · 2027</figcaption>
+        </figure>
+        <figure class="press-photo">
+          <Image src={posterStory} alt="Carrying the torch campaign poster" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Carrying the Torch · Legacy</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="enquiry">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">Gated partnership brief & press desk</p>
+        <h2 class="display">Request the 2027<br /><em>partnership deck.</em></h2>
+        <p class="lede" style="margin-top: 1.1rem;">
+          Introduce yourself or your publication below to unlock the 2027 Partnership &
+          Audience Brief immediately, and connect directly with our partnerships and press desk.
+        </p>
+
+        <form class="enquiry-form" data-enquiry-form data-lang="en" novalidate style="margin-top: 1.8rem;">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <div class="enquiry-grid">
+            <div class="enquiry-field">
+              <label for="eq-kind">Enquiry type</label>
+              <select id="eq-kind" name="kind">
+                <option value="partnership">Partnership / Sponsorship</option>
+                <option value="press">Press & Media accreditation</option>
+                <option value="general">Cultural institution / Venue</option>
+              </select>
+            </div>
+            <div class="enquiry-field">
+              <label for="eq-name">Full name *</label>
+              <input id="eq-name" name="name" type="text" required placeholder="Your name" />
+            </div>
+            <div class="enquiry-field">
+              <label for="eq-email">Work email *</label>
+              <input id="eq-email" name="email" type="email" required placeholder="you@organisation.com" />
+            </div>
+            <div class="enquiry-field">
+              <label for="eq-org">Organisation / Publication</label>
+              <input id="eq-org" name="organisation" type="text" placeholder="Company, brand or media outlet" />
+            </div>
+            <div class="enquiry-field">
+              <label for="eq-role">Role</label>
+              <input id="eq-role" name="role" type="text" placeholder="Brand Lead, Journalist, Producer…" />
+            </div>
+            <div class="enquiry-field">
+              <label for="eq-interest">Primary interest</label>
+              <select id="eq-interest" name="interest">
+                <option value="Presenting partner">Presenting partner</option>
+                <option value="Category partner">Category partner</option>
+                <option value="Community / bootcamp partner">Community / bootcamp partner</option>
+                <option value="Media / press coverage">Media / press coverage</option>
+                <option value="Interview request">Interview request</option>
+              </select>
+            </div>
+            <div class="enquiry-field enquiry-field--full">
+              <label for="eq-message">Brief note</label>
+              <textarea id="eq-message" name="message" rows="4" placeholder="Share your goals, timeline or press deadline."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+            <button class="btn btn--gold" type="submit" data-enquiry-submit>
+              Unlock partnership brief & send
+              <Icon name="arrowRight" size={15} />
+            </button>
+            <p class="enquiry-status" data-enquiry-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <aside class="eligibility-card" data-deck-locked>
+        <p class="eligibility-card__kicker">Inside the 2027 brief</p>
+        <h2 class="eligibility-card__title">What unlocks immediately.</h2>
+        <ul class="checklist" style="margin-top: 1.2rem;">
+          <li>Audience profile across Vienna, Graz, Linz & Salzburg.</li>
+          <li>Full 4-phase season calendar (Q4 2026 – Summer 2027).</li>
+          <li>Presenting, Category, Community & Media deliverables.</li>
+          <li>Print-ready summary you can save directly as PDF.</li>
+        </ul>
+        <p class="eligibility-card__fine" style="margin-top: 1.2rem;">
+          Submitting the form stores your enquiry privately in our first-party system and opens the brief on this page.
+        </p>
+      </aside>
+    </div>
+
+    <div class="container" data-partnership-deck id="partnership-deck" hidden style="margin-top: 3rem;">
+      <article class="deck-brief">
+        <div class="deck-brief__head">
+          <div>
+            <p class="kicker">Miss Afro Austria 2027 · Unlocked Brief</p>
+            <h2 class="display" style="font-size: clamp(1.8rem, 3vw, 2.5rem);">2027 Partnership & Media Dossier</h2>
+          </div>
+          <button class="btn btn--ink btn--small" type="button" data-print-deck>Print / Save PDF</button>
+        </div>
+
+        <div class="deck-brief__grid">
+          <div>
+            <h3>01 · Audience & Reach</h3>
+            <p>
+              Miss Afro Austria 2027 reaches Austria’s African and Afro-diasporic communities, young
+              women aged 18–25, cultural institutions, creatives, stylists and an international
+              Central European diaspora audience following the 2001 Budapest legacy.
+            </p>
+          </div>
+          <div>
+            <h3>02 · Season Touchpoints</h3>
+            <p>
+              Q3–Q4 2026 Call for Applications → Q1 2027 Regional Auditions (Vienna, Graz, Linz,
+              Salzburg) → Spring 2027 Leadership Bootcamp → Summer 2027 Grand Gala Finale in Vienna.
+            </p>
+          </div>
+          <div>
+            <h3>03 · Partnership Deliverables</h3>
+            <p>
+              Co-branded stage moments and category awards, editorial spotlight series in the
+              2027 Journal, VIP gala hospitality, contestant mentorship integration, and verified
+              logo placement across digital and print touchpoints.
+            </p>
+          </div>
+          <div>
+            <h3>04 · Direct Desk</h3>
+            <p>
+              For bespoke packages, media accreditation or interviews with Otunba Omotunde Komolafe:
+              {site.email} · {site.phone} · {site.city}.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initEnquiryForm } from '../scripts/engagement.js';
+  initEnquiryForm();
+</script>

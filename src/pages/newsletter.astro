@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/content.css';
+import { site } from '../data/site.js';
+
+const description =
+  'Subscribe to Miss Afro Austria 2027 season updates in English or German — auditions, finalist announcements, Vienna gala tickets and community stories.';
+---
+
+<BaseLayout title={`Newsletter — ${site.name}`} description={description}>
+  <PageHero
+    kicker="Season updates · EN / DE"
+    title="Follow the<br /><em>2027 season.</em>"
+    lede="Receive audition announcements, contestant introductions, Vienna gala ticket releases and stories from the 2027 journey — in English or German, with double opt-in and one-click preferences."
+    breadcrumb="Newsletter"
+    asideLabel="Privacy-first"
+    asideValue="GDPR double opt-in"
+    asideItems={[
+      'Bilingual EN / DE updates',
+      'Choose the topics you care about',
+      'Update preferences or unsubscribe anytime',
+      'Zero third-party ad trackers',
+    ]}
+  />
+
+  <section class="section section--paper" data-newsletter-portal>
+    <div class="container partner-split" style="align-items: start;">
+      <div data-nl-signup>
+        <p class="kicker">Subscribe</p>
+        <h2 class="display">Join the <em>list.</em></h2>
+        <p class="lede" style="margin-top: 1rem;">
+          Tell us what you would like to hear about and choose your preferred language.
+          We will send one confirmation link to verify your address.
+        </p>
+
+        <form class="enquiry-form" data-newsletter-form data-lang="en" novalidate style="margin-top: 1.6rem;">
+          <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+          <div class="enquiry-grid">
+            <div class="enquiry-field">
+              <label for="nl-email">Email address *</label>
+              <input id="nl-email" name="email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="enquiry-field">
+              <label for="nl-name">Name</label>
+              <input id="nl-name" name="fullName" type="text" placeholder="Your name (optional)" />
+            </div>
+            <div class="enquiry-field enquiry-field--full">
+              <label for="nl-lang">Preferred language</label>
+              <select id="nl-lang" name="language">
+                <option value="en">English (EN)</option>
+                <option value="de">Deutsch (DE)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 1rem;">
+            <p class="enquiry-field" style="margin-bottom: 0.4rem;">
+              <label>Topics</label>
+            </p>
+            <div class="newsletter-topics">
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="season" checked />
+                <span>Season announcements, journal stories & finalist reveals</span>
+              </label>
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="auditions" checked />
+                <span>Applicant & regional audition reminders (Vienna, Graz, Linz, Salzburg)</span>
+              </label>
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="events" checked />
+                <span>Vienna grand gala tickets & livestream alerts</span>
+              </label>
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="partners" />
+                <span>Brand partnerships, community events & press notices</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="newsletter-topic" style="margin-top: 0.9rem; font-size: 0.78rem; color: var(--muted);">
+            <input type="checkbox" name="consent" required />
+            <span>
+              I agree to receive email updates from Iroko Events International about Miss Afro Austria
+              2027 and confirm I have read the <a href="/privacy/" style="color: var(--gold-700); text-decoration: underline;">Privacy Policy</a>.
+              I can withdraw consent at any time.
+            </span>
+          </label>
+
+          <div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem;">
+            <button class="btn btn--gold" type="submit">
+              Subscribe (Double opt-in)
+              <Icon name="arrowRight" size={15} />
+            </button>
+            <p class="enquiry-status" data-newsletter-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <div data-nl-state hidden>
+        <div class="enquiry-form">
+          <p class="kicker">Newsletter status</p>
+          <h2 class="display" style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin-top: 0.6rem;" data-nl-state-title></h2>
+          <p class="lede" style="margin-top: 0.8rem;" data-nl-state-copy></p>
+
+          <form data-nl-preferences hidden style="margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line-dark);">
+            <div class="enquiry-field">
+              <label for="nl-pref-lang">Preferred language</label>
+              <select id="nl-pref-lang" name="language">
+                <option value="en">English (EN)</option>
+                <option value="de">Deutsch (DE)</option>
+              </select>
+            </div>
+            <div class="newsletter-topics" style="margin-top: 1rem;">
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="season" />
+                <span>Season announcements & journal</span>
+              </label>
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="auditions" />
+                <span>Audition & applicant reminders</span>
+              </label>
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="events" />
+                <span>Gala tickets & livestream</span>
+              </label>
+              <label class="newsletter-topic">
+                <input type="checkbox" name="topics" value="partners" />
+                <span>Partnerships & community events</span>
+              </label>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.1rem;">
+              <button class="btn btn--gold btn--small" type="submit">Save preferences</button>
+              <button class="btn btn--ink btn--small" type="button" data-nl-unsubscribe>Unsubscribe</button>
+            </div>
+            <p class="enquiry-status" data-nl-pref-status style="margin-top: 0.7rem;" role="status"></p>
+          </form>
+
+          <div style="margin-top: 1.4rem;">
+            <a class="link-arrow link-arrow--dark" href="/">Back to homepage →</a>
+          </div>
+        </div>
+      </div>
+
+      <aside class="eligibility-card">
+        <p class="eligibility-card__kicker">How it works</p>
+        <h2 class="eligibility-card__title">Respectful by design.</h2>
+        <ul class="checklist" style="margin-top: 1.2rem;">
+          <li>Enter your email and pick English or German.</li>
+          <li>Click the confirmation link we email you (double opt-in).</li>
+          <li>Every email includes a personal preference centre link.</li>
+          <li>Unsubscribe permanently with one click at any time.</li>
+        </ul>
+        <p class="eligibility-card__fine" style="margin-top: 1.2rem;">
+          Managed directly by {site.organizer} in Austria. No data is sold or shared with third-party advertisers.
+        </p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initNewsletterPortal } from '../scripts/engagement.js';
+  initNewsletterPortal();
+</script>

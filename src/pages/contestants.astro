@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/content.css';
+import { site } from '../data/site.js';
+
+const description =
+  'Meet the contestants of Miss Afro Austria 2027 — the women carrying African heritage, culture and leadership onto the Vienna stage.';
+---
+
+<BaseLayout title={`Contestants — ${site.name}`} description={description}>
+  <PageHero
+    kicker="The 2027 cast"
+    title="Meet the women<br /><em>of 2027.</em>"
+    lede="The contestants of Miss Afro Austria 2027 — their heritage, their stories and the purpose they are bringing to the Vienna stage."
+    breadcrumb="Contestants"
+    asideLabel="The season"
+    asideValue="Vienna · Summer 2027"
+    asideItems={[
+      'Finalists announced in 2027',
+      'Regional auditions in four cities',
+      'A leadership bootcamp before the finale',
+      'The crown awarded in Vienna',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="content-head" data-cast-filters hidden>
+        <div>
+          <p class="kicker">The directory</p>
+          <h2 class="display" style="font-size: clamp(1.9rem, 3.4vw, 2.8rem);">
+            Faces of the <em>season.</em>
+          </h2>
+        </div>
+        <div class="cast-filters">
+          <label class="sr-only" for="cast-search">Search contestants</label>
+          <input id="cast-search" type="search" placeholder="Search by name, heritage or city" data-cast-search />
+          <label class="sr-only" for="cast-heritage">Filter by heritage</label>
+          <select id="cast-heritage" data-cast-heritage>
+            <option value="">All heritages</option>
+          </select>
+          <label class="sr-only" for="cast-city">Filter by city</label>
+          <select id="cast-city" data-cast-city>
+            <option value="">All cities</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="content-loading" data-cast-loading>Loading the 2027 cast…</p>
+      <div class="cast-grid" data-cast-grid></div>
+
+      <div class="empty-state" data-cast-empty hidden>
+        <p class="kicker" style="justify-content: center;">The 2027 cast</p>
+        <h2 class="empty-state__title">The cast is being assembled.</h2>
+        <p class="empty-state__copy">
+          Finalists will be announced during the 2027 season. Applications are open now —
+          this could be your year.
+        </p>
+        <div class="empty-state__actions">
+          <a class="btn btn--gold" href="/apply/">
+            Apply for 2027
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ink" href="/about/">Read the story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <dialog class="cast-dialog" data-cast-dialog aria-label="Contestant profile">
+    <div class="cast-dialog__grid">
+      <div class="cast-dialog__media" data-cast-dialog-image></div>
+      <div class="cast-dialog__body">
+        <button class="cast-dialog__close" type="button" aria-label="Close profile" data-cast-dialog-close>
+          <Icon name="close" size={18} />
+        </button>
+        <p class="cast-dialog__meta" data-cast-dialog-meta></p>
+        <h2 class="cast-dialog__name" data-cast-dialog-name></h2>
+        <p class="cast-dialog__quote" data-cast-dialog-quote hidden></p>
+        <p class="cast-dialog__bio" data-cast-dialog-bio></p>
+        <div class="cast-dialog__actions">
+          <a class="btn btn--ink" href="/apply/" data-cast-dialog-apply>
+            Apply for 2027
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost" style="color: var(--ink); border-color: var(--line-dark-strong);" href="#" target="_blank" rel="noopener noreferrer" data-cast-dialog-video hidden>
+            Watch her story
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</BaseLayout>
+
+<script>
+  import { initContestants } from '../scripts/public-content.js';
+  initContestants();
+</script>

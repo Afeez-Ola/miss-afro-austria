@@ -28,7 +28,10 @@ import { site } from '../../data/site.js';
           <p class="p-kicker">2027 season</p>
           <h2 class="p-title" style="font-size: clamp(1.8rem, 3.2vw, 2.5rem);">Four steps to submitted.</h2>
         </div>
-        <p class="save-state" data-save-state data-state="idle">Loading your application…</p>
+        <div class="save-status-group">
+          <p class="save-state" data-save-state data-state="idle">Loading your application…</p>
+          <button class="save-retry" type="button" data-save-retry hidden>Retry save</button>
+        </div>
       </div>
 
       <div class="form-alert" data-form-alert role="alert" hidden style="margin-bottom: 1rem;"></div>
@@ -196,6 +199,9 @@ import { site } from '../../data/site.js';
                   <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-photo-input="headshot" aria-label="Upload headshot" />
                   <span class="photo-card__note">Face clearly visible. JPG, PNG, WebP or HEIC · max 5 MB.</span>
                   <span class="upload-status" data-upload-status="headshot"></span>
+                  <div class="upload-progress" data-upload-progress="headshot" hidden>
+                    <span class="upload-progress__bar"></span>
+                  </div>
                   <p class="field-error" data-error-for="headshot"></p>
                 </div>
 
@@ -208,6 +214,9 @@ import { site } from '../../data/site.js';
                   <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-photo-input="fullLength" aria-label="Upload full-length photograph" />
                   <span class="photo-card__note">Full body, standing, in good light. JPG, PNG, WebP or HEIC · max 5 MB.</span>
                   <span class="upload-status" data-upload-status="fullLength"></span>
+                  <div class="upload-progress" data-upload-progress="fullLength" hidden>
+                    <span class="upload-progress__bar"></span>
+                  </div>
                   <p class="field-error" data-error-for="fullLength"></p>
                 </div>
               </div>
@@ -314,7 +323,7 @@ import { site } from '../../data/site.js';
         <h2 class="locked-card__title">You have stepped forward.</h2>
         <p class="locked-card__copy">
           Thank you for applying to Miss Afro Austria 2027. Your application is with the
-          selection team. A confirmation will arrive in your inbox.
+          selection team. You can follow its status from your dashboard.
         </p>
         <div class="portal-actions" style="justify-content: center; margin-top: 1.2rem;">
           <a class="portal-btn portal-btn--gold" href="/portal/">Go to dashboard</a>

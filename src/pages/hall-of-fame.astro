@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import '../styles/content.css';
+import { site } from '../data/site.js';
+
+const milestones = [
+  {
+    year: '1994 · Foundation',
+    title: 'Iroko Events International is established',
+    copy: 'Cultural Ambassador Otunba Omotunde Komolafe establishes Iroko Events International with a mission to build high-craft cultural platforms celebrating African heritage and community leadership in Central Europe.',
+  },
+  {
+    year: '2001 · Budapest, Hungary',
+    title: 'Miss Afro Hungary breaks new ground',
+    copy: 'In 2001, Budapest hosts the inaugural Miss Afro Hungary — treating African heritage, intellect and representation not as a footnote, but as the headline across Central Europe.',
+  },
+  {
+    year: '2001–2026 · The Legacy',
+    title: 'Carrying the torch across Central Europe',
+    copy: 'Over two and a half decades, the Miss Afro platform has championed cultural diplomacy, community initiatives, fashion, creative entrepreneurship and women’s leadership across the diaspora.',
+  },
+  {
+    year: '2026–2027 · Vienna, Austria',
+    title: 'A new chapter opens in Austria',
+    copy: 'Moving west along the Danube, Miss Afro Austria 2027 brings regional auditions across Vienna, Graz, Linz and Salzburg, a spring leadership bootcamp and the summer 2027 grand gala finale in Vienna.',
+  },
+];
+
+const description =
+  'The Miss Afro Hall of Fame & Legacy — from Miss Afro Hungary in Budapest 2001 to Miss Afro Austria 2027 in Vienna.';
+---
+
+<BaseLayout title={`Hall of Fame & Legacy — ${site.name}`} description={description}>
+  <PageHero
+    kicker="2001 → 2027 · Legacy"
+    title="The Hall of<br /><em>Fame.</em>"
+    lede="From Budapest 2001 to Vienna 2027 — twenty-six years of African heritage, cultural leadership and women carrying the torch of excellence across Central Europe."
+    breadcrumb="Hall of Fame"
+    asideLabel="The lineage"
+    asideValue="Budapest 2001 → Vienna 2027"
+    asideItems={[
+      'Founded by Otunba Omotunde Komolafe',
+      'Produced by Iroko Events International (est. 1994)',
+      '2027 titleholder to be crowned in Vienna',
+      'Alumni & community impact projects',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">Visual timeline</p>
+        <h2 class="display">From the Danube<br /><em>to Vienna.</em></h2>
+        <p class="lede" style="margin-top: 1.1rem;">
+          A new pageant cannot invent twenty-six years of community trust. Miss Afro Austria
+          2027 stands directly on the shoulders of the pioneers who built this stage in 2001.
+        </p>
+        <div style="margin-top: 1.8rem;">
+          <a class="btn btn--ink" href="/about/">
+            Read the full story
+            <Icon name="arrowRight" size={15} />
+          </a>
+        </div>
+      </div>
+
+      <div class="legacy-timeline" data-reveal data-reveal-delay="100">
+        {
+          milestones.map((item) => (
+            <article class="legacy-milestone">
+              <p class="legacy-milestone__year">{item.year}</p>
+              <h3 class="legacy-milestone__title">{item.title}</h3>
+              <p class="legacy-milestone__copy">{item.copy}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="content-head">
+        <div>
+          <p class="kicker">Titleholders & alumnae</p>
+          <h2 class="display" style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">
+            The women who <em>carried it.</em>
+          </h2>
+        </div>
+        <a class="link-arrow link-arrow--dark" href="/contestants/">
+          View 2027 contestants
+          <Icon name="arrowRight" size={14} />
+        </a>
+      </div>
+
+      <p class="content-loading" data-alumni-loading>Loading titleholders & alumnae…</p>
+      <div class="cast-grid" data-alumni-grid></div>
+
+      <div class="empty-state" data-alumni-empty hidden>
+        <p class="kicker" style="justify-content: center;">2001 → 2027</p>
+        <h2 class="empty-state__title">The 2027 crown awaits its first Austrian titleholder.</h2>
+        <p class="empty-state__copy">
+          As past titleholders and the 2027 finalists are published by the editorial team, their
+          stories and community projects will appear here.
+        </p>
+        <div class="empty-state__actions">
+          <a class="btn btn--gold" href="/apply/">
+            Apply for 2027
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ink" href="/news/">Read the journal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
+
+<script>
+  import { initHallOfFame } from '../scripts/public-content.js';
+  initHallOfFame();
+</script>

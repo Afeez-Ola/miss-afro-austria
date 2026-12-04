@@ -1,12 +1,13 @@
 ---
 import PortalLayout from '../../layouts/PortalLayout.astro';
+import PortalPortrait from '../../components/PortalPortrait.astro';
 import { site } from '../../data/site.js';
 ---
 
 <PortalLayout title={`Create an account — ${site.name}`} bare>
   <section class="auth">
     <aside class="auth__brand">
-      <img class="auth__portrait" src="/brand/portal-portrait.webp" alt="" aria-hidden="true" />
+      <PortalPortrait />
       <div class="auth__brand-top">
         <a class="auth__brand-mark" href="/">
           <img src="/brand/logo-256.webp" width="512" height="512" alt="" />
@@ -22,6 +23,10 @@ import { site } from '../../data/site.js';
         </p>
       </div>
       <p class="auth__brand-footer">Vienna · Summer 2027</p>
+      <small class="auth__portrait-credit">
+        Archive portrait of Prissy Gomes · <a href="https://commons.wikimedia.org/wiki/File:Miss_Afrique_2021.jpg">CeciliaaaMariaaa</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped in display
+      </small>
     </aside>
 
     <div class="auth__panel">

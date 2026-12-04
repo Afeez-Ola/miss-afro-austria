@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { siteDe } from '../../data/site-de.js';
+
+const description =
+  'Werden Sie Partner oder Sponsor von Miss Afro Austria 2027. Erreichen Sie Österreichs afrikanische Diaspora, Kulturinstitutionen und junge Führungskräfte.';
+---
+
+<BaseLayout title={`Partner & Sponsoren — ${siteDe.name}`} description={description} lang="de" alternateHref="/partners/">
+  <PageHero
+    lang="de"
+    kicker="Partner & Sponsoren · 2027"
+    title="Partnerschaft mit einer <em>Bewegung.</em>"
+    lede="Miss Afro Austria 2027 verbindet Marken und Institutionen mit einer kreativen, vernetzten Community — glaubwürdig, sichtbar und mit gesellschaftlichem Mehrwert."
+    breadcrumb="Partner"
+    asideLabel="Die Plattform 2027"
+    asideValue="Wien · Sommer 2027"
+    asideItems={[
+      'Österreichweite Ausschreibung',
+      'Regionale Castings in vier Städten',
+      'Leadership-Bootcamp für Finalistinnen',
+      'Galafinale in Wien',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container partner-split">
+      <div data-reveal>
+        <p class="kicker">Wen Sie erreichen</p>
+        <h2 class="display">Ein Raum, der<br /><em>repräsentiert.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          Miss Afro Austria ist Treffpunkt für die afrikanische Diaspora in Österreich, den
+          Kultursektor, Medien und eine neue Generation europäischer Talente.
+        </p>
+        <ol class="partner-list" style="margin-top: 2rem;">
+          <li>Afrikanische Diaspora-Communities und Kulturvereine in ganz Österreich.</li>
+          <li>Junge Frauen (18–25 Jahre) sowie deren Familien und Netzwerke.</li>
+          <li>Kreative, Stylistinnen, Fotografen und Designer in Wien und darüber hinaus.</li>
+          <li>Kulturinstitutionen, Medien und Marken mit Fokus auf Diversität.</li>
+        </ol>
+      </div>
+
+      <div data-reveal data-reveal-delay="100">
+        <p class="kicker">Kooperationsmodelle</p>
+        <h2 class="display" style="font-size: clamp(1.9rem, 3vw, 2.6rem); margin-top: 1rem;">
+          Passgenau für <em>Ihre Marke.</em>
+        </h2>
+        <div class="tiers" style="margin-top: 1.6rem;">
+          <div class="tier">
+            <span class="tier__no">01</span>
+            <div>
+              <h3 class="tier__name">Presenting Partner</h3>
+              <span class="tier__desc">Integrierte Präsenz über Kampagne, Castings, Bootcamp und Wiener Galafinale.</span>
+            </div>
+            <span class="tier__tag">Founding</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">02</span>
+            <div>
+              <h3 class="tier__name">Kategorie-Partner</h3>
+              <span class="tier__desc">Beauty, Fashion, Reise, Hospitality, Medien, Kultur oder Technologie.</span>
+            </div>
+            <span class="tier__tag">Limitiert</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">03</span>
+            <div>
+              <h3 class="tier__name">Community Partner</h3>
+              <span class="tier__desc">Förderung von Zugänglichkeit, Mentoring und Leadership-Bootcamp.</span>
+            </div>
+            <span class="tier__tag">Offen</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">04</span>
+            <div>
+              <h3 class="tier__name">Medienpartner</h3>
+              <span class="tier__desc">Redaktionelle Formate, Interviews und Berichterstattung vom Finale.</span>
+            </div>
+            <span class="tier__tag">Offen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section vision">
+    <div class="container vision__inner">
+      <p class="kicker kicker--light" style="justify-content: center;">Sprechen wir</p>
+      <h2 class="vision__quote">Gestalten Sie die Saison 2027 <em>mit uns.</em></h2>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem;">
+        <a class="btn btn--gold" href="/de/press/#enquiry">
+          Partnerschaftsdossier freischalten
+          <Icon name="arrowRight" size={15} />
+        </a>
+        <a class="btn btn--ghost" href={siteDe.emailPartners}>
+          Direkt per E-Mail
+          <Icon name="arrowUpRight" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

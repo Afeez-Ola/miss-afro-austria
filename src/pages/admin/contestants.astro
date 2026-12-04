@@ -1,0 +1,126 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Contestants</h1>
+      <p>Build the 2027 cast directory — publish contestants when you are ready.</p>
+    </div>
+    <div class="admin-actions">
+      <button class="portal-btn portal-btn--ink portal-btn--small" type="button" data-new-contestant>New contestant</button>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-card admin-editor" data-editor hidden>
+      <div class="admin-editor__head">
+        <h2 class="admin-editor__title" data-editor-title>New contestant</h2>
+        <button class="portal-btn portal-btn--outline portal-btn--small" type="button" data-editor-close>Close</button>
+      </div>
+
+      <form data-contestant-form novalidate>
+        <input type="hidden" data-field-id />
+        <input type="hidden" data-field-image-key />
+        <div class="form-grid">
+          <div class="field">
+            <label for="contestant-name">Name</label>
+            <input id="contestant-name" data-field-name type="text" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="contestant-slug">Slug</label>
+            <input id="contestant-slug" data-field-slug type="text" maxlength="80" placeholder="Generated from the name if empty" />
+          </div>
+          <div class="field">
+            <label for="contestant-heritage">Heritage country</label>
+            <input id="contestant-heritage" data-field-heritage type="text" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="contestant-city">City</label>
+            <input id="contestant-city" data-field-city type="text" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="contestant-year">Year</label>
+            <input id="contestant-year" data-field-year type="number" min="2000" max="2100" value="2027" />
+          </div>
+          <div class="field">
+            <label for="contestant-status">Status</label>
+            <select id="contestant-status" data-field-status>
+              <option value="announced">Announced</option>
+              <option value="finalist" selected>Finalist</option>
+              <option value="winner">Winner</option>
+              <option value="alumni">Alumna</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contestant-order">Sort order</label>
+            <input id="contestant-order" data-field-order type="number" value="0" />
+          </div>
+          <div class="field">
+            <label for="contestant-video">Video URL</label>
+            <input id="contestant-video" data-field-video type="url" placeholder="https://…" />
+          </div>
+          <div class="field admin-editor__wide">
+            <label class="consent" style="font-size: 0.78rem;">
+              <input type="checkbox" data-field-published />
+              <span>Publish this profile in the public contestant directory.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="admin-media">
+          <div class="admin-media__preview" data-media-preview>No image</div>
+          <div class="admin-media__controls">
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-media-input aria-label="Upload contestant portrait" />
+            <span data-media-status>JPG, PNG, WebP or HEIC · max 12 MB</span>
+            <span class="admin-media__key" data-media-key></span>
+            <button class="admin-media__remove" type="button" data-media-remove>Remove image</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="contestant-bio">Bio</label>
+          <textarea id="contestant-bio" data-field-bio placeholder="A short biography for the public directory."></textarea>
+        </div>
+        <div class="admin-field">
+          <label for="contestant-quote">Quote</label>
+          <textarea id="contestant-quote" data-field-quote placeholder="A line in her own voice."></textarea>
+        </div>
+
+        <div class="portal-actions" style="margin-top: 0.9rem;">
+          <button class="portal-btn portal-btn--gold" type="submit" data-save-contestant>Save contestant</button>
+          <button class="portal-btn portal-btn--outline" type="button" data-editor-close>Cancel</button>
+        </div>
+        <p class="p-small" style="margin-top: 0.6rem;" data-form-status></p>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Heritage</th>
+              <th>City</th>
+              <th>Year</th>
+              <th>Status</th>
+              <th>Published</th>
+              <th>Order</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody data-contestant-rows>
+            <tr><td colspan="8" class="admin-empty">Loading contestants…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminContestants } from '../../scripts/admin-content.js';
+  initAdminContestants();
+</script>

@@ -10,7 +10,9 @@ const {
   asideValue,
   asideItems = [],
   compact = false,
+  lang = 'en',
 } = Astro.props;
+const isDe = lang === 'de';
 ---
 
 <section class:list={['page-hero', compact && 'page-hero--compact']}>
@@ -19,7 +21,7 @@ const {
     {
       breadcrumb && (
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href={isDe ? '/de/' : '/'}>{isDe ? 'Startseite' : 'Home'}</a>
           <span aria-hidden="true">/</span>
           <span>{breadcrumb}</span>
         </nav>

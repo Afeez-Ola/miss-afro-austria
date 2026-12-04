@@ -22,6 +22,8 @@ export const site = {
 export const nav = [
   { label: 'The story', href: '/about/' },
   { label: 'Experience', href: '/experience/' },
+  { label: 'Contestants', href: '/contestants/' },
+  { label: 'Journal', href: '/news/' },
   { label: 'Apply', href: '/apply/' },
   { label: 'Partners', href: '/partners/' },
   { label: 'Contact', href: '/contact/' },

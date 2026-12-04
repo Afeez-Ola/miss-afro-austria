@@ -1,24 +1,37 @@
 ---
 import Icon from './Icon.astro';
 import { phases, site } from '../data/site.js';
+import { phasesDe, siteDe } from '../data/site-de.js';
+
+const { lang = 'en' } = Astro.props;
+const isDe = lang === 'de';
+const items = isDe ? phasesDe : phases;
+const activeSite = isDe ? siteDe : site;
 ---
 
 <section class="section roadmap" id="roadmap">
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <p class="kicker">The journey</p>
-        <h2 class="display">Road to the <em>2027 crown.</em></h2>
+        <p class="kicker">{isDe ? 'Der Weg' : 'The journey'}</p>
+        {isDe ? (
+          <h2 class="display">Auf dem Weg zur <em>Krone 2027.</em></h2>
+        ) : (
+          <h2 class="display">Road to the <em>2027 crown.</em></h2>
+        )}
       </div>
       <p class="section-head__aside lede" data-reveal data-reveal-delay="120">
-        From the call for applications to the grand gala finale in Vienna — four phases,
-        one season, a place in the story.
+        {
+          isDe
+            ? 'Von der Bewerbung bis zum großen Galafinale in Wien — vier Phasen, eine Saison, ein Platz in der Geschichte.'
+            : 'From the call for applications to the grand gala finale in Vienna — four phases, one season, a place in the story.'
+        }
       </p>
     </div>
 
     <div class="roadmap__grid">
       {
-        phases.map((phase, index) => (
+        items.map((phase, index) => (
           <article class="phase" data-reveal data-reveal-delay={String(index * 100)}>
             <div class="phase__top">
               <span class="phase__no">{phase.no}</span>
@@ -36,8 +49,8 @@ import { phases, site } from '../data/site.js';
     </div>
 
     <div class="apply-bottom" data-reveal>
-      <a class="link-arrow link-arrow--dark" href={site.applyPath}>
-        Start your application
+      <a class="link-arrow link-arrow--dark" href={activeSite.applyPath}>
+        {isDe ? 'Bewerbung starten' : 'Start your application'}
         <Icon name="arrowRight" size={14} />
       </a>
     </div>

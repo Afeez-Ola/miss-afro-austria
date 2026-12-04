@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Pillars from '../../components/Pillars.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import aboutPortrait from '../../assets/about-portrait.jpg';
+import { siteDe } from '../../data/site-de.js';
+
+const description =
+  'Von Miss Afro Hungary in Budapest 2001 bis Miss Afro Austria 2027 in Wien — die Geschichte, Vision und die drei Säulen.';
+---
+
+<BaseLayout title={`Unsere Geschichte — ${siteDe.name}`} description={description} lang="de" alternateHref="/about/">
+  <PageHero
+    lang="de"
+    kicker="Unsere Geschichte"
+    title="Ein Erbe, das<br /><em>weitergetragen wird.</em>"
+    lede="2001 in Budapest geboren. Für 2027 in Wien neu gedacht. Miss Afro Austria ist das nächste Kapitel für Sichtbarkeit, Herkunft und die Stärke Schwarzer Frauen in Europa."
+    breadcrumb="Geschichte"
+    asideLabel="Der Weg"
+    asideValue="2001 → 2027"
+    asideItems={[
+      'Miss Afro Hungary, Budapest 2001',
+      'Iroko Events International, gegr. 1994',
+      'Miss Afro Austria, Wien 2027',
+    ]}
+  />
+
+  <section class="section section--paper about-story">
+    <div class="container about-story__grid">
+      <div class="about-story__media" data-reveal>
+        <figure class="about-story__portrait">
+          <Image
+            src={aboutPortrait}
+            alt="Gekrönte Teilnehmerin in Kente-Stoff für Miss Afro Austria 2027"
+            widths={[360, 536, 760]}
+            sizes="(max-width: 960px) 90vw, 34vw"
+            format="webp"
+            quality={86}
+            loading="lazy"
+          />
+          <figcaption class="about-story__caption">
+            <span>Kampagne 2027</span>
+            <span>Wien, Österreich</span>
+          </figcaption>
+        </figure>
+        <p class="about-story__mark">„Die Fackel der Exzellenz weitertragen.“</p>
+      </div>
+
+      <div class="about-story__body" data-reveal data-reveal-delay="100">
+        <p class="kicker">Wo alles begann</p>
+        <h2 class="display">Ein kultureller Meilenstein<br />an der Donau.</h2>
+
+        <p class="lede">
+          2001 entstand in Mitteleuropa eine Plattform, die afrikanische Herkunft nicht als
+          Randnotiz behandelte, sondern in den Mittelpunkt stellte.
+        </p>
+
+        <p>
+          Organisiert von Kulturbotschafter Otunba Omotunde Komolafe in Budapest, brach Miss Afro
+          Hungary neue Wege — als Raum für Empowerment, kulturellen Stolz und Repräsentation
+          Schwarzer Frauen, in dem Kultur, Intellekt und Ambition zusammengehören.
+        </p>
+
+        <p>
+          Produziert von Iroko Events International (gegründet 1994), führt Miss Afro Austria
+          2027 diesen Entwurf in Wien weiter — mit regionalen Castings in vier Städten, einem
+          Leadership-Bootcamp und dem großen Galafinale im Sommer 2027.
+        </p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem;">
+          <a class="btn btn--ink" href={siteDe.applyPath}>
+            Für 2027 bewerben
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost" style="color: var(--ink); border-color: var(--line-dark-strong);" href="/hall-of-fame/">
+            Hall of Fame entdecken
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Pillars lang="de" />
+  <CtaBand lang="de" />
+</BaseLayout>

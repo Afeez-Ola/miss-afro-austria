@@ -1,23 +1,35 @@
 ---
 import { looks } from '../data/site.js';
+import { looksDe } from '../data/site-de.js';
+
+const { lang = 'en' } = Astro.props;
+const isDe = lang === 'de';
+const items = isDe ? looksDe : looks;
 ---
 
 <section class="section looks" id="looks">
   <div class="container">
     <div class="section-head section-head--split">
       <div data-reveal>
-        <p class="kicker kicker--light">The four looks</p>
-        <h2 class="display">A stage for every<br /><em>expression.</em></h2>
+        <p class="kicker kicker--light">{isDe ? 'Die vier Looks' : 'The four looks'}</p>
+        {isDe ? (
+          <h2 class="display">Eine Bühne für jeden<br /><em>Ausdruck.</em></h2>
+        ) : (
+          <h2 class="display">A stage for every<br /><em>expression.</em></h2>
+        )}
       </div>
       <p class="section-head__aside lede" data-reveal data-reveal-delay="120">
-        Heritage, ease, confidence and couture. Four chapters of the same story — told in
-        fabric, colour and presence.
+        {
+          isDe
+            ? 'Herkunft, Leichtigkeit, Selbstvertrauen und Couture. Vier Kapitel derselben Geschichte — erzählt in Stoffen, Farbe und Präsenz.'
+            : 'Heritage, ease, confidence and couture. Four chapters of the same story — told in fabric, colour and presence.'
+        }
       </p>
     </div>
 
     <div class="looks__grid" data-reveal>
       {
-        looks.map((look) => (
+        items.map((look) => (
           <article class:list={['look', look.theme]}>
             <div class="look__content">
               <span class="look__no">{look.no}</span>

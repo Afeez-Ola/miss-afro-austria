@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+
+const description = 'Official ticket and livestream updates for the Miss Afro Austria 2027 finale in Vienna.';
+---
+
+<BaseLayout title={`Finale tickets & livestream — ${site.name}`} description={description}>
+  <PageHero
+    kicker="Vienna · Summer 2027"
+    title="See the <em>finale.</em>"
+    lede="Join us in Vienna as the 2027 contestants take the stage and Miss Afro Austria is crowned."
+    breadcrumb="Finale tickets"
+  />
+  <section class="section section--paper">
+    <div class="container partner-split">
+      <article>
+        <h2 class="display">Tickets</h2>
+        <p class="lede">Ticket sales will open once the venue, date and prices are confirmed.</p>
+        <a class="btn btn--ink" href="/newsletter/">Get ticket announcements</a>
+      </article>
+      <article>
+        <h2 class="display">Livestream</h2>
+        <p class="lede">Broadcast details will be published here once confirmed.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

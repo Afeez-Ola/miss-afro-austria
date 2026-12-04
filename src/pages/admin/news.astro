@@ -1,0 +1,109 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Journal</h1>
+      <p>Announcements, contestant stories, partner news and the road to the finale.</p>
+    </div>
+    <div class="admin-actions">
+      <a class="portal-btn portal-btn--outline portal-btn--small" href="/news/" target="_blank" rel="noopener noreferrer">View journal ↗</a>
+      <button class="portal-btn portal-btn--ink portal-btn--small" type="button" data-new-post>New article</button>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-card admin-editor" data-editor hidden>
+      <div class="admin-editor__head">
+        <h2 class="admin-editor__title" data-editor-title>New article</h2>
+        <button class="portal-btn portal-btn--outline portal-btn--small" type="button" data-editor-close>Close</button>
+      </div>
+
+      <form data-news-form novalidate>
+        <input type="hidden" data-field-id />
+        <input type="hidden" data-field-image-key />
+        <div class="form-grid">
+          <div class="field field--full">
+            <label for="news-title">Title</label>
+            <input id="news-title" data-field-title type="text" maxlength="200" required />
+          </div>
+          <div class="field">
+            <label for="news-slug">Slug</label>
+            <input id="news-slug" data-field-slug type="text" maxlength="80" placeholder="Generated from the title if empty" />
+          </div>
+          <div class="field">
+            <label for="news-category">Category</label>
+            <input id="news-category" data-field-category type="text" maxlength="60" value="Journal" />
+          </div>
+          <div class="field">
+            <label for="news-author">Author</label>
+            <input id="news-author" data-field-author type="text" maxlength="120" value="Miss Afro Austria" />
+          </div>
+          <div class="field">
+            <label for="news-status">Status</label>
+            <select id="news-status" data-field-status>
+              <option value="draft" selected>Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="news-published">Publish date</label>
+            <input id="news-published" data-field-published type="datetime-local" />
+          </div>
+        </div>
+
+        <div class="admin-media">
+          <div class="admin-media__preview" data-media-preview>No image</div>
+          <div class="admin-media__controls">
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-media-input aria-label="Upload article image" />
+            <span data-media-status>JPG, PNG, WebP or HEIC · max 12 MB</span>
+            <span class="admin-media__key" data-media-key></span>
+            <button class="admin-media__remove" type="button" data-media-remove>Remove image</button>
+          </div>
+        </div>
+
+        <div class="admin-field">
+          <label for="news-excerpt">Excerpt</label>
+          <textarea id="news-excerpt" data-field-excerpt placeholder="One or two sentences for the journal listing." style="min-height: 4rem;"></textarea>
+        </div>
+        <div class="admin-field">
+          <label for="news-body">Article</label>
+          <textarea id="news-body" data-field-body placeholder="Write the article. Separate paragraphs with a blank line." style="min-height: 16rem;"></textarea>
+        </div>
+
+        <div class="portal-actions" style="margin-top: 0.9rem;">
+          <button class="portal-btn portal-btn--gold" type="submit" data-save-post>Save article</button>
+          <button class="portal-btn portal-btn--outline" type="button" data-editor-close>Cancel</button>
+        </div>
+        <p class="p-small" style="margin-top: 0.6rem;" data-form-status></p>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Status</th>
+              <th>Published</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody data-news-rows>
+            <tr><td colspan="6" class="admin-empty">Loading articles…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminNews } from '../../scripts/admin-content.js';
+  initAdminNews();
+</script>

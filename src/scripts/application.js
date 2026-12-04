@@ -4,6 +4,7 @@ import {
   requireUser,
   showToast,
   statusLabel,
+  uploadWithProgress,
   wordCount,
 } from './api.js';
 
@@ -38,6 +39,7 @@ export async function initApplication() {
   const submittedPanel = document.querySelector('[data-submitted-panel]');
   const alert = document.querySelector('[data-form-alert]');
   const saveState = document.querySelector('[data-save-state]');
+  const saveRetryButton = document.querySelector('[data-save-retry]');
   const wordEl = document.querySelector('[data-word-count]');
   const emailInput = document.querySelector('[data-user-email]');
   const submitButton = form.querySelector('[data-submit]');
@@ -48,7 +50,10 @@ export async function initApplication() {
     saving: false,
     pending: false,
     timer: null,
+    retryTimer: null,
     dirty: false,
+    editVersion: 0,
+    submitting: false,
     photos: { headshot: false, fullLength: false },
     submitted: false,
   };
@@ -68,10 +73,14 @@ export async function initApplication() {
     dob.min = iso(earliest);
   }
 
-  const setSaveState = (message, kind = 'idle') => {
-    if (!(saveState instanceof HTMLElement)) return;
-    saveState.textContent = message;
-    saveState.dataset.state = kind;
+  const setSaveState = (message, kind = 'idle', showRetry = false) => {
+    if (saveState instanceof HTMLElement) {
+      saveState.textContent = message;
+      saveState.dataset.state = kind;
+    }
+    if (saveRetryButton instanceof HTMLButtonElement) {
+      saveRetryButton.hidden = !showRetry;
+    }
   };
 
   const showAlert = (message, tone = 'error') => {
@@ -225,25 +234,41 @@ export async function initApplication() {
     }
   };
 
-  const saveDraft = async () => {
-    if (!state.application) return;
+  const saveDraft = async ({ retryCount = 0, throwOnError = false } = {}) => {
+    if (!state.application || state.submitted || (state.submitting && !throwOnError)) return false;
+    window.clearTimeout(state.timer);
+    window.clearTimeout(state.retryTimer);
+    state.retryTimer = null;
     if (state.saving) {
       state.pending = true;
-      return;
+      return true;
     }
+    const version = state.editVersion;
     state.saving = true;
-    setSaveState('Saving…', 'saving');
+    setSaveState('Saving…', 'saving', false);
     try {
       const { application } = await api('/api/application', {
         method: 'PUT',
         body: JSON.stringify(collect()),
       });
       state.application = application;
-      state.dirty = false;
-      setSaveState('Saved just now', 'saved');
+      state.dirty = state.editVersion !== version;
+      if (!state.dirty) setSaveState('Saved just now', 'saved', false);
+      return true;
     } catch (error) {
-      setSaveState('Could not save — check your connection', 'error');
+      if (!throwOnError && retryCount < 2) {
+        const delay = 2000 * (retryCount + 1);
+        setSaveState(`Retrying save (${retryCount + 1}/2)…`, 'saving', false);
+        state.retryTimer = window.setTimeout(() => {
+          state.retryTimer = null;
+          saveDraft({ retryCount: retryCount + 1 });
+        }, delay);
+        return false;
+      }
+      setSaveState('Could not save — check your connection', 'error', true);
       showToast(error.message, 'error');
+      if (throwOnError) throw error;
+      return false;
     } finally {
       state.saving = false;
       if (state.pending) {
@@ -254,11 +279,18 @@ export async function initApplication() {
   };
 
   const scheduleSave = () => {
+    state.editVersion += 1;
     state.dirty = true;
-    setSaveState('Unsaved changes', 'idle');
+    setSaveState('Unsaved changes', 'idle', false);
     window.clearTimeout(state.timer);
-    state.timer = window.setTimeout(saveDraft, 900);
+    window.clearTimeout(state.retryTimer);
+    state.retryTimer = null;
+    state.timer = window.setTimeout(() => saveDraft(), 900);
   };
+
+  saveRetryButton?.addEventListener('click', () => {
+    saveDraft();
+  });
 
   const validateStep = (step) => {
     const values = collect();
@@ -309,6 +341,14 @@ export async function initApplication() {
   const validateAll = () => {
     const errors = {};
     for (const step of [1, 2, 3, 4]) Object.assign(errors, validateStep(step));
+    return errors;
+  };
+
+  const validateStepsBefore = (targetStep) => {
+    const errors = {};
+    for (let step = 1; step < targetStep; step += 1) {
+      Object.assign(errors, validateStep(step));
+    }
     return errors;
   };
 
@@ -417,6 +457,8 @@ export async function initApplication() {
   const uploadPhoto = async (kind, file) => {
     if (!file) return;
     const status = form.querySelector(`[data-upload-status="${kind}"]`);
+    const progressWrap = form.querySelector(`[data-upload-progress="${kind}"]`);
+    const progressBar = progressWrap?.querySelector('.upload-progress__bar');
     const errorTarget = form.querySelector(`[data-error-for="${kind}"]`);
     const setStatus = (message, dataState) => {
       if (status instanceof HTMLElement) {
@@ -424,9 +466,14 @@ export async function initApplication() {
         status.dataset.state = dataState || '';
       }
     };
+    const setProgress = (percent, visible) => {
+      if (progressWrap instanceof HTMLElement) progressWrap.hidden = !visible;
+      if (progressBar instanceof HTMLElement) progressBar.style.width = `${percent}%`;
+    };
 
     if (file.size > 5 * 1024 * 1024) {
       setStatus('Too large — 5 MB maximum', 'error');
+      setProgress(0, false);
       if (errorTarget) {
         errorTarget.textContent = 'Please choose a photo smaller than 5 MB.';
         errorTarget.classList.add('is-visible');
@@ -436,7 +483,8 @@ export async function initApplication() {
 
     const objectUrl = URL.createObjectURL(file);
     showPhoto(kind, objectUrl);
-    setStatus('Uploading…', 'uploading');
+    setStatus('Uploading… 0%', 'uploading');
+    setProgress(0, true);
     if (errorTarget) {
       errorTarget.textContent = '';
       errorTarget.classList.remove('is-visible');
@@ -447,13 +495,18 @@ export async function initApplication() {
     body.append('file', file);
 
     try {
-      await api('/api/application/photos', { method: 'POST', body });
+      await uploadWithProgress('/api/application/photos', body, (percent) => {
+        setProgress(percent, true);
+        setStatus(percent >= 100 ? 'Processing…' : `Uploading… ${percent}%`, 'uploading');
+      });
       state.photos[kind] = true;
       showPhoto(kind, `/api/application/photo/${URL_KIND[kind]}?t=${Date.now()}`);
-      setStatus('Uploaded', 'done');
+      setProgress(100, false);
+      setStatus('Uploaded ✓', 'done');
       URL.revokeObjectURL(objectUrl);
     } catch (error) {
       state.photos[kind] = false;
+      setProgress(0, false);
       setStatus(error.message, 'error');
       const image = form.querySelector(`[data-photo-preview="${kind}"]`);
       const placeholder = form.querySelector(`[data-photo-placeholder="${kind}"]`);
@@ -509,11 +562,11 @@ export async function initApplication() {
     button.addEventListener('click', () => {
       const target = Number(button.dataset.stepGo);
       if (target > state.step) {
-        const errors = validateStep(state.step);
+        const errors = validateStepsBefore(target);
         if (Object.keys(errors).length) {
-          showErrors(errors);
+          const first = showErrors(errors);
           showAlert('Please complete the highlighted fields before moving on.', 'error');
-          goToStep(state.step, true, false);
+          goToStep(first ? FIELD_STEP[first] || state.step : state.step, true, false);
           return;
         }
         clearErrors();
@@ -526,6 +579,7 @@ export async function initApplication() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (state.submitting || state.submitted || !state.application) return;
     const errors = validateAll();
     if (Object.keys(errors).length) {
       const first = showErrors(errors);
@@ -536,6 +590,8 @@ export async function initApplication() {
 
     showAlert('');
     clearErrors();
+    state.submitting = true;
+    form.inert = true;
     if (submitButton instanceof HTMLButtonElement) {
       submitButton.disabled = true;
       submitButton.dataset.label = submitButton.textContent || 'Submit application';
@@ -543,10 +599,13 @@ export async function initApplication() {
     }
 
     try {
+      window.clearTimeout(state.timer);
+      window.clearTimeout(state.retryTimer);
+      state.retryTimer = null;
       while (state.saving) {
         await new Promise((resolve) => window.setTimeout(resolve, 40));
       }
-      await saveDraft();
+      await saveDraft({ throwOnError: true });
       const { application } = await api('/api/application/submit', { method: 'POST' });
       state.application = application;
       state.submitted = true;
@@ -555,7 +614,7 @@ export async function initApplication() {
         submittedPanel.hidden = false;
         submittedPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      showToast('Application received. A confirmation will arrive by email.');
+      showToast('Application received. You can track its status from your dashboard.');
     } catch (error) {
       showAlert(error.message, 'error');
       if (error.errors) showErrors(error.errors);
@@ -563,6 +622,9 @@ export async function initApplication() {
         submitButton.disabled = false;
         submitButton.textContent = submitButton.dataset.label || 'Submit application';
       }
+    } finally {
+      state.submitting = false;
+      form.inert = false;
     }
   });
 
