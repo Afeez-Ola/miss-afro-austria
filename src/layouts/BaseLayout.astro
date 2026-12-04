@@ -13,8 +13,9 @@ const {
   bodyClass = '',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(image, Astro.site);
+const siteUrl = Astro.site ?? new URL('https://miss-afro-austria.pages.dev');
+const canonical = new URL(Astro.url.pathname, siteUrl);
+const imageUrl = new URL(image, siteUrl);
 const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 
 const organisation = {
@@ -22,8 +23,8 @@ const organisation = {
   '@type': 'Organization',
   name: 'Iroko Events International',
   alternateName: 'Miss Afro Austria',
-  url: Astro.site.href,
-  logo: new URL('/brand/logo.png', Astro.site).href,
+  url: siteUrl.href,
+  logo: new URL('/brand/logo.png', siteUrl).href,
   email: site.email,
   telephone: site.phone,
   foundingDate: '1994',
@@ -131,7 +132,7 @@ const schemas = [organisation, ...extraSchemas];
       );
 
       // Mobile menu ----------------------------------------------------------
-      const menu = document.getElementById('mobile-menu');
+      const menu = document.getElementById('mobile-menu') as HTMLDialogElement | null;
       const menuOpen = document.querySelector('[data-menu-open]');
       const menuClose = document.querySelector('[data-menu-close]');
 

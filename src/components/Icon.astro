@@ -39,7 +39,7 @@ const icons = {
   play: '<path d="M8 5.5v13l11-6.5-11-6.5Z"/>',
 };
 
-const paths = icons[name] ?? '';
+const paths = (icons as Record<string, string>)[name] ?? '';
 ---
 
 {
