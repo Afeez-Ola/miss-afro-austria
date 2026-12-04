@@ -3046,6 +3046,7 @@ ol {
   border: 1px solid rgba(36, 19, 38, 0.22);
   border-radius: 1px;
   background: #fffdf9;
+  color-scheme: light;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 300;
@@ -4151,5 +4152,15 @@ ol {
 
   .apply__aside {
     order: 2;
+  }
+}
+
+
+/* Mobile form ergonomics — prevent iOS focus zoom on light fields */
+@media (max-width: 700px) {
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 1rem;
   }
 }
