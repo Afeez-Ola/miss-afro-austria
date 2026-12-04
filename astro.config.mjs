@@ -7,7 +7,10 @@ export default defineConfig({
   site: 'https://miss-afro-austria.pages.dev',
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/thank-you/'),
+      filter: (page) =>
+        !page.includes('/thank-you/') &&
+        !page.includes('/portal/') &&
+        !page.includes('/admin/'),
     }),
   ],
   build: {

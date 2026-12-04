@@ -1,0 +1,108 @@
+---
+import '../styles/global.css';
+import '../styles/portal.css';
+import { site } from '../data/site.js';
+
+const { title = `Admin — ${site.name}`, description = 'Miss Afro Austria 2027 admin portal.' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const links = [
+  { label: 'Overview', href: '/admin/', key: '/admin' },
+  { label: 'Applications', href: '/admin/applications/', key: '/admin/applications' },
+  { label: 'Emails', href: '/admin/emails/', key: '/admin/emails' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15071f" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="portal-body admin-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <a class="admin-brand" href="/admin/">
+          <img src="/brand/logo-256.webp" width="512" height="512" alt="" />
+          <span>Miss Afro Austria <small>Admin · 2027</small></span>
+        </a>
+
+        <nav class="admin-nav" aria-label="Admin">
+          {
+            links.map((link) => (
+              <a href={link.href} aria-current={path === link.key ? 'page' : undefined}>
+                {link.label}
+                <span>↗</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="admin-sidebar__foot">
+          <div class="admin-user">
+            <strong data-admin-name>Administrator</strong>
+            <span data-admin-email></span>
+          </div>
+          <div class="admin-sidebar__links">
+            <a href="/" target="_blank" rel="noopener noreferrer">View website ↗</a>
+            <a href="/portal/" target="_blank" rel="noopener noreferrer">Applicant portal ↗</a>
+            <button type="button" data-signout>Sign out</button>
+          </div>
+        </div>
+      </aside>
+
+      <main id="main" class="admin-main">
+        <slot />
+        <div class="locked-card" data-admin-denied hidden style="margin-top: 1rem;">
+          <p class="p-kicker" style="justify-content: center;">Admin access</p>
+          <h2 class="locked-card__title">This area is for the team.</h2>
+          <p class="locked-card__copy">
+            Your account does not have administrator access. If you believe this is a mistake,
+            contact the Miss Afro Austria team.
+          </p>
+          <div class="portal-actions" style="justify-content: center; margin-top: 1.2rem;">
+            <a class="portal-btn portal-btn--gold" href="/portal/">Go to applicant portal</a>
+            <a class="portal-btn portal-btn--outline" href={`mailto:${site.email}`}>Email the team</a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script>
+      import { api, redirectToLogin } from '../scripts/api';
+      const nameEl = document.querySelector('[data-admin-name]');
+      const emailEl = document.querySelector('[data-admin-email]');
+
+      api('/api/auth/me')
+        .then(({ user }) => {
+          if (nameEl) nameEl.textContent = user.fullName;
+          if (emailEl) emailEl.textContent = user.email;
+        })
+        .catch((error) => {
+          if (error.status === 401) redirectToLogin();
+        });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-signout]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          try {
+            await api('/api/auth/logout', { method: 'POST' });
+          } catch {}
+          window.location.href = '/portal/login/';
+        });
+      });
+    </script>
+  </body>
+</html>

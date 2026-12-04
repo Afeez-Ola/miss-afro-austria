@@ -1,0 +1,76 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Applications</h1>
+      <p>Review, search and move applicants through the 2027 season.</p>
+    </div>
+    <div class="admin-actions">
+      <a class="portal-btn portal-btn--ink portal-btn--small" href="/api/admin/export">Export CSV</a>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-card">
+      <form class="admin-filter" data-filter-form>
+        <div class="field">
+          <label for="filter-q">Search</label>
+          <input id="filter-q" name="q" type="search" placeholder="Name, email, heritage, city" />
+        </div>
+        <div class="field">
+          <label for="filter-status">Status</label>
+          <select id="filter-status" name="status">
+            <option value="">All statuses</option>
+            <option value="draft">Draft</option>
+            <option value="submitted">Submitted</option>
+            <option value="under_review">In review</option>
+            <option value="shortlisted">Shortlisted</option>
+            <option value="audition">Audition</option>
+            <option value="finalist">Finalist</option>
+            <option value="declined">Not selected</option>
+            <option value="withdrawn">Withdrawn</option>
+          </select>
+        </div>
+        <button class="portal-btn portal-btn--ink portal-btn--small" type="submit">Filter</button>
+        <button class="portal-btn portal-btn--outline portal-btn--small" type="button" data-reset-filter>Reset</button>
+      </form>
+    </div>
+
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Email</th>
+              <th>Heritage</th>
+              <th>City</th>
+              <th>Audition</th>
+              <th>Status</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody data-application-rows>
+            <tr><td colspan="8" class="admin-empty">Loading applications…</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="admin-pagination">
+        <span data-pagination-summary></span>
+        <div class="admin-pagination__buttons">
+          <button class="portal-btn portal-btn--outline portal-btn--small" type="button" data-page-prev disabled>Previous</button>
+          <button class="portal-btn portal-btn--outline portal-btn--small" type="button" data-page-next disabled>Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminApplications } from '../../scripts/admin.js';
+  initAdminApplications();
+</script>

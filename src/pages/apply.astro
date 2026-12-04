@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ApplicationForm from '../components/ApplicationForm.astro';
 import Faq from '../components/Faq.astro';
-import Countdown from '../components/Countdown.astro';
 import Icon from '../components/Icon.astro';
 import { eligibility, faqs, site } from '../data/site.js';
 
@@ -20,7 +18,7 @@ const faqSchema = {
 };
 
 const description =
-  'Apply for Miss Afro Austria 2027. Open to women aged 18–25 of African origin living in Austria, or legally able to participate. Applications close 28 February 2027.';
+  'Apply for Miss Afro Austria 2027 through the official applicant portal. Open to women aged 18–25 of African origin living in Austria, or legally able to participate. Applications close 28 February 2027.';
 ---
 
 <BaseLayout
@@ -43,53 +41,126 @@ const description =
     ]}
   />
 
-  <section class="section apply" id="form">
-    <div class="container apply__grid">
-      <aside class="apply__aside">
-        <div class="aside-card">
-          <p class="aside-card__label">Deadline</p>
-          <h2 class="aside-card__title">{site.deadlineLabel}</h2>
-          <p class="aside-card__copy">Applications close at 23:59 CET. Early applications are reviewed first.</p>
-          <div style="margin-top: 1rem;">
-            <Countdown />
-          </div>
-          <a class="aside-card__link" href="#application-form">Go to the form</a>
-        </div>
-
-        <div class="aside-card">
-          <p class="aside-card__label">Eligibility</p>
-          <h2 class="aside-card__title">Before you begin.</h2>
-          <ul class="checklist" style="margin-top: 1rem;">
-            {eligibility.map((item) => <li>{item}</li>)}
-          </ul>
-          <a class="aside-card__link" href="/terms/">Read the full terms</a>
-        </div>
-
-        <div class="aside-card aside-card--dark">
-          <p class="aside-card__label">Need a hand?</p>
-          <h2 class="aside-card__title">We are here.</h2>
-          <p class="aside-card__copy">
-            Questions about eligibility, the form or accessibility? Write to us — we would
-            rather help than have you guess.
-          </p>
-          <a class="btn btn--ghost btn--small" style="margin-top: 1rem;" href={`mailto:${site.email}`}>
-            Email the team
-            <Icon name="arrowUpRight" size={14} />
-          </a>
-          <a class="aside-card__link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-            WhatsApp {site.phone}
-          </a>
-        </div>
-      </aside>
-
-      <div class="apply__form-col" id="application-form">
-        <ApplicationForm />
-        <p class="form-note" style="margin-top: 1.2rem;">
-          By applying you confirm that you meet the eligibility criteria and agree to the
-          <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. You can ask
-          us to delete your application at any time by emailing
-          <a href={`mailto:${site.email}`}>{site.email}</a>.
+  <section class="section section--paper" id="start">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">The applicant portal</p>
+        <h2 class="display">A better way to <em>apply.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          Your application now lives in a private portal. Create an account, work through it
+          at your own pace, upload your photographs securely and follow every update in one
+          place.
         </p>
+
+        <div class="partner-values" style="grid-template-columns: minmax(0, 1fr); margin-top: 2rem;">
+          <article class="partner-value">
+            <span class="partner-value__icon"><Icon name="calendar" size={20} /></span>
+            <h3 class="partner-value__title">Saved as you go</h3>
+            <p class="partner-value__copy">
+              Start today, finish tomorrow. Every field is saved automatically, so you never
+              lose a thought or a sentence.
+            </p>
+          </article>
+          <article class="partner-value">
+            <span class="partner-value__icon"><Icon name="star" size={20} /></span>
+            <h3 class="partner-value__title">Private by design</h3>
+            <p class="partner-value__copy">
+              Photographs and personal details are stored in the official Miss Afro Austria
+              portal and visible only to the selection team.
+            </p>
+          </article>
+          <article class="partner-value">
+            <span class="partner-value__icon"><Icon name="users" size={20} /></span>
+            <h3 class="partner-value__title">Follow your application</h3>
+            <p class="partner-value__copy">
+              See when your application is received, in review, shortlisted or invited to
+              audition — without chasing an inbox.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <aside class="eligibility-card" data-reveal data-reveal-delay="100">
+        <p class="eligibility-card__kicker">Start your application</p>
+        <h2 class="eligibility-card__title">Your next chapter begins here.</h2>
+        <p class="eligibility-card__deadline">
+          <Icon name="calendar" size={15} />
+          Deadline {site.deadlineLabel}
+        </p>
+        <ul class="checklist">
+          {eligibility.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <div data-guest-cta>
+          <a class="btn btn--gold btn--wide" href="/portal/register/" style="margin-top: 1.6rem;">
+            Create an applicant account
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost btn--wide" href="/portal/login/" style="margin-top: 0.6rem;">
+            Already started? Sign in
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+
+        <div data-user-cta hidden>
+          <a class="btn btn--gold btn--wide" href="/portal/apply/" style="margin-top: 1.6rem;" data-continue-link>
+            Continue your application
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost btn--wide" href="/portal/" style="margin-top: 0.6rem;">
+            Go to your dashboard
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+
+        <p class="eligibility-card__fine" style="margin-top: 1.2rem;">
+          Applying is free. Our only official channels are this website,
+          irokoawards@gmail.com and +36 20 351 0972.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container partner-split" style="align-items: start;">
+      <div data-reveal>
+        <p class="kicker">Before you begin</p>
+        <h2 class="display" style="font-size: clamp(1.9rem, 3.4vw, 2.8rem);">
+          What sits inside the portal.
+        </h2>
+        <ol class="partner-list" style="margin-top: 1.6rem;">
+          <li><strong>About you</strong> — your name, contact, city, heritage and residency.</li>
+          <li><strong>Your story</strong> — a 200–300 word personal statement and preferred audition city.</li>
+          <li><strong>Photographs</strong> — a headshot and a full-length photograph, uploaded securely.</li>
+          <li><strong>Review & submit</strong> — check every answer and send it to the selection team.</li>
+        </ol>
+        <p class="small muted" style="margin-top: 1.2rem;">
+          You will need a valid email address and about 20 minutes. You can save a draft and
+          return as many times as you need before {site.deadlineLabel}.
+        </p>
+      </div>
+
+      <div class="eligibility-card" data-reveal data-reveal-delay="100">
+        <p class="eligibility-card__kicker">After you submit</p>
+        <h2 class="eligibility-card__title">What happens next.</h2>
+        <div class="timeline" style="margin-top: 1.4rem; display: grid; gap: 1rem;">
+          <div>
+            <p class="eligibility-card__kicker" style="color: var(--gold-300);">01 · Confirmation</p>
+            <p class="small" style="color: var(--muted-light); margin-top: 0.25rem;">You receive a confirmation email and can track your status in the portal.</p>
+          </div>
+          <div>
+            <p class="eligibility-card__kicker" style="color: var(--gold-300);">02 · Review</p>
+            <p class="small" style="color: var(--muted-light); margin-top: 0.25rem;">The selection team reads every application and updates your status.</p>
+          </div>
+          <div>
+            <p class="eligibility-card__kicker" style="color: var(--gold-300);">03 · Audition</p>
+            <p class="small" style="color: var(--muted-light); margin-top: 0.25rem;">Shortlisted applicants are invited to a regional audition in Q1 2027.</p>
+          </div>
+          <div>
+            <p class="eligibility-card__kicker" style="color: var(--gold-300);">04 · The season</p>
+            <p class="small" style="color: var(--muted-light); margin-top: 0.25rem;">Finalists enter the 2027 bootcamp before the grand gala finale in Vienna.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -106,22 +177,42 @@ const description =
     <div class="container">
       <div class="section-head section-head--split" style="margin-bottom: 0;">
         <div>
-          <p class="kicker">What happens next</p>
+          <p class="kicker">Need a hand?</p>
           <h2 class="display" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">
-            From inbox to <em>audition.</em>
+            We would rather <em>help.</em>
           </h2>
         </div>
         <div class="section-head__aside">
           <p class="small muted">
-            We review applications as they arrive. If you are shortlisted, we will invite you
-            to a regional audition in Vienna, Graz, Linz or Salzburg in Q1 2027.
+            If anything about the portal is unclear — eligibility, the form, accessibility or
+            photographs — write to us before you submit.
           </p>
           <p class="small muted" style="margin-top: 0.7rem;">
-            If you do not hear from us within 48 hours of applying, email
-            <a href={`mailto:${site.email}`} style="color: var(--gold-700); text-decoration: underline; text-underline-offset: 2px;">{site.email}</a>.
+            <a href={`mailto:${site.email}`} style="color: var(--gold-700);">{site.email}</a>
+            · <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" style="color: var(--gold-700);">{site.phone}</a>
           </p>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { api } from '../scripts/api.js';
+
+  async function updateApplyCta() {
+    try {
+      await api('/api/auth/me');
+      document.querySelectorAll('[data-guest-cta]').forEach((element) => {
+        if (element instanceof HTMLElement) element.hidden = true;
+      });
+      document.querySelectorAll('[data-user-cta]').forEach((element) => {
+        if (element instanceof HTMLElement) element.hidden = false;
+      });
+    } catch {
+      // A guest can use the create-account and sign-in buttons.
+    }
+  }
+
+  updateApplyCta();
+</script>

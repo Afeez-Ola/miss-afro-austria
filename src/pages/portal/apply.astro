@@ -1,0 +1,330 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { site } from '../../data/site.js';
+---
+
+<PortalLayout title={`Your application — ${site.name}`}>
+  <div class="portal-hero">
+    <div class="portal-hero__inner">
+      <div>
+        <p class="p-kicker">Miss Afro Austria 2027</p>
+        <h1>Your application, <em>in your words.</em></h1>
+        <p>
+          Take your time. Your progress saves automatically, and you can return whenever you
+          need. The four steps take about 20 minutes.
+        </p>
+      </div>
+      <div class="portal-date">
+        <span>Deadline</span>
+        <strong>{site.deadlineLabel}</strong>
+      </div>
+    </div>
+  </div>
+
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="app-head">
+        <div>
+          <p class="p-kicker">2027 season</p>
+          <h2 class="p-title" style="font-size: clamp(1.8rem, 3.2vw, 2.5rem);">Four steps to submitted.</h2>
+        </div>
+        <p class="save-state" data-save-state data-state="idle">Loading your application…</p>
+      </div>
+
+      <div class="form-alert" data-form-alert role="alert" hidden style="margin-bottom: 1rem;"></div>
+
+      <div class="app-layout" data-app-layout hidden>
+        <div>
+          <ol class="stepper" aria-label="Application steps">
+            <li><button class="stepper__item" type="button" data-step-go="1"><span>01</span>About you</button></li>
+            <li><button class="stepper__item" type="button" data-step-go="2"><span>02</span>Your story</button></li>
+            <li><button class="stepper__item" type="button" data-step-go="3"><span>03</span>Photographs</button></li>
+            <li><button class="stepper__item" type="button" data-step-go="4"><span>04</span>Review</button></li>
+          </ol>
+
+          <form class="app-panel portal-form" data-application-form novalidate>
+            <section class="step-panel" data-step-panel="1">
+              <div class="app-panel__head">
+                <p class="p-kicker">Step 01</p>
+                <h2 class="app-panel__title">About you.</h2>
+                <p class="app-panel__copy">The essentials. Use the contact details you check most often.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="pf-full-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                  <input id="pf-full-name" data-field="fullName" type="text" autocomplete="name" maxlength="80" placeholder="First and last name" required />
+                  <p class="field-error" data-error-for="fullName"></p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-dob">Date of birth <span class="req" aria-hidden="true">*</span></label>
+                  <input id="pf-dob" data-field="dateOfBirth" type="date" autocomplete="bday" required aria-describedby="pf-dob-hint" />
+                  <p class="field__hint" id="pf-dob-hint">Applicants must be 18–25 at the time of application.</p>
+                  <p class="field-error" data-error-for="dateOfBirth"></p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-email">Email address</label>
+                  <input id="pf-email" type="email" autocomplete="email" readonly aria-describedby="pf-email-hint" data-user-email />
+                  <p class="field__hint" id="pf-email-hint">This is the email on your portal account.</p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+                  <input id="pf-phone" data-field="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+43 …" required />
+                  <p class="field-error" data-error-for="phone"></p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-city">City in Austria <span class="req" aria-hidden="true">*</span></label>
+                  <input id="pf-city" data-field="city" type="text" autocomplete="address-level2" placeholder="Vienna, Graz, Linz…" required />
+                  <p class="field-error" data-error-for="city"></p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-instagram">Instagram <span class="small muted">(optional)</span></label>
+                  <input id="pf-instagram" data-field="instagram" type="text" placeholder="@yourhandle" maxlength="80" />
+                </div>
+
+                <div class="field">
+                  <label for="pf-heritage">Heritage country <span class="req" aria-hidden="true">*</span></label>
+                  <input id="pf-heritage" data-field="heritage" type="text" placeholder="Country or countries of African heritage" required />
+                  <p class="field-error" data-error-for="heritage"></p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-residency">Residency status in Austria <span class="req" aria-hidden="true">*</span></label>
+                  <select id="pf-residency" data-field="residency" required>
+                    <option value="">Please choose</option>
+                    <option>Austrian citizen</option>
+                    <option>Austrian permanent resident</option>
+                    <option>Valid residence permit</option>
+                    <option>Visa or other legal right to participate</option>
+                    <option>Other — I will explain by email</option>
+                  </select>
+                  <p class="field-error" data-error-for="residency"></p>
+                </div>
+
+                <div class="field">
+                  <label for="pf-occupation">Occupation or studies <span class="small muted">(optional)</span></label>
+                  <input id="pf-occupation" data-field="occupation" type="text" placeholder="Student, profession or passion" />
+                </div>
+
+                <div class="field">
+                  <label for="pf-heard">How did you hear about us? <span class="small muted">(optional)</span></label>
+                  <select id="pf-heard" data-field="heard">
+                    <option value="">Select one</option>
+                    <option>Instagram</option>
+                    <option>TikTok</option>
+                    <option>A friend or family member</option>
+                    <option>Community event or church</option>
+                    <option>Iroko Events International</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <span class="p-small">Step 1 of 4</span>
+                <div class="step-actions__right">
+                  <button class="portal-btn portal-btn--gold" type="button" data-next-step>Continue to your story</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step-panel="2">
+              <div class="app-panel__head">
+                <p class="p-kicker">Step 02</p>
+                <h2 class="app-panel__title">Your story.</h2>
+                <p class="app-panel__copy">This is the heart of your application. Write in your own voice — no need for pageant polish.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="pf-statement">Personal statement <span class="req" aria-hidden="true">*</span></label>
+                  <textarea
+                    id="pf-statement"
+                    data-field="statement"
+                    rows="12"
+                    placeholder="Who are you, what does your heritage mean to you, and why do you want to be Miss Afro Austria 2027?"
+                    aria-describedby="pf-statement-hint pf-word-count"
+                    required
+                  ></textarea>
+                  <p class="field__hint" id="pf-statement-hint">200–300 words about yourself, your heritage, and why you want to represent Miss Afro Austria 2027.</p>
+                  <p class="field__count" id="pf-word-count" data-word-count>0 / 200–300 words</p>
+                  <p class="field-error" data-error-for="statement"></p>
+                </div>
+
+                <div class="field field--full">
+                  <label for="pf-audition">Preferred audition city <span class="req" aria-hidden="true">*</span></label>
+                  <select id="pf-audition" data-field="preferredCity" required>
+                    <option value="">Please choose</option>
+                    <option>Vienna</option>
+                    <option>Graz</option>
+                    <option>Linz</option>
+                    <option>Salzburg</option>
+                    <option>I can travel to any city</option>
+                  </select>
+                  <p class="field__hint">Regional auditions are planned for Q1 2027. We will confirm dates with shortlisted applicants.</p>
+                  <p class="field-error" data-error-for="preferredCity"></p>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button class="portal-btn portal-btn--outline" type="button" data-prev-step>Back</button>
+                <div class="step-actions__right">
+                  <button class="portal-btn portal-btn--gold" type="button" data-next-step>Continue to photographs</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step-panel="3">
+              <div class="app-panel__head">
+                <p class="p-kicker">Step 03</p>
+                <h2 class="app-panel__title">Photographs.</h2>
+                <p class="app-panel__copy">One clear headshot and one full-length photograph. Natural light, recent, and unmistakably you.</p>
+              </div>
+
+              <div class="photo-grid">
+                <div class="photo-card">
+                  <div class="photo-card__preview">
+                    <img data-photo-preview="headshot" alt="Your headshot preview" hidden />
+                    <span class="photo-card__placeholder" data-photo-placeholder="headshot">No headshot yet</span>
+                  </div>
+                  <span class="photo-card__label">Headshot <span class="req" aria-hidden="true">*</span></span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-photo-input="headshot" aria-label="Upload headshot" />
+                  <span class="photo-card__note">Face clearly visible. JPG, PNG, WebP or HEIC · max 5 MB.</span>
+                  <span class="upload-status" data-upload-status="headshot"></span>
+                  <p class="field-error" data-error-for="headshot"></p>
+                </div>
+
+                <div class="photo-card">
+                  <div class="photo-card__preview">
+                    <img data-photo-preview="fullLength" alt="Your full-length photo preview" hidden />
+                    <span class="photo-card__placeholder" data-photo-placeholder="fullLength">No full-length photo yet</span>
+                  </div>
+                  <span class="photo-card__label">Full-length photograph <span class="req" aria-hidden="true">*</span></span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" data-photo-input="fullLength" aria-label="Upload full-length photograph" />
+                  <span class="photo-card__note">Full body, standing, in good light. JPG, PNG, WebP or HEIC · max 5 MB.</span>
+                  <span class="upload-status" data-upload-status="fullLength"></span>
+                  <p class="field-error" data-error-for="fullLength"></p>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="pf-photo-link">Link to more photos <span class="small muted">(optional)</span></label>
+                  <input id="pf-photo-link" data-field="photoLink" type="url" placeholder="Google Drive, Dropbox or Instagram link" />
+                  <p class="field__hint">If your files are larger than 5 MB, share a link or email them to irokoawards@gmail.com with your name.</p>
+                  <p class="field-error" data-error-for="photoLink"></p>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button class="portal-btn portal-btn--outline" type="button" data-prev-step>Back</button>
+                <div class="step-actions__right">
+                  <button class="portal-btn portal-btn--gold" type="button" data-next-step>Review your application</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step-panel="4">
+              <div class="app-panel__head">
+                <p class="p-kicker">Step 04</p>
+                <h2 class="app-panel__title">Review & submit.</h2>
+                <p class="app-panel__copy">Read it once more. You can still edit until the selection team begins its review.</p>
+              </div>
+
+              <div data-review></div>
+
+              <div class="consent-list">
+                <label class="consent">
+                  <input type="checkbox" data-field="consentTruthful" />
+                  <span>I confirm that the information in this application is true and complete, and that I meet the eligibility criteria for Miss Afro Austria 2027.</span>
+                </label>
+                <p class="field-error" data-error-for="consentTruthful"></p>
+
+                <label class="consent">
+                  <input type="checkbox" data-field="consentAvailability" />
+                  <span>If selected, I am available to attend auditions, rehearsals, media engagements and official Miss Afro Austria 2027 activities.</span>
+                </label>
+                <p class="field-error" data-error-for="consentAvailability"></p>
+
+                <label class="consent">
+                  <input type="checkbox" data-field="consentPrivacy" />
+                  <span>I consent to Iroko Events International processing my application and photographs for the 2027 selection process, as described in the <a href="/privacy/">Privacy Policy</a>.</span>
+                </label>
+                <p class="field-error" data-error-for="consentPrivacy"></p>
+
+                <label class="consent">
+                  <input type="checkbox" data-field="newsletter" />
+                  <span>I would like to receive occasional updates about Miss Afro Austria 2027.</span>
+                </label>
+              </div>
+
+              <div class="step-actions">
+                <button class="portal-btn portal-btn--outline" type="button" data-prev-step>Back</button>
+                <div class="step-actions__right">
+                  <button class="portal-btn portal-btn--gold" type="submit" data-submit>Submit application</button>
+                </div>
+              </div>
+            </section>
+          </form>
+        </div>
+
+        <aside class="app-aside">
+          <article class="card card--dark">
+            <p class="card__label">Deadline</p>
+            <h2 class="card__title">{site.deadlineLabel}</h2>
+            <p class="card__copy">Applications close at 23:59 CET. Your draft is saved automatically.</p>
+          </article>
+
+          <article class="card">
+            <p class="card__label">Before you submit</p>
+            <ul class="app-aside__list">
+              <li>Two photographs — headshot and full-length.</li>
+              <li>A personal statement of 200–300 words.</li>
+              <li>Your heritage and residency details.</li>
+              <li>Consent to the terms and privacy policy.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card__label">Need a hand?</p>
+            <p class="card__copy">Email <a class="portal-link" href={`mailto:${site.email}`}>{site.email}</a> or message us on WhatsApp. We are happy to help.</p>
+          </article>
+        </aside>
+      </div>
+
+      <div class="locked-card" data-locked hidden>
+        <span class="locked-card__icon" aria-hidden="true">✓</span>
+        <p class="p-kicker" style="justify-content: center;">Application locked</p>
+        <h2 class="locked-card__title" data-locked-title>Your application is in review.</h2>
+        <p class="locked-card__copy" data-locked-copy></p>
+        <div class="portal-actions" style="justify-content: center; margin-top: 1.2rem;">
+          <a class="portal-btn portal-btn--gold" href="/portal/">Back to dashboard</a>
+          <a class="portal-btn portal-btn--outline" href={`mailto:${site.email}`}>Email the team</a>
+        </div>
+      </div>
+
+      <div class="locked-card" data-submitted-panel hidden>
+        <span class="locked-card__icon" aria-hidden="true">✓</span>
+        <p class="p-kicker" style="justify-content: center;">Application received</p>
+        <h2 class="locked-card__title">You have stepped forward.</h2>
+        <p class="locked-card__copy">
+          Thank you for applying to Miss Afro Austria 2027. Your application is with the
+          selection team. A confirmation will arrive in your inbox.
+        </p>
+        <div class="portal-actions" style="justify-content: center; margin-top: 1.2rem;">
+          <a class="portal-btn portal-btn--gold" href="/portal/">Go to dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script>
+  import { initApplication } from '../../scripts/application.js';
+  initApplication();
+</script>

@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /thank-you/
 Disallow: /404
+Disallow: /portal/
+Disallow: /admin/
 
 Sitemap: https://miss-afro-austria.pages.dev/sitemap-index.xml

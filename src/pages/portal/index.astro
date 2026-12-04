@@ -1,0 +1,114 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { site } from '../../data/site.js';
+---
+
+<PortalLayout title={`Dashboard — ${site.name}`}>
+  <div class="portal-hero">
+    <div class="portal-hero__inner">
+      <div>
+        <p class="p-kicker">Applicant portal</p>
+        <h1>Welcome, <em data-first-name>applicant</em>.</h1>
+        <p>
+          This is your home for the 2027 season. Start or continue your application, upload
+          your photographs and follow every update in one place.
+        </p>
+      </div>
+      <div class="portal-date">
+        <span>Applications close</span>
+        <strong>{site.deadlineLabel}</strong>
+      </div>
+    </div>
+  </div>
+
+  <section class="portal-section">
+    <div class="portal-container">
+      <div class="portal-grid" data-portal-content>
+        <div class="stack">
+          <article class="card status-card" data-status-card>
+            <div class="card__head">
+              <div>
+                <p class="card__label">Your 2027 application</p>
+                <h2 class="status-card__title" data-status-title>Loading your application…</h2>
+              </div>
+              <span data-status-badge></span>
+            </div>
+            <p class="status-card__copy" data-status-copy></p>
+            <div class="status-card__actions" data-status-actions></div>
+          </article>
+
+          <article class="card">
+            <div class="card__head">
+              <div>
+                <p class="card__label">Application summary</p>
+                <h2 class="card__title">Your details, at a glance.</h2>
+              </div>
+              <a class="portal-link" href="/portal/apply/" data-edit-link>Edit application</a>
+            </div>
+            <dl class="detail-list" data-app-details></dl>
+            <p class="p-small" data-app-empty>Nothing saved yet. Your draft will appear here as you fill it in.</p>
+          </article>
+        </div>
+
+        <aside class="stack">
+          <article class="card card--dark">
+            <p class="card__label">The deadline</p>
+            <h2 class="card__title">{site.deadlineLabel}</h2>
+            <p class="card__copy" data-countdown>Loading…</p>
+            <p class="card__copy">
+              Applications close at 23:59 CET. Early applications are reviewed first.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card__label">Your progress</p>
+            <h2 class="card__title">Five steps to submitted.</h2>
+            <div class="progress-list" data-progress>
+              <div class="progress-step" data-step="account">
+                <span class="progress-step__dot">1</span>
+                <span>Account created</span>
+              </div>
+              <div class="progress-step" data-step="started">
+                <span class="progress-step__dot">2</span>
+                <span>Application started</span>
+              </div>
+              <div class="progress-step" data-step="statement">
+                <span class="progress-step__dot">3</span>
+                <span>Personal statement</span>
+              </div>
+              <div class="progress-step" data-step="photos">
+                <span class="progress-step__dot">4</span>
+                <span>Photographs uploaded</span>
+              </div>
+              <div class="progress-step" data-step="submitted">
+                <span class="progress-step__dot">5</span>
+                <span>Submitted for review</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card__label">Need a hand?</p>
+            <p class="card__copy">
+              Questions about the form, eligibility or accessibility? We would rather help
+              than have you guess.
+            </p>
+            <div class="portal-actions" style="margin-top: 0.9rem;">
+              <a class="portal-btn portal-btn--outline portal-btn--small" href={`mailto:${site.email}`}>
+                Email the team
+              </a>
+              <a class="portal-btn portal-btn--outline portal-btn--small" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+            </div>
+          </article>
+        </aside>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script>
+  import { initDashboard } from '../../scripts/dashboard.js';
+  initDashboard();
+</script>

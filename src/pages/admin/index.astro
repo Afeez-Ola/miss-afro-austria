@@ -1,0 +1,82 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Overview</h1>
+      <p>The 2027 application season, at a glance.</p>
+    </div>
+    <div class="admin-actions">
+      <a class="portal-btn portal-btn--outline portal-btn--small" href="/admin/applications/">All applications</a>
+      <a class="portal-btn portal-btn--ink portal-btn--small" href="/api/admin/export">Export CSV</a>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-stats">
+      <div class="admin-stat">
+        <span class="admin-stat__label">Total applications</span>
+        <strong class="admin-stat__value" data-stat="total">—</strong>
+        <span class="admin-stat__note">All drafts and submissions</span>
+      </div>
+      <div class="admin-stat">
+        <span class="admin-stat__label">Submitted</span>
+        <strong class="admin-stat__value" data-stat="submitted">—</strong>
+        <span class="admin-stat__note">Awaiting review or in review</span>
+      </div>
+      <div class="admin-stat">
+        <span class="admin-stat__label">Shortlisted / audition</span>
+        <strong class="admin-stat__value" data-stat="shortlisted">—</strong>
+        <span class="admin-stat__note">Moving through the selection</span>
+      </div>
+      <div class="admin-stat">
+        <span class="admin-stat__label">Finalists</span>
+        <strong class="admin-stat__value" data-stat="finalist">—</strong>
+        <span class="admin-stat__note">The 2027 cast</span>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card__head">
+        <div>
+          <h2 class="admin-card__title">Recent applications</h2>
+          <p class="p-small">Latest activity across the portal.</p>
+        </div>
+        <a class="portal-link p-small" href="/admin/applications/">View all →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Heritage</th>
+              <th>Status</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody data-recent-rows>
+            <tr><td colspan="4" class="admin-empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div class="admin-card__head">
+        <div>
+          <h2 class="admin-card__title">Email delivery</h2>
+          <p class="p-small">Application confirmations, admin alerts and status updates.</p>
+        </div>
+        <a class="portal-link p-small" href="/admin/emails/">View outbox →</a>
+      </div>
+      <p class="p-small" data-email-summary>Loading…</p>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminDashboard } from '../../scripts/admin.js';
+  initAdminDashboard();
+</script>

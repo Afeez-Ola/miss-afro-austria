@@ -4,8 +4,6 @@ import { queueEmail } from '../../../_lib/email.js';
 import { APPLICATION_STATUSES } from '../../../_lib/validate.js';
 import { cleanText, csrfValid, fail, nowIso, ok, readJson } from '../../../_lib/utils.js';
 
-const NOTIFY_STATUSES = new Set(['shortlisted', 'audition', 'finalist', 'declined']);
-
 const STATUS_COPY = {
   shortlisted: {
     subject: 'You have been shortlisted — Miss Afro Austria 2027',

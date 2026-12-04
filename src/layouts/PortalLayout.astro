@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import '../styles/portal.css';
+import { site } from '../data/site.js';
+
+const {
+  title = `Applicant portal — ${site.name}`,
+  description = 'Your Miss Afro Austria 2027 applicant portal.',
+  bare = false,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const navItems = [
+  { label: 'Dashboard', href: '/portal/' },
+  { label: 'My application', href: '/portal/apply/' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15071f" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/bodoni-moda-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class="portal-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="portal-shell">
+      <header class="portal-header">
+        <div class="portal-header__inner">
+          <a class="portal-brand" href="/portal/">
+            <img src="/brand/logo-256.webp" width="512" height="512" alt="" />
+            <span>Miss Afro Austria <small>2027 · Applicant portal</small></span>
+          </a>
+
+          {!bare && (
+            <>
+              <nav class="portal-nav" aria-label="Portal">
+                {navItems.map((item) => (
+                  <a
+                    href={item.href}
+                    aria-current={path === item.href.replace(/\/+$/, '') ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                <a href="/" target="_blank" rel="noopener noreferrer">View website ↗</a>
+              </nav>
+              <div class="portal-user">
+                <div class="portal-header__actions">
+                  <a class="portal-signout" href="/admin/" data-admin-link hidden>Admin</a>
+                  <span class="portal-user__name" data-portal-name>Signed in</span>
+                  <span class="portal-user__avatar" data-portal-avatar aria-hidden="true">M</span>
+                  <button class="portal-signout" type="button" data-signout>Sign out</button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {bare && (
+            <div class="portal-header__actions">
+              <a class="portal-signout" href="/">Back to website</a>
+            </div>
+          )}
+        </div>
+        {!bare && (
+          <div class="portal-subnav">
+            <nav class="portal-subnav__inner" aria-label="Portal mobile">
+              {navItems.map((item) => (
+                <a
+                  href={item.href}
+                  aria-current={path === item.href.replace(/\/+$/, '') ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a href="/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main id="main" class="portal-main">
+        <slot />
+      </main>
+
+      <footer class="portal-footer">
+        <div class="portal-footer__inner">
+          <span>© {new Date().getFullYear()} Iroko Events International · Miss Afro Austria 2027</span>
+          <span>
+            <a href={`mailto:${site.email}`}>{site.email}</a> ·
+            <a href="/privacy/">Privacy</a> ·
+            <a href="/terms/">Terms</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <script>
+      import { api } from '../scripts/api';
+
+      const nameEl = document.querySelector<HTMLElement>('[data-portal-name]');
+      const avatarEl = document.querySelector<HTMLElement>('[data-portal-avatar]');
+      const adminLink = document.querySelector<HTMLElement>('[data-admin-link]');
+
+      api('/api/auth/me')
+        .then(({ user }) => {
+          if (nameEl) nameEl.textContent = user.fullName;
+          if (avatarEl) avatarEl.textContent = (user.fullName || 'M').trim().charAt(0).toUpperCase();
+          if (adminLink && user.role === 'admin') adminLink.removeAttribute('hidden');
+        })
+        .catch(() => {});
+
+      document.querySelectorAll<HTMLButtonElement>('[data-signout]').forEach((button) => {
+        button.addEventListener('click', async () => {
+          button.disabled = true;
+          try {
+            await api('/api/auth/logout', { method: 'POST' });
+          } catch {
+            // A session may already be expired; continue to the sign-in page.
+          }
+          window.location.href = '/portal/login/';
+        });
+      });
+
+    </script>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { site } from '../../data/site.js';
+---
+
+<PortalLayout title={`Create an account — ${site.name}`} bare>
+  <section class="auth">
+    <aside class="auth__brand">
+      <img class="auth__portrait" src="/brand/portal-portrait.webp" alt="" aria-hidden="true" />
+      <div class="auth__brand-top">
+        <a class="auth__brand-mark" href="/">
+          <img src="/brand/logo-256.webp" width="512" height="512" alt="" />
+          <span>Miss Afro Austria</span>
+        </a>
+      </div>
+      <div class="auth__brand-copy">
+        <p class="kicker kicker--light">Step forward · 2027</p>
+        <h1>A stage built for <em>your story.</em></h1>
+        <p>
+          Create your applicant account, start your application and return to it whenever
+          you need. Your progress is saved as you go.
+        </p>
+      </div>
+      <p class="auth__brand-footer">Vienna · Summer 2027</p>
+    </aside>
+
+    <div class="auth__panel">
+      <div class="auth__card">
+        <p class="p-kicker">Applicant portal</p>
+        <h2>Create your account.</h2>
+        <p class="auth__intro">It takes less than a minute. You can complete the application in stages.</p>
+
+        <form class="auth__form portal-form" data-register-form novalidate>
+          <p class="form-alert" data-auth-error role="alert" hidden></p>
+
+          <div class="field">
+            <label for="register-name">Full name</label>
+            <input
+              id="register-name"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              minlength="2"
+              maxlength="80"
+              placeholder="First and last name"
+              required
+            />
+            <p class="field-error" data-error-for="fullName"></p>
+          </div>
+
+          <div class="field">
+            <label for="register-email">Email address</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@example.com"
+              required
+            />
+            <p class="field-error" data-error-for="email"></p>
+          </div>
+
+          <div class="field">
+            <label for="register-password">Password</label>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="At least 8 characters"
+              required
+            />
+            <p class="field__hint">Use at least 8 characters. A passphrase is easiest to remember.</p>
+            <p class="field-error" data-error-for="password"></p>
+          </div>
+
+          <div class="field">
+            <label for="register-confirm">Confirm password</label>
+            <input
+              id="register-confirm"
+              name="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              placeholder="Repeat your password"
+              required
+            />
+            <p class="field-error" data-error-for="confirmPassword"></p>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="acceptTerms" required />
+            <span>
+              I agree to the <a href="/terms/">Terms</a> and
+              <a href="/privacy/">Privacy Policy</a>, and I understand that submitting an
+              application does not guarantee a place in the final.
+            </span>
+          </label>
+          <p class="field-error" data-error-for="acceptTerms"></p>
+
+          <button class="portal-btn portal-btn--gold" type="submit">Create my account</button>
+        </form>
+
+        <p class="auth__switch">
+          Already have an account? <a href="/portal/login/">Sign in</a>
+        </p>
+        <p class="auth__aside">
+          Questions before you begin? Write to
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script>
+  import { initRegister } from '../../scripts/auth.js';
+  initRegister();
+</script>

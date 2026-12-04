@@ -1,0 +1,46 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout>
+  <div class="admin-topbar">
+    <div>
+      <h1>Email outbox</h1>
+      <p>Everything the portal has queued or sent to applicants and the team.</p>
+    </div>
+  </div>
+
+  <div data-admin-content>
+    <div class="admin-card">
+      <p class="p-small">
+        Emails are sent through Resend when <code>RESEND_API_KEY</code> is configured.
+        Without a key, they remain in this outbox as <strong>queued</strong> so nothing is
+        lost. Application confirmations are sent to the applicant; admin alerts go to
+        <strong>irokoawards@gmail.com</strong>.
+      </p>
+    </div>
+    <div class="admin-card">
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>To</th>
+              <th>Subject</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody data-email-rows>
+            <tr><td colspan="5" class="admin-empty">Loading the outbox…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminEmails } from '../../scripts/admin.js';
+  initAdminEmails();
+</script>

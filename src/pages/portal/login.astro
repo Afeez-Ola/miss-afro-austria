@@ -1,0 +1,82 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+import { site } from '../../data/site.js';
+---
+
+<PortalLayout title={`Sign in — ${site.name}`} bare>
+  <section class="auth">
+    <aside class="auth__brand">
+      <img class="auth__portrait" src="/brand/portal-portrait.webp" alt="" aria-hidden="true" />
+      <div class="auth__brand-top">
+        <a class="auth__brand-mark" href="/">
+          <img src="/brand/logo-256.webp" width="512" height="512" alt="" />
+          <span>Miss Afro Austria</span>
+        </a>
+      </div>
+      <div class="auth__brand-copy">
+        <p class="kicker kicker--light">Applicant portal · 2027</p>
+        <h1>Your next chapter <em>starts here.</em></h1>
+        <p>
+          A quiet place to tell your story, upload your photographs and follow your
+          application through the 2027 season.
+        </p>
+      </div>
+      <p class="auth__brand-footer">Carrying the torch of excellence</p>
+    </aside>
+
+    <div class="auth__panel">
+      <div class="auth__card">
+        <p class="p-kicker">Applicant portal</p>
+        <h2>Welcome back.</h2>
+        <p class="auth__intro">Sign in to continue your Miss Afro Austria 2027 application.</p>
+
+        <form class="auth__form portal-form" data-login-form novalidate>
+          <p class="form-alert" data-auth-error role="alert" hidden></p>
+
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              placeholder="you@example.com"
+              required
+            />
+            <p class="field-error" data-error-for="email"></p>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Your password"
+              required
+            />
+            <p class="field-error" data-error-for="password"></p>
+          </div>
+
+          <button class="portal-btn portal-btn--gold" type="submit">Sign in</button>
+        </form>
+
+        <p class="auth__switch">
+          New to the 2027 journey?
+          <a href="/portal/register/">Create an applicant account</a>
+        </p>
+        <p class="auth__aside">
+          Forgotten your password? Email
+          <a href={`mailto:${site.email}`}>{site.email}</a> and we will help you back in.
+        </p>
+      </div>
+    </div>
+  </section>
+</PortalLayout>
+
+<script>
+  import { initLogin } from '../../scripts/auth.js';
+  initLogin();
+</script>
