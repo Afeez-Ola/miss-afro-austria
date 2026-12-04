@@ -8,6 +8,14 @@ heritage and leadership in Vienna. Presented by Iroko Events International, est.
 
 ---
 
+## Preview
+
+![Miss Afro Austria 2027 homepage](docs/preview/home-desktop.jpg)
+
+![Application page](docs/preview/apply-desktop.jpg)
+
+More screenshots in [`docs/preview/`](docs/preview/).
+
 ## What is in this build
 
 A fully static, editorial marketing site with:
