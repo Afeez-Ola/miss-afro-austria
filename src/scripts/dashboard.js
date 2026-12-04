@@ -1,5 +1,8 @@
+import { applicationDeadline } from '../data/application-season.js';
 import {
   api,
+  portalHref,
+  portalText as t,
   countdownText,
   formatDate,
   requireUser,
@@ -15,7 +18,7 @@ const STATUS_CONTENT = {
   },
   submitted: {
     title: 'Your application is submitted.',
-    copy: 'You can still make changes until the selection team begins its review. We will contact you if you are shortlisted for a regional audition.',
+    copy: 'You can still make changes until the deadline or until the selection team begins its review, whichever comes first.',
     actions: [{ label: 'Review or edit', href: '/portal/apply/' }],
   },
   under_review: {
@@ -54,22 +57,22 @@ export async function initDashboard() {
   const user = await requireUser();
   if (!user) return;
 
-  const firstName = (user.fullName || '').trim().split(/\s+/)[0] || 'applicant';
+  const firstName = (user.fullName || '').trim().split(/\s+/)[0] || t('applicant');
   document.querySelectorAll('[data-first-name]').forEach((element) => {
     element.textContent = firstName;
   });
 
   const countdown = document.querySelector('[data-countdown]');
-  if (countdown) countdown.textContent = countdownText('2027-02-28T23:59:59+01:00');
+  if (countdown) countdown.textContent = countdownText(applicationDeadline);
 
-  let application;
+  let application, submissionsOpen;
   try {
-    ({ application } = await api('/api/application'));
+    ({ application, submissionsOpen } = await api('/api/application'));
   } catch (error) {
     const title = document.querySelector('[data-status-title]');
-    if (title) title.textContent = 'We could not load your application.';
+    if (title) title.textContent = t('We could not load your application.');
     const copy = document.querySelector('[data-status-copy]');
-    if (copy) copy.textContent = 'Please refresh the page. If the problem continues, email irokoawards@gmail.com.';
+    if (copy) copy.textContent = t('Please refresh the page. If the problem continues, email irokoawards@gmail.com.');
     return;
   }
 
@@ -79,24 +82,25 @@ export async function initDashboard() {
   const badge = document.querySelector('[data-status-badge]');
   const actions = document.querySelector('[data-status-actions]');
 
-  if (title) title.textContent = content.title;
-  if (copy) copy.textContent = content.copy;
+  const closed = submissionsOpen === false && ['draft', 'submitted'].includes(application.status);
+  if (title) title.textContent = t(content.title);
+  if (copy) copy.textContent = t(closed ? 'The application deadline has passed. You can still track your status here.' : content.copy);
   if (badge) badge.innerHTML = statusBadge(application.status);
 
   if (actions) {
     actions.replaceChildren();
-    for (const action of content.actions) {
+    for (const action of closed ? [] : content.actions) {
       const link = document.createElement('a');
       link.className = 'portal-btn portal-btn--gold';
-      link.href = action.href;
-      link.textContent = action.label;
+      link.href = portalHref(action.href);
+      link.textContent = t(action.label);
       actions.append(link);
     }
   }
 
   const editLink = document.querySelector('[data-edit-link]');
   if (editLink) {
-    editLink.hidden = !['draft', 'submitted'].includes(application.status);
+    editLink.hidden = closed || !['draft', 'submitted'].includes(application.status);
   }
 
   const details = document.querySelector('[data-app-details]');
@@ -116,9 +120,9 @@ export async function initDashboard() {
       const wrapper = document.createElement('div');
       wrapper.className = 'detail';
       const term = document.createElement('dt');
-      term.textContent = label;
+      term.textContent = t(label);
       const description = document.createElement('dd');
-      description.textContent = value;
+      description.textContent = label === "Preferred audition city" || value === "Not added yet" || value === "Not yet" ? t(value) : value;
       wrapper.append(term, description);
       details.append(wrapper);
     }

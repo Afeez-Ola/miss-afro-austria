@@ -1,3 +1,5 @@
+import { applicationDeadline } from './application-season.js';
+
 export const site = {
   name: 'Miss Afro Austria 2027',
   shortName: 'Miss Afro Austria',
@@ -8,7 +10,7 @@ export const site = {
   phoneHref: '+36203510972',
   whatsapp: 'https://wa.me/36203510972',
   city: 'Vienna, Austria',
-  deadlineISO: '2027-02-28T23:59:59+01:00',
+  deadlineISO: applicationDeadline,
   deadlineLabel: '28 February 2027',
   finaleLabel: 'Summer 2027 · Vienna',
   tagline: 'Carrying the torch of excellence.',

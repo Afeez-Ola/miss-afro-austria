@@ -1,3 +1,4 @@
+import { applicationsAreOpen } from '../../../src/data/application-season.js';
 import { requireUser } from '../../_lib/auth.js';
 import { getOrCreateApplication, mapApplication } from '../../_lib/applications.js';
 import {
@@ -34,7 +35,7 @@ export async function onRequestGet({ request, env }) {
   if (error) return error;
 
   const row = await getOrCreateApplication(env, user);
-  return ok({ application: mapApplication(row) });
+  return ok({ application: mapApplication(row), submissionsOpen: applicationsAreOpen() });
 }
 
 export async function onRequestPut({ request, env }) {
@@ -42,6 +43,12 @@ export async function onRequestPut({ request, env }) {
 
   const { user, error } = await requireUser(request, env);
   if (error) return error;
+
+  if (!applicationsAreOpen()) return fail('Applications are closed. You can still track your status in the portal.', 409, 'applications_closed');
+
+  if (!applicationsAreOpen()) {
+    return fail('Applications are closed. You can still track your status in the portal.', 409, 'applications_closed');
+  }
 
   const body = await readJson(request);
   if (!body) return fail('Please send a valid request.', 400, 'invalid_json');
@@ -85,8 +92,9 @@ export async function onRequestPut({ request, env }) {
   sets.push('updated_at = ?');
   values.push(timestamp, row.id);
 
-  await env.DB.prepare(`UPDATE applications SET ${sets.join(', ')} WHERE id = ?`).bind(...values).run();
-
-  const updated = await env.DB.prepare('SELECT * FROM applications WHERE id = ?').bind(row.id).first();
+  const updated = await env.DB.prepare(
+    `UPDATE applications SET ${sets.join(', ')} WHERE id = ? AND status IN ('draft', 'submitted') RETURNING *`,
+  ).bind(...values).first();
+  if (!updated) return fail('This application has already moved to review and can no longer be edited.', 409, 'not_editable');
   return ok({ application: mapApplication(updated) });
 }

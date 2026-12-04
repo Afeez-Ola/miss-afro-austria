@@ -1,3 +1,4 @@
+import { applicationsAreOpen } from '../../../src/data/application-season.js';
 import { requireUser } from '../../_lib/auth.js';
 import { getOrCreateApplication } from '../../_lib/applications.js';
 import { MAX_PHOTO_BYTES, PHOTO_KINDS, photoExtension, photoKey } from '../../_lib/media.js';
@@ -10,6 +11,8 @@ export async function onRequestPost({ request, env }) {
 
   const { user, error } = await requireUser(request, env);
   if (error) return error;
+
+  if (!applicationsAreOpen()) return fail('Applications are closed. You can still track your status in the portal.', 409, 'applications_closed');
 
   let form;
   try {
@@ -42,9 +45,16 @@ export async function onRequestPost({ request, env }) {
     customMetadata: { userId: user.id, kind },
   });
 
-  await env.DB.prepare(`UPDATE applications SET ${column} = ?, updated_at = ? WHERE id = ?`)
-    .bind(key, new Date().toISOString(), application.id)
-    .run();
+  const current = new Date();
+  const updated = applicationsAreOpen(current.getTime()) && await env.DB.prepare(
+    `UPDATE applications SET ${column} = ?, updated_at = ?
+     WHERE id = ? AND status IN ('draft', 'submitted') AND ${column} IS ? RETURNING id`,
+  ).bind(key, current.toISOString(), application.id, previous).first();
+
+  if (!updated) {
+    await env.MEDIA.delete(key).catch(() => {});
+    return fail('Your application changed or moved to review. Refresh to see its current status before trying again.', 409, 'application_changed');
+  }
 
   if (previous && previous !== key) {
     await env.MEDIA.delete(previous).catch(() => {});

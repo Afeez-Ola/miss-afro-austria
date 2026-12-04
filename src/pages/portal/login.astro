@@ -2,9 +2,14 @@
 import PortalLayout from '../../layouts/PortalLayout.astro';
 import PortalPortrait from '../../components/PortalPortrait.astro';
 import { site } from '../../data/site.js';
+import { translatePortal } from '../../data/portal-de.js';
+
+const de = Astro.url.pathname.startsWith('/de/');
+const t = (text: string) => translatePortal(text, de);
+const portal = de ? '/de/portal' : '/portal';
 ---
 
-<PortalLayout title={`Sign in — ${site.name}`} bare>
+<PortalLayout title={`${t("Sign in")} — ${site.name}`} bare>
   <section class="auth">
     <aside class="auth__brand">
       <PortalPortrait />
@@ -15,31 +20,30 @@ import { site } from '../../data/site.js';
         </a>
       </div>
       <div class="auth__brand-copy">
-        <p class="kicker kicker--light">Applicant portal · 2027</p>
-        <h1>Your next chapter <em>starts here.</em></h1>
+        <p class="kicker kicker--light">{t("Applicant portal · 2027")}</p>
+        <h1>{t("Your next chapter")} <em>{t("starts here.")}</em></h1>
         <p>
-          A quiet place to tell your story, upload your photographs and follow your
-          application through the 2027 season.
+          {t("A quiet place to tell your story, upload your photographs and follow your application through the 2027 season.")}
         </p>
       </div>
-      <p class="auth__brand-footer">Carrying the torch of excellence</p>
+      <p class="auth__brand-footer">{t("Carrying the torch of excellence")}</p>
       <small class="auth__portrait-credit">
-        Archive portrait of Prissy Gomes · <a href="https://commons.wikimedia.org/wiki/File:Miss_Afrique_2021.jpg">CeciliaaaMariaaa</a> ·
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped in display
+        {t("Archive portrait of Prissy Gomes ·")} <a href="https://commons.wikimedia.org/wiki/File:Miss_Afrique_2021.jpg">CeciliaaaMariaaa</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> {t("· cropped in display")}
       </small>
     </aside>
 
     <div class="auth__panel">
       <div class="auth__card">
-        <p class="p-kicker">Applicant portal</p>
-        <h2>Welcome back.</h2>
-        <p class="auth__intro">Sign in to continue your Miss Afro Austria 2027 application.</p>
+        <p class="p-kicker">{t("Applicant portal")}</p>
+        <h2>{t("Welcome back.")}</h2>
+        <p class="auth__intro">{t("Sign in to continue your Miss Afro Austria 2027 application.")}</p>
 
         <form class="auth__form portal-form" data-login-form novalidate>
           <p class="form-alert" data-auth-error role="alert" hidden></p>
 
           <div class="field">
-            <label for="login-email">Email address</label>
+            <label for="login-email">{t("Email address")}</label>
             <input
               id="login-email"
               name="email"
@@ -53,28 +57,28 @@ import { site } from '../../data/site.js';
           </div>
 
           <div class="field">
-            <label for="login-password">Password</label>
+            <label for="login-password">{t("Password")}</label>
             <input
               id="login-password"
               name="password"
               type="password"
               autocomplete="current-password"
-              placeholder="Your password"
+              placeholder={t("Your password")}
               required
             />
             <p class="field-error" data-error-for="password"></p>
           </div>
 
-          <button class="portal-btn portal-btn--gold" type="submit">Sign in</button>
+          <button class="portal-btn portal-btn--gold" type="submit">{t("Sign in")}</button>
         </form>
 
         <p class="auth__switch">
-          New to the 2027 journey?
-          <a href="/portal/register/">Create an applicant account</a>
+          {t("New to the 2027 journey?")}
+          <a href={portal + "/register/"}>{t("Create an applicant account")}</a>
         </p>
         <p class="auth__aside">
-          Forgotten your password? Email
-          <a href={`mailto:${site.email}`}>{site.email}</a> and we will help you back in.
+          {t("Forgotten your password? Email")}
+          <a href={`mailto:${site.email}`}>{site.email}</a> {t("and we will help you back in.")}
         </p>
       </div>
     </div>

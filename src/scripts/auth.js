@@ -1,16 +1,16 @@
-import { api } from './api.js';
+import { api, portalHref, portalText as t } from './api.js';
 
 function nextPath(admin = false) {
   const value = new URLSearchParams(window.location.search).get('next');
   if (admin) return value?.startsWith('/admin/') && !value.startsWith('/admin/login/') ? value : '/admin/';
-  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/portal/';
-  return value;
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return portalHref('/portal/');
+  return portalHref(value);
 }
 
 function showFormError(form, message) {
   const alert = form.querySelector('[data-auth-error]');
   if (!alert) return;
-  alert.textContent = message;
+  alert.textContent = t(message);
   alert.hidden = !message;
 }
 
@@ -28,7 +28,7 @@ function applyFieldErrors(form, errors) {
     const target = form.querySelector(`[data-error-for="${field}"]`);
     if (input) input.setAttribute('aria-invalid', 'true');
     if (target) {
-      target.textContent = message;
+      target.textContent = t(message);
       target.classList.add('is-visible');
     }
   }
@@ -60,7 +60,7 @@ export function initLogin(admin = false) {
     if (submit instanceof HTMLButtonElement) {
       submit.disabled = true;
       submit.dataset.label = submit.textContent || 'Sign in';
-      submit.textContent = 'Signing in…';
+      submit.textContent = t('Signing in…');
     }
 
     try {
@@ -106,7 +106,7 @@ export function initRegister() {
     if (submit instanceof HTMLButtonElement) {
       submit.disabled = true;
       submit.dataset.label = submit.textContent || 'Create account';
-      submit.textContent = 'Creating your account…';
+      submit.textContent = t('Creating your account…');
     }
 
     try {
@@ -119,7 +119,7 @@ export function initRegister() {
           acceptTerms: data.get('acceptTerms') === 'on',
         }),
       });
-      window.location.href = '/portal/apply/';
+      window.location.href = portalHref('/portal/apply/');
     } catch (error) {
       showFormError(form, error.message);
       applyFieldErrors(form, error.errors);

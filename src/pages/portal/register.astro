@@ -2,9 +2,14 @@
 import PortalLayout from '../../layouts/PortalLayout.astro';
 import PortalPortrait from '../../components/PortalPortrait.astro';
 import { site } from '../../data/site.js';
+import { translatePortal } from '../../data/portal-de.js';
+
+const de = Astro.url.pathname.startsWith('/de/');
+const t = (text: string) => translatePortal(text, de);
+const portal = de ? '/de/portal' : '/portal';
 ---
 
-<PortalLayout title={`Create an account — ${site.name}`} bare>
+<PortalLayout title={`${t("Create an account")} — ${site.name}`} bare>
   <section class="auth">
     <aside class="auth__brand">
       <PortalPortrait />
@@ -15,31 +20,30 @@ import { site } from '../../data/site.js';
         </a>
       </div>
       <div class="auth__brand-copy">
-        <p class="kicker kicker--light">Step forward · 2027</p>
-        <h1>A stage built for <em>your story.</em></h1>
+        <p class="kicker kicker--light">{t("Step forward · 2027")}</p>
+        <h1>{t("A stage built for")} <em>{t("your story.")}</em></h1>
         <p>
-          Create your applicant account, start your application and return to it whenever
-          you need. Your progress is saved as you go.
+          {t("Create your applicant account, start your application and return to it whenever you need. Your progress is saved as you go.")}
         </p>
       </div>
-      <p class="auth__brand-footer">Vienna · Summer 2027</p>
+      <p class="auth__brand-footer">{t("Vienna · Summer 2027")}</p>
       <small class="auth__portrait-credit">
-        Archive portrait of Prissy Gomes · <a href="https://commons.wikimedia.org/wiki/File:Miss_Afrique_2021.jpg">CeciliaaaMariaaa</a> ·
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · cropped in display
+        {t("Archive portrait of Prissy Gomes ·")} <a href="https://commons.wikimedia.org/wiki/File:Miss_Afrique_2021.jpg">CeciliaaaMariaaa</a> ·
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> {t("· cropped in display")}
       </small>
     </aside>
 
     <div class="auth__panel">
       <div class="auth__card">
-        <p class="p-kicker">Applicant portal</p>
-        <h2>Create your account.</h2>
-        <p class="auth__intro">It takes less than a minute. You can complete the application in stages.</p>
+        <p class="p-kicker">{t("Applicant portal")}</p>
+        <h2>{t("Create your account.")}</h2>
+        <p class="auth__intro">{t("It takes less than a minute. You can complete the application in stages.")}</p>
 
         <form class="auth__form portal-form" data-register-form novalidate>
           <p class="form-alert" data-auth-error role="alert" hidden></p>
 
           <div class="field">
-            <label for="register-name">Full name</label>
+            <label for="register-name">{t("Full name")}</label>
             <input
               id="register-name"
               name="fullName"
@@ -47,14 +51,14 @@ import { site } from '../../data/site.js';
               autocomplete="name"
               minlength="2"
               maxlength="80"
-              placeholder="First and last name"
+              placeholder={t("First and last name")}
               required
             />
             <p class="field-error" data-error-for="fullName"></p>
           </div>
 
           <div class="field">
-            <label for="register-email">Email address</label>
+            <label for="register-email">{t("Email address")}</label>
             <input
               id="register-email"
               name="email"
@@ -68,29 +72,29 @@ import { site } from '../../data/site.js';
           </div>
 
           <div class="field">
-            <label for="register-password">Password</label>
+            <label for="register-password">{t("Password")}</label>
             <input
               id="register-password"
               name="password"
               type="password"
               autocomplete="new-password"
               minlength="8"
-              placeholder="At least 8 characters"
+              placeholder={t("At least 8 characters")}
               required
             />
-            <p class="field__hint">Use at least 8 characters. A passphrase is easiest to remember.</p>
+            <p class="field__hint">{t("Use at least 8 characters. A passphrase is easiest to remember.")}</p>
             <p class="field-error" data-error-for="password"></p>
           </div>
 
           <div class="field">
-            <label for="register-confirm">Confirm password</label>
+            <label for="register-confirm">{t("Confirm password")}</label>
             <input
               id="register-confirm"
               name="confirmPassword"
               type="password"
               autocomplete="new-password"
               minlength="8"
-              placeholder="Repeat your password"
+              placeholder={t("Repeat your password")}
               required
             />
             <p class="field-error" data-error-for="confirmPassword"></p>
@@ -99,21 +103,20 @@ import { site } from '../../data/site.js';
           <label class="consent">
             <input type="checkbox" name="acceptTerms" required />
             <span>
-              I agree to the <a href="/terms/">Terms</a> and
-              <a href="/privacy/">Privacy Policy</a>, and I understand that submitting an
-              application does not guarantee a place in the final.
+              {t("I agree to the")} <a href="/terms/">{t("Terms")}</a> {t("and")}
+              <a href="/privacy/">{t("Privacy Policy")}</a>{t(", and I understand that submitting an application does not guarantee a place in the final.")}
             </span>
           </label>
           <p class="field-error" data-error-for="acceptTerms"></p>
 
-          <button class="portal-btn portal-btn--gold" type="submit">Create my account</button>
+          <button class="portal-btn portal-btn--gold" type="submit">{t("Create my account")}</button>
         </form>
 
         <p class="auth__switch">
-          Already have an account? <a href="/portal/login/">Sign in</a>
+          {t("Already have an account?")} <a href={portal + "/login/"}>{t("Sign in")}</a>
         </p>
         <p class="auth__aside">
-          Questions before you begin? Write to
+          {t("Questions before you begin? Write to")}
           <a href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>

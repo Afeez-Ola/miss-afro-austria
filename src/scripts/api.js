@@ -1,3 +1,9 @@
+import { translatePortal } from '../data/portal-de.js';
+
+export const portalGerman = () => document.documentElement.lang === 'de' && location.pathname.startsWith('/de/portal');
+export const portalText = (message) => translatePortal(message, portalGerman());
+export const portalHref = (path) => portalGerman() && path.startsWith('/portal/') ? '/de' + path : path;
+
 export function getCookie(name) {
   for (const part of document.cookie.split(';')) {
     const [key, ...rest] = part.trim().split('=');
@@ -105,7 +111,7 @@ export function currentPath() {
 
 export function redirectToLogin() {
   const next = encodeURIComponent(currentPath());
-  const login = window.location.pathname.startsWith('/admin/') ? '/admin/login/' : '/portal/login/';
+  const login = window.location.pathname.startsWith('/admin/') ? '/admin/login/' : portalHref('/portal/login/');
   window.location.href = `${login}?next=${next}`;
 }
 
@@ -159,7 +165,7 @@ export const STATUS_ORDER = [
 ];
 
 export function statusLabel(status) {
-  return STATUS_LABELS[status] || status;
+  return portalText(STATUS_LABELS[status] || status);
 }
 
 export function statusBadge(status) {
@@ -170,7 +176,7 @@ export function formatDate(value, options = {}) {
   if (!value) return '—';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '—';
-  return new Intl.DateTimeFormat('en-GB', {
+  return new Intl.DateTimeFormat(portalGerman() ? 'de-AT' : 'en-GB', {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
@@ -190,10 +196,10 @@ export function wordCount(value) {
 export function countdownText(deadline) {
   const end = new Date(deadline).getTime();
   const diff = end - Date.now();
-  if (diff <= 0) return 'Applications have closed';
+  if (diff <= 0) return portalText('Applications have closed');
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
-  return `${days} days, ${hours} hours left`;
+  return portalGerman() ? `Noch ${days} Tage und ${hours} Stunden` : `${days} days, ${hours} hours left`;
 }
 
 export function setText(selector, value) {

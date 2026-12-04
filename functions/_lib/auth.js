@@ -188,10 +188,10 @@ export async function createUser(env, { email, password, fullName }) {
 
   await env.DB.prepare(
     `INSERT INTO users (id, email, password_hash, full_name, role, email_verified, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, 1, ?, ?)`,
+     VALUES (?, ?, ?, ?, ?, 0, ?, ?)`,
   )
     .bind(id, email.toLowerCase(), passwordHash, fullName, role, timestamp, timestamp)
     .run();
 
-  return { id, email: email.toLowerCase(), full_name: fullName, role, email_verified: 1, created_at: timestamp };
+  return { id, email: email.toLowerCase(), full_name: fullName, role, email_verified: 0, created_at: timestamp };
 }

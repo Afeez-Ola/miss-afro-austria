@@ -1,5 +1,7 @@
 import {
   api,
+  portalGerman,
+  portalText as t,
   formatDate,
   requireUser,
   showToast,
@@ -75,7 +77,7 @@ export async function initApplication() {
 
   const setSaveState = (message, kind = 'idle', showRetry = false) => {
     if (saveState instanceof HTMLElement) {
-      saveState.textContent = message;
+      saveState.textContent = t(message);
       saveState.dataset.state = kind;
     }
     if (saveRetryButton instanceof HTMLButtonElement) {
@@ -85,7 +87,7 @@ export async function initApplication() {
 
   const showAlert = (message, tone = 'error') => {
     if (!(alert instanceof HTMLElement)) return;
-    alert.textContent = message || '';
+    alert.textContent = t(message || '');
     alert.hidden = !message;
     alert.classList.toggle('form-alert--gold', tone === 'gold');
   };
@@ -107,7 +109,10 @@ export async function initApplication() {
       const target = form.querySelector(`[data-error-for="${field}"]`);
       const input = form.querySelector(`[data-field="${field}"]`);
       if (target) {
-        target.textContent = message;
+        const wordError = field === 'statement' && portalGerman() && /^Your statement is (\d+) words\./.exec(message);
+        target.textContent = wordError
+          ? `Dein Text hat ${wordError[1]} Wörter. Schreibe zwischen 200 und 300 Wörter.`
+          : t(message);
         target.classList.add('is-visible');
       }
       if (input) {
@@ -153,7 +158,7 @@ export async function initApplication() {
   const updateWordCount = () => {
     if (!(wordEl instanceof HTMLElement)) return;
     const count = wordCount(fieldValue('statement'));
-    wordEl.textContent = `${count} / 200–300 words`;
+    wordEl.textContent = `${count} / 200–300 ${portalGerman() ? 'Wörter' : 'words'}`;
     wordEl.classList.toggle('is-over', count > 300);
   };
 
@@ -193,10 +198,10 @@ export async function initApplication() {
 
     updateWordCount();
     if (submitButton) {
-      submitButton.textContent = application.status === 'submitted' ? 'Update application' : 'Submit application';
+      submitButton.textContent = t(application.status === 'submitted' ? 'Update application' : 'Submit application');
     }
     if (application.status === 'submitted') {
-      showAlert('Submitted — you can still edit and resubmit until the selection team begins its review.', 'gold');
+      showAlert('Submitted — you can still edit and resubmit until the deadline or the start of review.', 'gold');
     }
   };
 
@@ -210,7 +215,7 @@ export async function initApplication() {
     if (placeholder instanceof HTMLElement) placeholder.hidden = true;
   };
 
-  const showLocked = (application) => {
+  const showLocked = (application, closed = false) => {
     if (layout instanceof HTMLElement) layout.hidden = true;
     if (submittedPanel instanceof HTMLElement) submittedPanel.hidden = true;
     if (!(locked instanceof HTMLElement)) return;
@@ -225,12 +230,16 @@ export async function initApplication() {
       declined: 'Thank you for applying.',
       withdrawn: 'Your application is withdrawn.',
     };
-    if (title) title.textContent = labels[application.status] || 'Your application is with the team.';
+    if (title) title.textContent = t(closed ? 'Applications have closed' : labels[application.status] || 'Your application is with the team.');
     if (copy) {
       copy.textContent =
-        application.status === 'declined'
-          ? 'Your application was not taken forward this year. We are grateful for the care you put into it.'
-          : `Your application status is now “${statusLabel(application.status)}”. The team will be in touch with the next step.`;
+        closed
+          ? t('The application deadline has passed. You can still track your status here.')
+          : application.status === 'declined'
+            ? t('Your application was not taken forward this year. We are grateful for the care you put into it.')
+            : portalGerman()
+              ? `Dein Status lautet „${statusLabel(application.status)}“. Das Team meldet sich mit den nächsten Schritten.`
+              : `Your application status is now “${statusLabel(application.status)}”. The team will be in touch with the next step.`;
     }
   };
 
@@ -256,9 +265,9 @@ export async function initApplication() {
       if (!state.dirty) setSaveState('Saved just now', 'saved', false);
       return true;
     } catch (error) {
-      if (!throwOnError && retryCount < 2) {
+      if (!throwOnError && retryCount < 2 && error.status !== 409) {
         const delay = 2000 * (retryCount + 1);
-        setSaveState(`Retrying save (${retryCount + 1}/2)…`, 'saving', false);
+        setSaveState(portalGerman() ? `Erneuter Speicherversuch (${retryCount + 1}/2) …` : `Retrying save (${retryCount + 1}/2)…`, 'saving', false);
         state.retryTimer = window.setTimeout(() => {
           state.retryTimer = null;
           saveDraft({ retryCount: retryCount + 1 });
@@ -266,7 +275,7 @@ export async function initApplication() {
         return false;
       }
       setSaveState('Could not save — check your connection', 'error', true);
-      showToast(error.message, 'error');
+      showToast(t(error.message), 'error');
       if (throwOnError) throw error;
       return false;
     } finally {
@@ -318,8 +327,8 @@ export async function initApplication() {
 
     if (step === 2) {
       const count = wordCount(values.statement);
-      if (count < 200) errors.statement = `Your statement is ${count} words. Please write at least 200 words.`;
-      else if (count > 300) errors.statement = `Your statement is ${count} words. Please keep it to 300 words or fewer.`;
+      if (count < 200) errors.statement = portalGerman() ? `Dein Text hat ${count} Wörter. Schreibe mindestens 200 Wörter.` : `Your statement is ${count} words. Please write at least 200 words.`;
+      else if (count > 300) errors.statement = portalGerman() ? `Dein Text hat ${count} Wörter. Kürze ihn auf höchstens 300 Wörter.` : `Your statement is ${count} words. Please keep it to 300 words or fewer.`;
       if (!values.preferredCity) errors.preferredCity = 'Please choose a preferred audition city.';
     }
 
@@ -382,11 +391,11 @@ export async function initApplication() {
     head.className = 'review-block__head';
     const heading = document.createElement('h3');
     heading.className = 'review-block__title';
-    heading.textContent = title;
+    heading.textContent = t(title);
     const edit = document.createElement('button');
     edit.type = 'button';
     edit.className = 'review-block__edit';
-    edit.textContent = 'Edit';
+    edit.textContent = t('Edit');
     edit.addEventListener('click', () => goToStep(step));
     head.append(heading, edit);
     block.append(head);
@@ -398,7 +407,7 @@ export async function initApplication() {
       const wrapper = document.createElement('div');
       wrapper.className = 'detail';
       const term = document.createElement('dt');
-      term.textContent = label;
+      term.textContent = t(label);
       const description = document.createElement('dd');
       description.textContent = value;
       wrapper.append(term, description);
@@ -421,7 +430,7 @@ export async function initApplication() {
         if (preview instanceof HTMLImageElement && !preview.hidden) {
           const image = document.createElement('img');
           image.src = preview.src;
-          image.alt = kind === 'headshot' ? 'Headshot' : 'Full-length photograph';
+          image.alt = t(kind === 'headshot' ? 'Headshot' : 'Full-length photograph');
           gallery.append(image);
         }
       }
@@ -462,7 +471,7 @@ export async function initApplication() {
     const errorTarget = form.querySelector(`[data-error-for="${kind}"]`);
     const setStatus = (message, dataState) => {
       if (status instanceof HTMLElement) {
-        status.textContent = message;
+        status.textContent = t(message);
         status.dataset.state = dataState || '';
       }
     };
@@ -475,7 +484,7 @@ export async function initApplication() {
       setStatus('Too large — 5 MB maximum', 'error');
       setProgress(0, false);
       if (errorTarget) {
-        errorTarget.textContent = 'Please choose a photo smaller than 5 MB.';
+        errorTarget.textContent = t('Please choose a photo smaller than 5 MB.');
         errorTarget.classList.add('is-visible');
       }
       return;
@@ -483,7 +492,7 @@ export async function initApplication() {
 
     const objectUrl = URL.createObjectURL(file);
     showPhoto(kind, objectUrl);
-    setStatus('Uploading… 0%', 'uploading');
+    setStatus(portalGerman() ? 'Wird hochgeladen … 0%' : 'Uploading… 0%', 'uploading');
     setProgress(0, true);
     if (errorTarget) {
       errorTarget.textContent = '';
@@ -497,7 +506,7 @@ export async function initApplication() {
     try {
       await uploadWithProgress('/api/application/photos', body, (percent) => {
         setProgress(percent, true);
-        setStatus(percent >= 100 ? 'Processing…' : `Uploading… ${percent}%`, 'uploading');
+        setStatus(percent >= 100 ? 'Processing…' : `${portalGerman() ? 'Wird hochgeladen …' : 'Uploading…'} ${percent}%`, 'uploading');
       });
       state.photos[kind] = true;
       showPhoto(kind, `/api/application/photo/${URL_KIND[kind]}?t=${Date.now()}`);
@@ -595,7 +604,7 @@ export async function initApplication() {
     if (submitButton instanceof HTMLButtonElement) {
       submitButton.disabled = true;
       submitButton.dataset.label = submitButton.textContent || 'Submit application';
-      submitButton.textContent = 'Submitting…';
+      submitButton.textContent = t('Submitting…');
     }
 
     try {
@@ -614,7 +623,7 @@ export async function initApplication() {
         submittedPanel.hidden = false;
         submittedPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
-      showToast('Application received. You can track its status from your dashboard.');
+      showToast(t('Application received. You can track its status from your dashboard.'));
     } catch (error) {
       showAlert(error.message, 'error');
       if (error.errors) showErrors(error.errors);
@@ -629,10 +638,11 @@ export async function initApplication() {
   });
 
   try {
-    const { application } = await api('/api/application');
+    const { application, submissionsOpen } = await api('/api/application');
     state.application = application;
-    if (!['draft', 'submitted'].includes(application.status)) {
-      showLocked(application);
+    const editable = ['draft', 'submitted'].includes(application.status);
+    if (!editable || submissionsOpen === false) {
+      showLocked(application, editable && submissionsOpen === false);
       setSaveState('Application locked', 'saved');
       return;
     }

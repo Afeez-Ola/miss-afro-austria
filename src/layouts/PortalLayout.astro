@@ -2,6 +2,11 @@
 import '../styles/global.css';
 import '../styles/portal.css';
 import { site } from '../data/site.js';
+import { translatePortal } from '../data/portal-de.js';
+
+const de = Astro.url.pathname.startsWith('/de/');
+const t = (text: string) => translatePortal(text, de);
+const portal = de ? '/de/portal' : '/portal';
 
 const {
   title = `Applicant portal — ${site.name}`,
@@ -11,13 +16,13 @@ const {
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const navItems = [
-  { label: 'Dashboard', href: '/portal/' },
-  { label: 'My application', href: '/portal/apply/' },
+  { label: t('Dashboard'), href: portal + '/' },
+  { label: t('My application'), href: portal + '/apply/' },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={de ? "de" : "en"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -33,13 +38,13 @@ const navItems = [
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body class="portal-body">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{t("Skip to content")}</a>
     <div class="portal-shell">
       <header class="portal-header">
         <div class="portal-header__inner">
-          <a class="portal-brand" href="/portal/">
+          <a class="portal-brand" href={portal + "/"}>
             <img src="/brand/logo-256.webp" width="512" height="512" alt="" />
-            <span>Miss Afro Austria <small>2027 · Applicant portal</small></span>
+            <span>Miss Afro Austria <small>2027 · {t("Applicant portal")}</small></span>
           </a>
 
           {!bare && (
@@ -53,14 +58,14 @@ const navItems = [
                     {item.label}
                   </a>
                 ))}
-                <a href="/" target="_blank" rel="noopener noreferrer">View website ↗</a>
+                <a href={de ? "/de/" : "/"} target="_blank" rel="noopener noreferrer">{t("View website \u2197")}</a>
               </nav>
               <div class="portal-user">
                 <div class="portal-header__actions">
                   <a class="portal-signout" href="/admin/" data-admin-link hidden>Admin</a>
-                  <span class="portal-user__name" data-portal-name>Signed in</span>
+                  <span class="portal-user__name" data-portal-name>{t("Signed in")}</span>
                   <span class="portal-user__avatar" data-portal-avatar aria-hidden="true">M</span>
-                  <button class="portal-signout" type="button" data-signout>Sign out</button>
+                  <button class="portal-signout" type="button" data-signout>{t("Sign out")}</button>
                 </div>
               </div>
             </>
@@ -68,7 +73,7 @@ const navItems = [
 
           {bare && (
             <div class="portal-header__actions">
-              <a class="portal-signout" href="/">Back to website</a>
+              <a class="portal-signout" href={de ? "/de/" : "/"}>{t("Back to website")}</a>
             </div>
           )}
         </div>
@@ -83,7 +88,7 @@ const navItems = [
                   {item.label}
                 </a>
               ))}
-              <a href="/" target="_blank" rel="noopener noreferrer">Website ↗</a>
+              <a href={de ? "/de/" : "/"} target="_blank" rel="noopener noreferrer">Website ↗</a>
             </nav>
           </div>
         )}
@@ -98,8 +103,8 @@ const navItems = [
           <span>© {new Date().getFullYear()} Iroko Events International · Miss Afro Austria 2027</span>
           <span>
             <a href={`mailto:${site.email}`}>{site.email}</a> ·
-            <a href="/privacy/">Privacy</a> ·
-            <a href="/terms/">Terms</a>
+            <a href="/privacy/">{t("Privacy")}</a> ·
+            <a href="/terms/">{t("Terms")}</a>
           </span>
         </div>
       </footer>
@@ -130,7 +135,7 @@ const navItems = [
           } catch {
             // A session may already be expired; continue to the sign-in page.
           }
-          window.location.href = '/portal/login/';
+          window.location.href = document.documentElement.lang === 'de' ? '/de/portal/login/' : '/portal/login/';
         });
       });
 

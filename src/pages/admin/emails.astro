@@ -13,9 +13,9 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
   <div data-admin-content>
     <div class="admin-card">
       <p class="p-small">
-        Emails are sent through Resend when <code>RESEND_API_KEY</code> is configured.
-        Without a key, they remain in this outbox as <strong>queued</strong> so nothing is
-        lost. Application confirmations are sent to the applicant; admin alerts go to
+        Emails are sent through Resend when both <code>RESEND_API_KEY</code> and a verified
+        <code>EMAIL_FROM</code> address are configured. Until then, they remain
+        <strong>queued</strong> in this outbox. Application confirmations are sent to the applicant; admin alerts go to
         <strong>irokoawards@gmail.com</strong>.
       </p>
     </div>
