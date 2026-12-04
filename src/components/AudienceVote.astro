@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import '../styles/portal.css';
+
+const { lang = 'en' } = Astro.props;
+const de = lang === 'de';
+const title = de ? 'Publikumspreis' : 'Audience Choice';
+---
+
+<BaseLayout title={`${title} — Miss Afro Austria 2027`} lang={lang}
+  description={de ? 'Stimme für deine Favoritin bei Miss Afro Austria 2027.' : 'Vote for your favourite Miss Afro Austria 2027 finalist.'}
+  alternateHref={de ? '/vote/' : '/de/vote/'}>
+  <PageHero kicker="Miss Afro Austria 2027" title={title} breadcrumb={title}
+    lede={de ? 'Stimme kostenlos für deine Favoritin ab. Der Publikumspreis wird separat vom Juryentscheid vergeben.' : 'Vote for your favourite finalist for free. Audience Choice is awarded separately from the judges’ decision.'} />
+  <section class="section section--paper">
+    <div class="container vote-content" data-vote lang={lang}>
+      <p data-vote-state role="status">{de ? 'Abstimmung wird geladen …' : 'Loading voting…'}</p>
+      <p data-vote-window hidden></p>
+      <form class="portal-form vote-form" data-vote-email hidden>
+        <div class="field">
+          <label for="viewer-email">{de ? 'E-Mail-Adresse für Online-Zuschauer' : 'Email address for online viewers'}</label>
+          <input id="viewer-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+        </div>
+        <button class="portal-btn portal-btn--outline" type="submit">{de ? 'Abstimmungscode anfordern' : 'Email me a voting code'}</button>
+        <p data-email-feedback role="status"></p>
+      </form>
+      <form class="portal-form vote-form" data-vote-form hidden>
+        <fieldset>
+          <legend>{de ? 'Wähle eine Finalistin' : 'Choose one finalist'}</legend>
+          <div class="vote-grid" data-vote-options></div>
+        </fieldset>
+        <div class="field">
+          <label for="voting-code">{de ? 'Dein persönlicher Abstimmungscode' : 'Your individual voting code'}</label>
+          <input id="voting-code" name="code" type="text" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="24" required />
+          <p class="field__hint">{de ? 'Verwende den Code vom Check-in, aus deiner Einladung oder aus deiner E-Mail.' : 'Use the code from check-in, your invitation, or your email.'}</p>
+        </div>
+        <button class="portal-btn portal-btn--ink" type="submit">{de ? 'Auswahl prüfen' : 'Review your choice'}</button>
+      </form>
+      <p data-vote-feedback role="status"></p>
+      <section data-vote-results hidden>
+        <h2 class="display">{de ? 'Ergebnis' : 'Results'}</h2>
+        <p data-vote-winners></p>
+        <ol data-vote-tally></ol>
+      </section>
+      <dialog class="vote-confirm" data-vote-confirm aria-labelledby="vote-confirm-title">
+        <h2 id="vote-confirm-title">{de ? 'Stimme bestätigen' : 'Confirm your vote'}</h2>
+        <p data-vote-choice></p>
+        <p>{de ? 'Nach der Bestätigung ist keine Änderung möglich.' : 'Your choice is final once confirmed.'}</p>
+        <form method="dialog" class="portal-actions">
+          <button class="portal-btn portal-btn--outline" value="cancel">{de ? 'Zurück' : 'Go back'}</button>
+          <button class="portal-btn portal-btn--ink" value="confirm">{de ? 'Stimme abgeben' : 'Cast vote'}</button>
+        </form>
+      </dialog>
+      <p class="p-small">{de ? 'Bei Stimmengleichheit teilen sich die Finalistinnen mit den meisten Stimmen den Publikumspreis.' : 'If finalists tie for the most votes, they share the Audience Choice award.'}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initAudienceVote } from '../scripts/audience-vote.js';
+  initAudienceVote();
+</script>
+
+<style>
+  .vote-content { max-width: 62rem; }
+  .vote-form { margin-block: 1.5rem; }
+  .vote-form fieldset { border: 0; padding: 0; min-width: 0; }
+  .vote-form legend { font-weight: 600; margin-bottom: .75rem; }
+  .vote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+  .vote-grid :global(label) { border: 1px solid var(--line-dark); padding: .8rem; display: grid; gap: .4rem; cursor: pointer; }
+  .vote-grid :global(label:has(input:checked)) { outline: 2px solid var(--gold-700); }
+  .vote-grid :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--plum-950); }
+  .vote-confirm { padding: 1.5rem; max-width: min(90vw, 29rem); margin: auto; background: var(--ivory); color: var(--ink); }
+  .vote-confirm::backdrop { background: #15071fb8; }
+  .vote-confirm p { margin-block: .75rem; }
+  [data-vote-tally] { padding-left: 1.5rem; margin-block: 1rem; }
+</style>

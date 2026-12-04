@@ -1,0 +1,69 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+---
+
+<AdminLayout title="Audience Choice — Miss Afro Austria">
+  <div class="admin-topbar">
+    <div><h1>Audience Choice</h1><p>Set up the ballot, distribute codes and publish the tally.</p></div>
+    <a class="portal-link" href="/vote/">Open public ballot</a>
+  </div>
+  <div data-admin-content hidden>
+    <div class="admin-card">
+      <p data-voting-state role="status">Loading…</p>
+      <p data-voting-feedback role="status"></p>
+    </div>
+
+    <form class="admin-card portal-form" data-round-setup hidden>
+      <h2 class="admin-card__title">Schedule the vote</h2>
+      <p class="p-small">Enter the Vienna times with an explicit UTC offset. Summer example: <code>2027-07-17T19:00+02:00</code>.</p>
+      <div class="field"><label for="vote-opens">Opens</label><input id="vote-opens" name="opensAt" maxlength="24" required /></div>
+      <div class="field"><label for="vote-closes">Closes</label><input id="vote-closes" name="closesAt" maxlength="24" required /></div>
+      <fieldset>
+        <legend>Published finalists for the ballot</legend>
+        <div data-admin-finalists></div>
+      </fieldset>
+      <label class="consent"><input name="viewerEmail" type="checkbox" /><span>Allow viewer email codes. Anonymous venue codes and viewer emails are separate credentials, so a person with both could vote twice.</span></label>
+      <p class="p-small" data-no-vote-sender hidden>Viewer email is unavailable until a production sender is configured.</p>
+      <button class="portal-btn portal-btn--ink" type="submit">Schedule and lock finalists</button>
+    </form>
+
+    <div class="admin-card">
+      <h2 class="admin-card__title">Individual venue and guest codes</h2>
+      <p class="p-small">Issue one code per person. Save or print codes when issued. The venue QR opens the ballot. Each guest still needs an individual code.</p>
+      <p><a class="portal-link" href="/vote-qr.png" download>Download the venue QR</a></p>
+      <form class="portal-form" data-voting-codes>
+        <div class="field"><label for="vote-code-count">Number of codes</label><input id="vote-code-count" name="count" type="number" min="1" max="25" value="10" required /></div>
+        <button class="portal-btn portal-btn--ink" type="submit">Generate codes</button>
+      </form>
+      <section data-issued-codes hidden>
+        <h3>New codes</h3>
+        <button class="portal-btn portal-btn--outline" type="button" data-code-export>Download codes CSV</button>
+        <ul data-code-reveal></ul>
+      </section>
+      <div class="table-wrap">
+        <table class="admin-table">
+          <caption>Latest 100 venue codes</caption>
+          <thead><tr><th scope="col">Reference</th><th scope="col">Issued</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead>
+          <tbody data-code-list></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h2 class="admin-card__title">Results</h2>
+      <p data-voting-turnout></p>
+      <ul data-admin-tally></ul>
+      <div class="portal-actions">
+        <button class="portal-btn portal-btn--outline" type="button" data-round-close hidden>Close voting now</button>
+        <button class="portal-btn portal-btn--outline" type="button" data-tally-export hidden>Download tally CSV</button>
+        <button class="portal-btn portal-btn--ink" type="button" data-round-publish hidden>Publish results</button>
+      </div>
+      <p class="p-small">Finalists tied for the most votes share the award. A round with no ballots has no winner.</p>
+    </div>
+  </div>
+</AdminLayout>
+
+<script>
+  import { initAdminVoting } from '../../scripts/admin-voting.js';
+  initAdminVoting();
+</script>
