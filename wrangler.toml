@@ -1,0 +1,13 @@
+name = "miss-afro-austria"
+compatibility_date = "2026-11-01"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "miss-afro-austria"
+database_id = "45ea0754-a69b-46be-8801-1369a4c18bd8"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "miss-afro-austria-media"

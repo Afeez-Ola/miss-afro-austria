@@ -21,3 +21,6 @@ pnpm-debug.log*
 # local cache
 .npm-cache/
 .wrangler/
+
+# local secrets
+.dev.vars
