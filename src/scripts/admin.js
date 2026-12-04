@@ -376,3 +376,72 @@ export async function initAdminEmails() {
     if (rows) rows.replaceChildren(emptyRow(5, 'Could not load the outbox.'));
   }
 }
+
+export async function initAdminUsers() {
+  if (!(await requireAdmin())) return;
+
+  const form = document.querySelector('[data-user-search]');
+  const rows = document.querySelector('[data-user-rows]');
+  const count = document.querySelector('[data-user-count]');
+  const previous = document.querySelector('[data-user-prev]');
+  const next = document.querySelector('[data-user-next]');
+  form.closest('[data-admin-content]').hidden = false;
+
+  let page = 1;
+  let query = '';
+  let requestId = 0;
+
+  async function loadUsers(targetPage) {
+    const currentRequest = ++requestId;
+    previous.disabled = true;
+    next.disabled = true;
+    count.textContent = 'Loading users…';
+    rows.replaceChildren();
+
+    try {
+      const params = new URLSearchParams({ q: query, page: String(targetPage) });
+      const { users, pagination } = await api(`/api/admin/users?${params}`);
+      if (currentRequest !== requestId) return;
+
+      page = pagination.page;
+      count.textContent = `${pagination.total} ${pagination.total === 1 ? 'user' : 'users'} · Page ${page} of ${pagination.pages}`;
+      previous.disabled = page <= 1;
+      next.disabled = page >= pagination.pages;
+      if (!users.length) rows.append(emptyRow(6, 'No matching accounts.'));
+
+      for (const user of users) {
+        const row = document.createElement('tr');
+        const application = textCell('No application');
+        if (user.application_id) {
+          const link = document.createElement('a');
+          link.className = 'portal-link';
+          link.href = `/admin/application/?id=${encodeURIComponent(user.application_id)}`;
+          link.textContent = statusLabel(user.application_status);
+          application.replaceChildren(link);
+        }
+        row.append(
+          textCell(user.full_name),
+          textCell(user.email),
+          textCell(user.role),
+          textCell(formatDateTime(user.created_at)),
+          textCell(user.last_login_at ? formatDateTime(user.last_login_at) : 'Never'),
+          application,
+        );
+        rows.append(row);
+      }
+    } catch (error) {
+      if (currentRequest !== requestId) return;
+      count.textContent = 'Could not load users. Search again to retry.';
+      showToast(error.message, 'error');
+    }
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    query = new FormData(form).get('q').trim();
+    loadUsers(1);
+  });
+  previous.addEventListener('click', () => loadUsers(page - 1));
+  next.addEventListener('click', () => loadUsers(page + 1));
+  await loadUsers(1);
+}
