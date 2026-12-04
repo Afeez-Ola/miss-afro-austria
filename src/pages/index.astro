@@ -1,0 +1,354 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Countdown from '../components/Countdown.astro';
+import Icon from '../components/Icon.astro';
+import Pillars from '../components/Pillars.astro';
+import Roadmap from '../components/Roadmap.astro';
+import Looks from '../components/Looks.astro';
+import CampaignGallery from '../components/CampaignGallery.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Ornament from '../components/Ornament.astro';
+import heroPortrait from '../assets/hero-portrait.jpg';
+import aboutPortrait from '../assets/about-portrait.jpg';
+import { benefits, eligibility, faqs, site } from '../data/site.js';
+
+const homeFaqs = faqs.slice(0, 6);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+
+const title = 'Miss Afro Austria 2027 — Carrying the torch of excellence';
+const description =
+  'A new chapter of African beauty, heritage and leadership in the heart of Europe. Applications for Miss Afro Austria 2027 close on 28 February 2027.';
+---
+
+<BaseLayout title={title} description={description} schema={[faqSchema]}>
+  <section class="hero grain">
+    <div class="hero__pattern" aria-hidden="true"></div>
+    <span class="hero__watermark" aria-hidden="true">2027</span>
+
+    <div class="container">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">Iroko Events International presents</p>
+          <h1 class="hero__title">Miss <em>Afro</em><br />Austria</h1>
+          <div class="hero__subline">
+            <span>2027</span>
+            <span class="hero__year">Vienna · Austria</span>
+          </div>
+          <p class="hero__tagline">Carrying the torch of excellence.</p>
+          <p class="hero__lede">
+            A new chapter of African beauty, heritage and leadership — crowned in the heart
+            of Europe. This is Miss Afro Austria 2027.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--gold" href={site.applyPath}>
+              Apply for 2027
+              <Icon name="arrowRight" size={15} />
+            </a>
+            <a class="btn btn--ghost" href="/about/">
+              Discover the story
+              <Icon name="arrowUpRight" size={15} />
+            </a>
+          </div>
+
+          <div class="hero__facts">
+            <span class="hero__fact">
+              <Icon name="pin" size={15} />
+              Vienna, Austria
+            </span>
+            <span class="hero__fact">
+              <Icon name="calendar" size={15} />
+              Summer 2027
+            </span>
+            <span class="hero__fact">
+              <Icon name="crown" size={15} />
+              Ages 18–25
+            </span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__arch">
+            <Image
+              class="hero__image"
+              src={heroPortrait}
+              alt="A crowned contestant wearing a Miss Afro Austria sash and a gold embellished gown"
+              widths={[360, 480, 636]}
+              sizes="(max-width: 960px) 80vw, 30rem"
+              format="webp"
+              quality={88}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+          <span class="hero__arch-frame" aria-hidden="true"></span>
+          <img
+            class="hero__seal"
+            src="/brand/logo.webp"
+            width="512"
+            height="512"
+            alt=""
+            aria-hidden="true"
+          />
+          <span class="hero__side-note">The 2027 campaign · Vienna</span>
+          <span class="hero__flag" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <p class="hero__scroll">Scroll to discover</p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      {
+        [0, 1].map(() => (
+          <div class="marquee__group">
+            {['Beauty', 'Culture', 'Intelligence', 'Leadership', 'Heritage', 'Representation', 'Empowerment', 'Vienna 2027'].map(
+              (item) => (
+                <>
+                  <span class="marquee__item">{item}</span>
+                  <span class="marquee__diamond" />
+                </>
+              ),
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="deadline">
+    <div class="container deadline__inner">
+      <div>
+        <span class="deadline__label">Applications close</span>
+        <span class="deadline__date">{site.deadlineLabel}</span>
+      </div>
+      <Countdown />
+      <a class="deadline__cta" href={site.applyPath}>
+        Apply now
+        <Icon name="arrowRight" size={14} />
+      </a>
+    </div>
+  </div>
+
+  <section class="section story" id="story">
+    <div class="container story__grid">
+      <div class="story__head" data-reveal>
+        <p class="kicker">Our story</p>
+        <h2 class="display">A legacy born in Budapest.<br /><em>A new chapter in Vienna.</em></h2>
+
+        <div class="story__portrait">
+          <Image
+            src={aboutPortrait}
+            alt="Portrait of a crowned woman in kente cloth from the Miss Afro Austria 2027 campaign"
+            widths={[300, 430, 536]}
+            sizes="(max-width: 960px) 60vw, 22rem"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <span class="story__portrait-caption">The 2027 campaign · Iroko Events International</span>
+        </div>
+
+        <div class="story__years">
+          <div>
+            <span class="story__year">2001</span>
+            <span class="story__year-label">Budapest</span>
+          </div>
+          <span class="story__arrow" aria-hidden="true">
+            <Icon name="arrowRight" size={16} />
+          </span>
+          <div>
+            <span class="story__year story__year--gold">2027</span>
+            <span class="story__year-label">Vienna</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story__body" data-reveal data-reveal-delay="100">
+        <p>
+          In 2001, Central Europe witnessed a cultural milestone. Organised by cultural
+          ambassador Otunba Omotunde Komolafe in Budapest, Hungary, Miss Afro Hungary broke
+          new ground — not merely as a beauty pageant, but as a platform for empowerment,
+          heritage and representation for Black women across the region.
+        </p>
+        <p>
+          More than two decades later, that vision moves west along the Danube. Building on
+          the foundation laid in Hungary, Miss Afro Austria 2027 opens the next chapter of
+          Afro-European excellence — in Vienna, in summer 2027.
+        </p>
+
+        <blockquote class="pullquote">
+          <p class="pullquote__text">
+            “A bold vision of unity and inclusion now finds a vibrant new home in Austria.”
+          </p>
+          <cite class="pullquote__cite">Official launch declaration · 2027</cite>
+        </blockquote>
+
+        <p>
+          Miss Afro Austria is not simply a pageant. It is a movement celebrating identity,
+          legacy and the limitless potential of Black women in Europe — a modern showcase of
+          cultural pride, intellect and community leadership.
+        </p>
+
+        <div style="margin-top: 2rem;">
+          <a class="link-arrow link-arrow--dark" href="/about/">
+            Read the full story
+            <Icon name="arrowRight" size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Pillars />
+
+  <section class="section vision">
+    <div class="container vision__inner">
+      <Ornament style="margin-inline: auto; max-width: 18rem;" />
+      <p class="kicker kicker--light" style="justify-content: center; margin-top: 1.5rem;">
+        The vision for 2027
+      </p>
+      <p class="vision__quote" data-reveal>
+        “Taking place in Vienna in summer 2027, Miss Afro Austria expands the original
+        blueprint into a modern showcase of <em>identity, intellect and community
+        leadership.</em>”
+      </p>
+      <span class="vision__cite" data-reveal>Miss Afro Austria 2027 · The vision</span>
+    </div>
+  </section>
+
+  <Roadmap />
+  <Looks />
+
+  <section class="section benefits" id="benefits">
+    <div class="container benefits__grid">
+      <div data-reveal>
+        <p class="kicker">What you gain</p>
+        <h2 class="display">More than a title.<br /><em>A launchpad.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          The 2027 season is designed to grow the woman, not just crown her. Training,
+          visibility and a network that lasts beyond the finale.
+        </p>
+
+        <div class="benefit-list">
+          {
+            benefits.map((benefit) => (
+              <div class="benefit">
+                <span class="benefit__icon">
+                  <Icon name={benefit.icon} size={16} />
+                </span>
+                <div>
+                  <h3 class="benefit__title">{benefit.title}</h3>
+                  <p class="benefit__copy">{benefit.copy}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <aside class="eligibility-card" data-reveal data-reveal-delay="120">
+        <p class="eligibility-card__kicker">Eligibility at a glance</p>
+        <h2 class="eligibility-card__title">Is 2027 your year?</h2>
+        <p class="eligibility-card__deadline">
+          <Icon name="calendar" size={15} />
+          Apply by {site.deadlineLabel}
+        </p>
+        <ul class="checklist">
+          {eligibility.map((item) => <li>{item}</li>)}
+        </ul>
+        <a class="btn btn--gold btn--wide" href={site.applyPath}>
+          Start your application
+          <Icon name="arrowRight" size={15} />
+        </a>
+        <p class="eligibility-card__fine">
+          Applications are reviewed by the Miss Afro Austria selection panel. Submitting an
+          application does not guarantee a place in the final.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <CampaignGallery />
+
+  <section class="section partners" id="partners">
+    <div class="container partners__grid">
+      <div class="partners__copy" data-reveal>
+        <p class="kicker">Partners & sponsors</p>
+        <h2 class="display">Align your brand<br />with a <em>movement.</em></h2>
+        <p class="lede">
+          Miss Afro Austria 2027 brings together Austria’s African diaspora, cultural
+          institutions, media and a new generation of leaders. Partner with a platform built
+          on representation, heritage and women’s empowerment.
+        </p>
+        <div class="partners__actions">
+          <a class="btn btn--ink" href={site.emailPartners}>
+            Request the partnership deck
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+          <a class="btn btn--ghost" style="color: var(--ink); border-color: var(--line-dark-strong);" href="/partners/">
+            Explore partnership
+          </a>
+        </div>
+      </div>
+
+      <div data-reveal data-reveal-delay="120">
+        <div class="tiers">
+          <div class="tier">
+            <span class="tier__no">01</span>
+            <div>
+              <h3 class="tier__name">Presenting partner</h3>
+              <span class="tier__desc">The 2027 season, in your name — from the call for contestants to the Vienna finale.</span>
+            </div>
+            <span class="tier__tag">Founding</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">02</span>
+            <div>
+              <h3 class="tier__name">Category partner</h3>
+              <span class="tier__desc">Own a moment: beauty, fashion, travel, hospitality, media or culture.</span>
+            </div>
+            <span class="tier__tag">Limited</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">03</span>
+            <div>
+              <h3 class="tier__name">Community partner</h3>
+              <span class="tier__desc">Support access, mentorship and the leadership bootcamp for 2027 contestants.</span>
+            </div>
+            <span class="tier__tag">Open</span>
+          </div>
+        </div>
+        <p class="partner-note">
+          <Icon name="star" size={16} />
+          <span>
+            Founding partner opportunities for the 2027 edition are open. Packages are
+            tailored to your brand — request the deck to start the conversation.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={homeFaqs} showContact={true} />
+
+  <CtaBand />
+</BaseLayout>

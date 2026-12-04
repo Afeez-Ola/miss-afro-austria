@@ -1,0 +1,73 @@
+---
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class:list={['skyline', className]}
+  viewBox="0 0 1200 170"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ground -->
+    <path d="M0 152h1200" opacity=".7" />
+
+    <!-- left palace -->
+    <path d="M18 152v-36h34v-9h17V92h12v15h17v9h38v36" />
+    <path d="M52 152v-18h13v-10h9v10h13v18" />
+    <path d="M18 116h118M18 107h118" opacity=".5" />
+    <path d="M35 92V76l8-10 8 10v16M79 92V76l8-10 8 10v16" opacity=".8" />
+
+    <!-- mid roofline -->
+    <path d="M162 152v-28l24-16 24 16v28M226 152v-42h48v42" />
+    <path d="M226 110l24-13 24 13" />
+    <path d="M238 152v-22h10v22M254 152v-22h10v22" opacity=".65" />
+
+    <!-- Stephansdom -->
+    <path d="M330 152V84h104v68" />
+    <path d="M342 84V62l12-14 12 14v22M438 84V62l-12-14-12 14v22" />
+    <path d="M382 84V38l18-32 18 32v46" />
+    <path d="M400 6v46" opacity=".6" />
+    <path d="M388 38l12 12 12-12" />
+    <path d="M348 98h68M348 112h68M348 126h68" opacity=".45" />
+    <path d="M358 152v-18a10 10 0 0 1 20 0v18M382 152v-28a8 8 0 0 1 16 0v28" opacity=".7" />
+
+    <!-- Neue Burg-style block -->
+    <path d="M470 152v-46h86v46" />
+    <path d="M470 106h86" />
+    <path d="M484 152v-30h14v30M512 152v-30h14v30M540 152v-30h14v30" opacity=".55" />
+    <path d="M470 96l43-22 43 22" />
+
+    <!-- rooftops -->
+    <path d="M590 152v-26l26-18 26 18v26M654 152v-38h58v38" />
+    <path d="M654 114l29-16 29 16" />
+    <path d="M670 152v-22h12v22M700 152v-22h12v22" opacity=".55" />
+
+    <!-- domed museum -->
+    <path d="M750 152v-38h82v38" />
+    <path d="M766 114a25 25 0 0 1 50 0" />
+    <path d="M791 88V74" />
+    <path d="M760 152v-22h10v22M812 152v-22h10v22" opacity=".55" />
+
+    <!-- Riesenrad -->
+    <circle cx="948" cy="94" r="52" />
+    <circle cx="948" cy="94" r="6" />
+    <circle cx="948" cy="94" r="43" opacity=".35" />
+    <path d="M948 42v104M896 94h104M911 57l74 74M985 57l-74 74" opacity=".75" />
+    <path d="M924 152l24-58 24 58" />
+    <path d="M932 132h32" opacity=".6" />
+
+    <!-- right roofline -->
+    <path d="M1022 152v-34h40v-12h26v12h30v34" />
+    <path d="M1070 106V88l9-10 9 10v18" opacity=".75" />
+    <path d="M1118 152v-24l22-14 22 14v24" />
+    <path d="M1134 152v-16h12v16" opacity=".6" />
+
+    <!-- trees & water -->
+    <path d="M144 152v-18M144 140l-8-8M144 144l8-10" opacity=".5" />
+    <path d="M722 152v-16M722 142l-7-7M722 146l7-9" opacity=".5" />
+    <path d="M0 162c60-10 110 10 170 0s110 10 170 0 110 10 170 0 110 10 170 0 110 10 170 0 110 10 170 0 110 10 180 0" opacity=".32" />
+  </g>
+</svg>

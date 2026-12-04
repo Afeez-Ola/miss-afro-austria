@@ -1,0 +1,127 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import ApplicationForm from '../components/ApplicationForm.astro';
+import Faq from '../components/Faq.astro';
+import Countdown from '../components/Countdown.astro';
+import Icon from '../components/Icon.astro';
+import { eligibility, faqs, site } from '../data/site.js';
+
+const applyFaqs = faqs.slice(0, 5);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: applyFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const description =
+  'Apply for Miss Afro Austria 2027. Open to women aged 18–25 of African origin living in Austria, or legally able to participate. Applications close 28 February 2027.';
+---
+
+<BaseLayout
+  title={`Apply — ${site.name}`}
+  description={description}
+  schema={[faqSchema]}
+>
+  <PageHero
+    kicker="Applications · 2027 season"
+    title="Take your <em>place.</em>"
+    lede="The search for Miss Afro Austria 2027 is open. Bring your heritage, your story and your ambition — the rest is preparation, and we will build that with you."
+    breadcrumb="Apply"
+    asideLabel="Applications close"
+    asideValue={site.deadlineLabel}
+    asideItems={[
+      'Open to ages 18–25',
+      'Women of African origin',
+      'Based in Austria, or legally able to participate',
+      'Grand finale: Vienna, summer 2027',
+    ]}
+  />
+
+  <section class="section apply" id="form">
+    <div class="container apply__grid">
+      <aside class="apply__aside">
+        <div class="aside-card">
+          <p class="aside-card__label">Deadline</p>
+          <h2 class="aside-card__title">{site.deadlineLabel}</h2>
+          <p class="aside-card__copy">Applications close at 23:59 CET. Early applications are reviewed first.</p>
+          <div style="margin-top: 1rem;">
+            <Countdown />
+          </div>
+          <a class="aside-card__link" href="#application-form">Go to the form</a>
+        </div>
+
+        <div class="aside-card">
+          <p class="aside-card__label">Eligibility</p>
+          <h2 class="aside-card__title">Before you begin.</h2>
+          <ul class="checklist" style="margin-top: 1rem;">
+            {eligibility.map((item) => <li>{item}</li>)}
+          </ul>
+          <a class="aside-card__link" href="/terms/">Read the full terms</a>
+        </div>
+
+        <div class="aside-card aside-card--dark">
+          <p class="aside-card__label">Need a hand?</p>
+          <h2 class="aside-card__title">We are here.</h2>
+          <p class="aside-card__copy">
+            Questions about eligibility, the form or accessibility? Write to us — we would
+            rather help than have you guess.
+          </p>
+          <a class="btn btn--ghost btn--small" style="margin-top: 1rem;" href={`mailto:${site.email}`}>
+            Email the team
+            <Icon name="arrowUpRight" size={14} />
+          </a>
+          <a class="aside-card__link" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+            WhatsApp {site.phone}
+          </a>
+        </div>
+      </aside>
+
+      <div class="apply__form-col" id="application-form">
+        <ApplicationForm />
+        <p class="form-note" style="margin-top: 1.2rem;">
+          By applying you confirm that you meet the eligibility criteria and agree to the
+          <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>. You can ask
+          us to delete your application at any time by emailing
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Faq
+    items={applyFaqs}
+    title="Before you submit."
+    kicker="Application questions"
+    lede="A few practical answers for the moments before you press send."
+    id="apply-faq"
+  />
+
+  <section class="section section--tight section--paper">
+    <div class="container">
+      <div class="section-head section-head--split" style="margin-bottom: 0;">
+        <div>
+          <p class="kicker">What happens next</p>
+          <h2 class="display" style="font-size: clamp(1.8rem, 3vw, 2.6rem);">
+            From inbox to <em>audition.</em>
+          </h2>
+        </div>
+        <div class="section-head__aside">
+          <p class="small muted">
+            We review applications as they arrive. If you are shortlisted, we will invite you
+            to a regional audition in Vienna, Graz, Linz or Salzburg in Q1 2027.
+          </p>
+          <p class="small muted" style="margin-top: 0.7rem;">
+            If you do not hear from us within 48 hours of applying, email
+            <a href={`mailto:${site.email}`} style="color: var(--gold-700); text-decoration: underline; text-underline-offset: 2px;">{site.email}</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

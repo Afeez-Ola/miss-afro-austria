@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+
+<BaseLayout
+  title={`Imprint — ${site.name}`}
+  description="Legal imprint and media ownership information for the Miss Afro Austria 2027 website."
+>
+  <PageHero
+    kicker="Legal"
+    title="Imprint."
+    lede="Media owner, publisher and contact details for this website."
+    breadcrumb="Imprint"
+    compact
+  />
+
+  <section class="section section--paper prose-page">
+    <div class="container">
+      <div class="prose">
+        <p class="updated">Last updated: December 2026</p>
+
+        <h2>Media owner and publisher</h2>
+        <p>
+          {site.organizer}<br />
+          Vienna, Austria
+        </p>
+        <p>
+          Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />
+          Phone: <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        </p>
+
+        <h2>Responsible for content</h2>
+        <p>
+          {site.organizer}, Vienna, Austria. Miss Afro Austria 2027 is produced by
+          {site.organizer}, established 1994.
+        </p>
+
+        <h2>Corporate details</h2>
+        <p>
+          Company registration number, registered address and VAT identification number will
+          be published here by the organiser before the public launch of the 2027 application
+          campaign. In the meantime, these details are available on request at
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+
+        <h2>Online dispute resolution</h2>
+        <p>
+          Consumers in the EU can use the European Commission’s online dispute resolution
+          platform. Miss Afro Austria is not obliged to participate in alternative dispute
+          resolution proceedings and does not currently do so.
+        </p>
+
+        <h2>Liability for links</h2>
+        <p>
+          This website contains links to external websites. We have no influence over their
+          content and accept no liability for it. Responsibility lies with the respective
+          operator.
+        </p>
+
+        <h2>Copyright</h2>
+        <p>
+          The content, campaign artwork and logo on this site are protected by copyright and
+          are owned by or licensed to {site.organizer}. Reproduction or commercial use requires
+          written permission.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

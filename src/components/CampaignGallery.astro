@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import posterStory from '../assets/poster-story.jpg';
+import posterApply from '../assets/poster-apply.jpg';
+import posterActivation from '../assets/poster-activation.jpg';
+
+const posters = [
+  {
+    id: 'poster-story',
+    title: 'A legacy born in Budapest',
+    meta: 'Campaign 01',
+    image: posterStory,
+    alt: 'Miss Afro Austria 2027 campaign poster: a crowned woman in kente cloth before Vienna, with the headline A Legacy Born in Budapest.',
+  },
+  {
+    id: 'poster-apply',
+    title: 'Call for contestants',
+    meta: 'Campaign 02',
+    image: posterApply,
+    alt: 'Miss Afro Austria 2027 call for contestants poster with three women in crowns and evening wear, set against Vienna at night.',
+  },
+  {
+    id: 'poster-activation',
+    title: 'The activation',
+    meta: 'Campaign 03',
+    image: posterActivation,
+    alt: 'Miss Afro Austria 2027 activation poster showing four looks: African attire, casual wear, one-piece swim wear and an evening gown with African fabrics.',
+  },
+];
+---
+
+<section class="section gallery" id="campaign">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <p class="kicker kicker--light">The 2027 campaign</p>
+        <h2 class="display">The story, <em>in print.</em></h2>
+      </div>
+      <p class="section-head__aside lede" data-reveal data-reveal-delay="120">
+        The campaign artwork introducing Miss Afro Austria 2027 — heritage in the frame,
+        Vienna in the background, a new chapter in the making.
+      </p>
+    </div>
+
+    <div class="gallery__grid">
+      {
+        posters.map((poster, index) => (
+          <figure class="poster" data-reveal data-reveal-delay={String(index * 110)}>
+            <button
+              class="poster__button"
+              type="button"
+              data-lightbox-open={`lightbox-${poster.id}`}
+              aria-label={`View ${poster.title} poster`}
+            >
+              <span class="poster__frame">
+                <Image
+                  src={poster.image}
+                  alt={poster.alt}
+                  widths={[360, 540, 760]}
+                  sizes="(max-width: 700px) 90vw, (max-width: 960px) 45vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                  quality={82}
+                />
+                <span class="poster__zoom" aria-hidden="true">
+                  <Icon name="zoom" size={16} />
+                </span>
+              </span>
+            </button>
+            <figcaption class="poster__caption">
+              <span>{poster.title}</span>
+              <span>{poster.meta}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    posters.map((poster) => (
+      <dialog class="lightbox" id={`lightbox-${poster.id}`} aria-label={poster.title}>
+        <div class="lightbox__figure">
+          <img
+            class="lightbox__img"
+            src={poster.image.src}
+            width="1199"
+            height="1312"
+            alt={poster.alt}
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="lightbox__bar">
+            <span class="lightbox__caption">{poster.title}</span>
+            <button
+              class="lightbox__close"
+              type="button"
+              aria-label="Close image"
+              data-close-dialog
+            >
+              <Icon name="close" size={18} />
+            </button>
+          </div>
+        </div>
+      </dialog>
+    ))
+  }
+</section>

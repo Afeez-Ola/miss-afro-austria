@@ -1,0 +1,451 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+---
+
+<form
+  class="form apply-form-wrap"
+  action="https://formsubmit.co/irokoawards@gmail.com"
+  method="POST"
+  enctype="multipart/form-data"
+  accept-charset="UTF-8"
+  data-application-form
+>
+  <input type="hidden" name="_subject" value="Miss Afro Austria 2027 — Application" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_honey" value="" />
+  <input type="hidden" name="_next" value="" data-next />
+  <input
+    type="hidden"
+    name="_autoresponse"
+    value="Thank you for applying to Miss Afro Austria 2027. Your application has reached Iroko Events International. If you are shortlisted, we will contact you about a regional audition in 2027. For urgent questions, email irokoawards@gmail.com or call +36 20 351 0972."
+  />
+
+  <div class="apply-form-wrap__head">
+    <p class="kicker">The application</p>
+    <h2 class="apply-form-wrap__title">Tell us who you are.</h2>
+    <p class="apply-form-wrap__copy">
+      Fields marked <span class="req" aria-hidden="true">*</span> are required. Your details
+      are sent directly to the official Miss Afro Austria inbox and are never shared with
+      third parties for marketing.
+    </p>
+  </div>
+
+  <fieldset class="form-section">
+    <legend class="form-section__legend">
+      <span>01</span>
+      About you
+    </legend>
+    <p class="form-section__hint">The essentials. Use the name and contact details you check most often.</p>
+
+    <div class="form-grid">
+      <div class="field field--full">
+        <label for="full-name">Full name <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="full-name"
+          name="Full name"
+          type="text"
+          autocomplete="name"
+          minlength="2"
+          maxlength="80"
+          placeholder="First and last name"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="dob">Date of birth <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="dob"
+          name="Date of birth"
+          type="date"
+          autocomplete="bday"
+          required
+          aria-describedby="dob-hint"
+        />
+        <p class="field__hint" id="dob-hint">Applicants must be 18–25 years old at the time of application.</p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="email"
+          name="Email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          placeholder="you@example.com"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone / WhatsApp <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="phone"
+          name="Phone or WhatsApp"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          placeholder="+43 …"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="city">City in Austria <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="city"
+          name="City in Austria"
+          type="text"
+          autocomplete="address-level2"
+          placeholder="Vienna, Graz, Linz…"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="instagram">Instagram <span class="small muted">(optional)</span></label>
+        <input id="instagram" name="Instagram" type="text" placeholder="@yourhandle" maxlength="60" />
+      </div>
+
+      <div class="field">
+        <label for="heritage">Heritage country <span class="req" aria-hidden="true">*</span></label>
+        <input
+          id="heritage"
+          name="Heritage country"
+          type="text"
+          placeholder="Country or countries of African heritage"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="residency">Residency status in Austria <span class="req" aria-hidden="true">*</span></label>
+        <select id="residency" name="Residency status" required>
+          <option value="">Please choose</option>
+          <option>Austrian citizen</option>
+          <option>Austrian permanent resident</option>
+          <option>Valid residence permit</option>
+          <option>Visa or other legal right to participate</option>
+          <option>Other — I will explain by email</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="occupation">Occupation or studies <span class="small muted">(optional)</span></label>
+        <input id="occupation" name="Occupation or studies" type="text" placeholder="Student, profession or passion" />
+      </div>
+
+      <div class="field">
+        <label for="heard">How did you hear about us? <span class="small muted">(optional)</span></label>
+        <select id="heard" name="How did you hear about us">
+          <option value="">Select one</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>A friend or family member</option>
+          <option>Community event or church</option>
+          <option>Iroko Events International</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section">
+    <legend class="form-section__legend">
+      <span>02</span>
+      Your story
+    </legend>
+    <p class="form-section__hint">
+      This is the heart of your application. Write in your own voice — no need for pageant
+      polish.
+    </p>
+
+    <div class="form-grid">
+      <div class="field field--full">
+        <label for="statement">
+          Personal statement <span class="req" aria-hidden="true">*</span>
+        </label>
+        <textarea
+          id="statement"
+          name="Personal statement"
+          rows="9"
+          minlength="200"
+          aria-describedby="statement-hint statement-count"
+          data-statement
+          placeholder="Who are you, what does your heritage mean to you, and why do you want to be Miss Afro Austria 2027?"
+          required
+        ></textarea>
+        <p class="field__hint" id="statement-hint">
+          200–300 words about yourself, your heritage, and why you want to represent Miss
+          Afro Austria 2027.
+        </p>
+        <p class="field__count" id="statement-count" data-statement-count>0 / 200–300 words</p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section">
+    <legend class="form-section__legend">
+      <span>03</span>
+      Photographs
+    </legend>
+    <p class="form-section__hint">
+      One clear headshot and one full-length photograph. Natural light, recent, and
+      unfiltered enough for us to recognise you.
+    </p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="headshot">Headshot <span class="req" aria-hidden="true">*</span></label>
+        <div class="file-field">
+          <input
+            id="headshot"
+            name="Headshot"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            required
+            aria-describedby="headshot-note"
+            data-file
+          />
+          <span class="file-field__note" id="headshot-note">JPG, PNG, WebP or HEIC · max 5 MB</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="full-length">Full-length photograph <span class="req" aria-hidden="true">*</span></label>
+        <div class="file-field">
+          <input
+            id="full-length"
+            name="Full-length photograph"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+            required
+            aria-describedby="full-length-note"
+            data-file
+          />
+          <span class="file-field__note" id="full-length-note">JPG, PNG, WebP or HEIC · max 5 MB</span>
+        </div>
+      </div>
+
+      <div class="field field--full">
+        <label for="portfolio">Link to more photos <span class="small muted">(optional)</span></label>
+        <input
+          id="portfolio"
+          name="Photo link"
+          type="url"
+          placeholder="Google Drive, Dropbox or Instagram link"
+        />
+        <p class="field__hint">
+          If your files are larger than 5 MB, share a link here or email them to
+          <a href={`mailto:${site.email}`}>{site.email}</a> with your name.
+        </p>
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form-section">
+    <legend class="form-section__legend">
+      <span>04</span>
+      Availability & consent
+    </legend>
+    <p class="form-section__hint">
+      The 2027 season includes a regional audition and a preparation bootcamp before the
+      Vienna finale.
+    </p>
+
+    <div class="form-grid">
+      <div class="field field--full">
+        <label for="audition">Preferred audition city <span class="req" aria-hidden="true">*</span></label>
+        <select id="audition" name="Preferred audition city" required>
+          <option value="">Please choose</option>
+          <option>Vienna</option>
+          <option>Graz</option>
+          <option>Linz</option>
+          <option>Salzburg</option>
+          <option>I can travel to any city</option>
+        </select>
+        <p class="field__hint">Regional auditions are planned for Q1 2027. We will confirm dates with shortlisted applicants.</p>
+      </div>
+    </div>
+
+    <div class="consent-stack">
+      <label class="consent">
+        <input type="checkbox" name="Confirmation — truthful" value="Yes" required />
+        <span>
+          I confirm that the information in this application is true and complete, and that
+          I meet the eligibility criteria for Miss Afro Austria 2027.
+        </span>
+      </label>
+
+      <label class="consent">
+        <input type="checkbox" name="Confirmation — availability" value="Yes" required />
+        <span>
+          If selected, I am available to attend auditions, rehearsals, media engagements and
+          official Miss Afro Austria 2027 activities.
+        </span>
+      </label>
+
+      <label class="consent">
+        <input type="checkbox" name="Consent — privacy" value="Yes" required />
+        <span>
+          I consent to {site.organizer} processing my application and photographs for the
+          2027 selection process, as described in the <a href="/privacy/">Privacy Policy</a>.
+        </span>
+      </label>
+
+      <label class="consent">
+        <input type="checkbox" name="Newsletter" value="Yes" />
+        <span>I would like to receive occasional updates about Miss Afro Austria 2027.</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <div class="form-submit">
+    <button class="btn btn--ink" type="submit" data-submit>
+      <span data-submit-label>Send my application</span>
+      <Icon name="arrowRight" size={15} />
+    </button>
+    <p class="form-submit__note">
+      Your application goes directly to our official inbox. You will receive a confirmation
+      by email. If you do not hear from us within 48 hours, write to
+      <a href={`mailto:${site.email}`}>{site.email}</a>.
+    </p>
+  </div>
+
+  <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+
+  <p class="form-note">
+    <strong>Prefer email?</strong> Send your application, photos and statement to
+    <a href={`mailto:${site.email}?subject=Miss%20Afro%20Austria%202027%20%E2%80%94%20Application`}>{site.email}</a>
+    or message <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+    Applications close <strong>{site.deadlineLabel}</strong>.
+  </p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-application-form]');
+
+  if (form) {
+    const dob = form.querySelector<HTMLInputElement>('#dob');
+    const statement = form.querySelector<HTMLTextAreaElement>('[data-statement]');
+    const counter = form.querySelector<HTMLElement>('[data-statement-count]');
+    const fileInputs = form.querySelectorAll<HTMLInputElement>('[data-file]');
+    const nextField = form.querySelector<HTMLInputElement>('[data-next]');
+    const submitButton = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const maxFileBytes = 5 * 1024 * 1024;
+
+    const today = new Date();
+    const isoDate = (date: Date) => {
+      const offset = date.getTimezoneOffset();
+      return new Date(date.getTime() - offset * 60 * 1000).toISOString().slice(0, 10);
+    };
+
+    if (dob) {
+      const latest = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+      const earliest = new Date(today.getFullYear() - 25, today.getMonth(), today.getDate());
+      dob.max = isoDate(latest);
+      dob.min = isoDate(earliest);
+
+      const validateAge = () => {
+        if (!dob.value) {
+          dob.setCustomValidity('');
+          return;
+        }
+
+        const birth = new Date(`${dob.value}T00:00:00`);
+        let age = today.getFullYear() - birth.getFullYear();
+        const month = today.getMonth() - birth.getMonth();
+        if (month < 0 || (month === 0 && today.getDate() < birth.getDate())) age -= 1;
+
+        if (age < 18 || age > 25) {
+          dob.setCustomValidity(
+            'Applicants must be between 18 and 25 years old at the time of application.',
+          );
+        } else {
+          dob.setCustomValidity('');
+        }
+      };
+
+      dob.addEventListener('change', validateAge);
+      dob.addEventListener('input', validateAge);
+    }
+
+    if (statement) {
+      const countWords = (value: string) => {
+        const trimmed = value.trim();
+        return trimmed ? trimmed.split(/\s+/).length : 0;
+      };
+
+      const updateCounter = () => {
+        const words = countWords(statement.value);
+        if (counter) {
+          counter.textContent = `${words} / 200–300 words`;
+          counter.classList.toggle('is-over', words > 300);
+        }
+
+        if (!statement.value.trim()) {
+          statement.setCustomValidity('');
+        } else if (words < 200) {
+          statement.setCustomValidity(
+            `Your statement is ${words} words. Please write at least 200 words.`,
+          );
+        } else if (words > 300) {
+          statement.setCustomValidity(
+            `Your statement is ${words} words. Please keep it to 300 words or fewer.`,
+          );
+        } else {
+          statement.setCustomValidity('');
+        }
+      };
+
+      statement.addEventListener('input', updateCounter);
+      updateCounter();
+    }
+
+    fileInputs.forEach((input) => {
+      const validateFile = () => {
+        const file = input.files?.[0];
+        if (!file) {
+          input.setCustomValidity('');
+          return;
+        }
+
+        const isImage =
+          file.type.startsWith('image/') || /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name);
+
+        if (!isImage) {
+          input.setCustomValidity('Please upload an image file (JPG, PNG, WebP or HEIC).');
+        } else if (file.size > maxFileBytes) {
+          input.setCustomValidity('This photo is larger than 5 MB. Please choose a smaller file.');
+        } else {
+          input.setCustomValidity('');
+        }
+      };
+
+      input.addEventListener('change', validateFile);
+    });
+
+    form.addEventListener('submit', (event) => {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
+        return;
+      }
+
+      if (nextField) {
+        nextField.value = new URL('/thank-you/', window.location.origin).href;
+      }
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.style.opacity = '0.7';
+        submitButton.style.cursor = 'wait';
+      }
+      if (submitLabel) submitLabel.textContent = 'Sending your application…';
+    });
+  }
+</script>

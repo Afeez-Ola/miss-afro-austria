@@ -1,0 +1,249 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = 'Miss Afro Austria 2027 is a new chapter of African beauty, heritage and leadership in the heart of Europe. Applications close 28 February 2027.',
+  image = '/og.jpg',
+  noindex = false,
+  schema,
+  bodyClass = '',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const organisation = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Iroko Events International',
+  alternateName: 'Miss Afro Austria',
+  url: Astro.site.href,
+  logo: new URL('/brand/logo.png', Astro.site).href,
+  email: site.email,
+  telephone: site.phone,
+  foundingDate: '1994',
+  areaServed: { '@type': 'Country', name: 'Austria' },
+  description:
+    'Iroko Events International organises Miss Afro Austria 2027, a pageant celebrating African heritage, culture, beauty and women’s leadership in Austria.',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'event enquiries',
+    email: site.email,
+    telephone: site.phone,
+    availableLanguage: ['English', 'German'],
+  },
+};
+
+const extraSchemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const schemas = [organisation, ...extraSchemas];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15071f" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Miss Afro Austria 2027 — the official mark on a deep plum background" />
+    <meta property="og:locale" content="en_AT" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <link
+      rel="preload"
+      href="/fonts/bodoni-moda-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/jost-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+
+    {
+      schemas.map((item) => (
+        <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      ))
+    }
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Header state ---------------------------------------------------------
+      const header = document.querySelector('[data-header]');
+      let ticking = false;
+
+      const updateHeader = () => {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 24);
+        ticking = false;
+      };
+
+      updateHeader();
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateHeader);
+          }
+        },
+        { passive: true },
+      );
+
+      // Mobile menu ----------------------------------------------------------
+      const menu = document.getElementById('mobile-menu');
+      const menuOpen = document.querySelector('[data-menu-open]');
+      const menuClose = document.querySelector('[data-menu-close]');
+
+      const setMenuState = (open: boolean) => {
+        if (!menu || !menuOpen) return;
+        menuOpen.setAttribute('aria-expanded', String(open));
+        document.body.classList.toggle('menu-open', open);
+        if (!open && menu.open) menu.close();
+      };
+
+      menuOpen?.addEventListener('click', () => {
+        if (!menu) return;
+        menu.showModal();
+        setMenuState(true);
+        window.setTimeout(() => menu.querySelector<HTMLElement>('a, button')?.focus(), 60);
+      });
+
+      menuClose?.addEventListener('click', () => setMenuState(false));
+      menu?.addEventListener('close', () => setMenuState(false));
+      menu?.addEventListener('cancel', () => setMenuState(false));
+      menu?.addEventListener('click', (event) => {
+        if (event.target === menu) setMenuState(false);
+      });
+      menu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
+      });
+
+      // Countdowns -----------------------------------------------------------
+      const pad = (value: number) => String(value).padStart(2, '0');
+
+      document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((countdown) => {
+        const target = new Date(countdown.dataset.deadline || '').getTime();
+        if (Number.isNaN(target)) return;
+
+        const days = countdown.querySelector('[data-days]');
+        const hours = countdown.querySelector('[data-hours]');
+        const minutes = countdown.querySelector('[data-minutes]');
+        const seconds = countdown.querySelector('[data-seconds]');
+
+        const tick = () => {
+          const remaining = target - Date.now();
+
+          if (remaining <= 0) {
+            if (days) days.textContent = '00';
+            if (hours) hours.textContent = '00';
+            if (minutes) minutes.textContent = '00';
+            if (seconds) seconds.textContent = '00';
+            countdown.classList.add('is-closed');
+            countdown.setAttribute('aria-label', 'Applications have closed');
+            return false;
+          }
+
+          const totalSeconds = Math.floor(remaining / 1000);
+          if (days) days.textContent = pad(Math.floor(totalSeconds / 86400));
+          if (hours) hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+          if (minutes) minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+          if (seconds) seconds.textContent = pad(totalSeconds % 60);
+          return true;
+        };
+
+        if (tick()) {
+          const timer = window.setInterval(() => {
+            if (!tick()) window.clearInterval(timer);
+          }, 1000);
+        }
+      });
+
+      // Lightboxes -----------------------------------------------------------
+      document.querySelectorAll<HTMLElement>('[data-lightbox-open]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const target = document.getElementById(trigger.dataset.lightboxOpen || '');
+          if (target instanceof HTMLDialogElement) target.showModal();
+        });
+      });
+
+      document.querySelectorAll<HTMLDialogElement>('dialog.lightbox').forEach((dialog) => {
+        dialog.addEventListener('click', (event) => {
+          if (event.target === dialog) dialog.close();
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-close-dialog]').forEach((button) => {
+        button.addEventListener('click', () => {
+          button.closest('dialog')?.close();
+        });
+      });
+
+      // Reveal on scroll -----------------------------------------------------
+      const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+        );
+
+        revealItems.forEach((item, index) => {
+          const delay = item.dataset.revealDelay || String((index % 4) * 70);
+          item.style.setProperty('--reveal-delay', `${delay}ms`);
+          observer.observe(item);
+        });
+      }
+    </script>
+  </body>
+</html>

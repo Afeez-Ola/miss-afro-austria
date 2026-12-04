@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+import Skyline from './Skyline.astro';
+import { nav, site } from '../data/site.js';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer__flag" aria-hidden="true"></div>
+
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <div class="footer__logo-row">
+        <img
+          class="footer__logo"
+          src="/brand/logo-256.webp"
+          width="512"
+          height="512"
+          alt=""
+          loading="lazy"
+        />
+        <div>
+          <span class="footer__name">Miss Afro Austria</span>
+          <span class="footer__edition">2027 · Carrying the torch</span>
+        </div>
+      </div>
+      <p class="footer__blurb">
+        A new chapter of African beauty, heritage and leadership in the heart of Europe.
+        Presented by {site.organizer}, {site.established}.
+      </p>
+      <div class="footer__contact">
+        <a href={`mailto:${site.email}`}>
+          <Icon name="mail" size={15} />
+          {site.email}
+        </a>
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+          <Icon name="phone" size={15} />
+          {site.phone} · WhatsApp
+        </a>
+        <span style="display: inline-flex; align-items: center; gap: 0.55rem;">
+          <Icon name="pin" size={15} />
+          {site.city}
+        </span>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__title">Explore</h2>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/">Home</a>
+        {
+          nav.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__title">The 2027 season</h2>
+      <div class="footer__links">
+        <a href="/experience/#roadmap">Roadmap</a>
+        <a href="/experience/#looks">The four looks</a>
+        <a href="/apply/#eligibility">Eligibility</a>
+        <a href="/partners/">Partner with us</a>
+        <a href="/contact/#faq">Questions</a>
+      </div>
+    </div>
+
+    <div class="footer__col footer__apply-col">
+      <h2 class="footer__title">Applications close</h2>
+      <p class="footer__apply">{site.deadlineLabel}</p>
+      <p class="small" style="margin: 0.35rem 0 0;">
+        The grand finale takes place in Vienna, summer 2027.
+      </p>
+      <div class="footer__cta">
+        <a class="btn btn--gold btn--small" href={site.applyPath}>
+          Apply now
+          <Icon name="arrowRight" size={14} />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <Skyline />
+
+  <div class="container footer__bottom">
+    <p>© {year} {site.organizer}. All rights reserved.</p>
+    <div class="footer__legal">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/imprint/">Imprint</a>
+      <a href={`mailto:${site.email}?subject=Website%20enquiry`}>Website enquiries</a>
+    </div>
+  </div>
+</footer>

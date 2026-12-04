@@ -1,0 +1,169 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Pillars from '../components/Pillars.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import aboutPortrait from '../assets/about-portrait.jpg';
+import { site } from '../data/site.js';
+
+const description =
+  'From Miss Afro Hungary in Budapest 2001 to Miss Afro Austria 2027 in Vienna — the story, the vision and the three pillars carrying the torch of excellence.';
+---
+
+<BaseLayout
+  title={`Our story — ${site.name}`}
+  description={description}
+  image="/og.jpg"
+>
+  <PageHero
+    kicker="Our story"
+    title="A legacy carried <em>forward.</em>"
+    lede="Born in Budapest in 2001. Reimagined in Vienna for 2027. Miss Afro Austria is the next chapter of a story about visibility, heritage and the power of Black women in Europe."
+    breadcrumb="The story"
+    asideLabel="The journey"
+    asideValue="2001 → 2027"
+    asideItems={[
+      'Miss Afro Hungary, Budapest 2001',
+      'Iroko Events International, est. 1994',
+      'Miss Afro Austria, Vienna 2027',
+    ]}
+  />
+
+  <section class="section section--paper about-story">
+    <div class="container about-story__grid">
+      <div class="about-story__media" data-reveal>
+        <figure class="about-story__portrait">
+          <Image
+            src={aboutPortrait}
+            alt="A crowned woman in kente cloth, photographed for the Miss Afro Austria 2027 campaign"
+            widths={[360, 536, 760]}
+            sizes="(max-width: 960px) 90vw, 34vw"
+            format="webp"
+            quality={86}
+            loading="lazy"
+          />
+          <figcaption class="about-story__caption">
+            <span>The 2027 campaign</span>
+            <span>Vienna, Austria</span>
+          </figcaption>
+        </figure>
+        <p class="about-story__mark">
+          “Carrying the torch of excellence.”
+        </p>
+      </div>
+
+      <div class="about-story__body" data-reveal data-reveal-delay="100">
+        <p class="kicker">Where it began</p>
+        <h2 class="display">A cultural milestone<br />on the Danube.</h2>
+
+        <p class="lede">
+          In 2001, Central Europe witnessed something new: a pageant that treated African
+          heritage not as a footnote, but as the headline.
+        </p>
+
+        <p>
+          Organised by cultural ambassador Otunba Omotunde Komolafe in Budapest, Hungary,
+          Miss Afro Hungary broke new ground. It was built not just as a beauty pageant, but
+          as a platform for empowerment, heritage and representation for Black women across
+          the region — a room where culture, intellect and ambition belonged together.
+        </p>
+
+        <p>
+          More than two decades later, that vision moves west along the Danube. Building
+          directly on the foundation laid in Hungary, Miss Afro Austria 2027 opens the next
+          chapter of Afro-European excellence in Vienna, in summer 2027.
+        </p>
+
+        <blockquote class="pullquote">
+          <p class="pullquote__text">
+            “What began in Budapest in 2001 as a bold vision of unity and inclusion now
+            finds a vibrant new home in Austria.”
+          </p>
+          <cite class="pullquote__cite">Official launch declaration · Miss Afro Austria 2027</cite>
+        </blockquote>
+
+        <p>
+          The 2027 edition is produced by Iroko Events International, a cultural events
+          company established in 1994. It expands the original blueprint into a modern
+          showcase of identity, intellect and community leadership — with a regional search,
+          a leadership bootcamp and a gala finale in Vienna.
+        </p>
+
+        <p>
+          This is not simply a pageant. It is a movement celebrating identity, legacy and the
+          limitless potential of Black women in Europe.
+        </p>
+
+        <div style="margin-top: 2rem;">
+          <a class="btn btn--ink" href={site.applyPath}>
+            Apply for 2027
+            <Icon name="arrowRight" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section vision">
+    <div class="container vision__inner">
+      <p class="kicker kicker--light" style="justify-content: center;">The vision for 2027</p>
+      <p class="vision__quote" data-reveal>
+        “Taking place in Vienna in summer 2027, Miss Afro Austria expands the original
+        blueprint into a modern showcase of <em>identity, intellect and community
+        leadership.</em>”
+      </p>
+      <span class="vision__cite" data-reveal>Miss Afro Austria 2027 · The vision</span>
+    </div>
+  </section>
+
+  <Pillars />
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="kicker">Purpose beyond the crown</p>
+          <h2 class="display">What we carry <em>forward.</em></h2>
+        </div>
+        <p class="section-head__aside lede" data-reveal data-reveal-delay="100">
+          The 2027 contestants are asked to think beyond the stage: a community project, a
+          mentorship commitment or a cultural initiative that creates value in Austria’s
+          African diaspora.
+        </p>
+      </div>
+
+      <div class="about-values">
+        <article class="about-value" data-reveal>
+          <span class="about-value__no">01</span>
+          <h3 class="about-value__title">A platform, not a podium</h3>
+          <p class="about-value__copy">
+            Contestants develop community impact initiatives focused on youth mentorship,
+            cross-cultural integration and entrepreneurship within Austria’s African
+            diaspora.
+          </p>
+        </article>
+        <article class="about-value" data-reveal data-reveal-delay="90">
+          <span class="about-value__no">02</span>
+          <h3 class="about-value__title">Culture, carried forward</h3>
+          <p class="about-value__copy">
+            Heritage is not a costume. The 2027 season makes space for the traditions,
+            textiles, languages and contemporary creativity that shape Black European
+            identity today.
+          </p>
+        </article>
+        <article class="about-value" data-reveal data-reveal-delay="180">
+          <span class="about-value__no">03</span>
+          <h3 class="about-value__title">Leadership that lasts</h3>
+          <p class="about-value__copy">
+            Training, mentorship and a network that continues after the finale — because the
+            crown is a beginning, not a destination.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

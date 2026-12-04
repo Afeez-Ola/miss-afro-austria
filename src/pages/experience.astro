@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Roadmap from '../components/Roadmap.astro';
+import Looks from '../components/Looks.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { requirements, site } from '../data/site.js';
+
+const description =
+  'The Miss Afro Austria 2027 experience: regional auditions, a leadership bootcamp, four looks and a grand gala finale in Vienna in summer 2027.';
+---
+
+<BaseLayout
+  title={`The 2027 experience — ${site.name}`}
+  description={description}
+>
+  <PageHero
+    kicker="The 2027 experience"
+    title="More than a <em>pageant.</em>"
+    lede="A regional search, a leadership bootcamp and a Vienna finale. Miss Afro Austria 2027 is built as a season of preparation, visibility and purpose — not a single night on stage."
+    breadcrumb="Experience"
+    asideLabel="The season at a glance"
+    asideValue="Four phases, one crown"
+    asideItems={[
+      'Applications close 28 February 2027',
+      'Regional auditions in Q1 2027',
+      'Leadership bootcamp in spring',
+      'Grand gala finale, Vienna, summer 2027',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container partner-split">
+      <div data-reveal>
+        <p class="kicker">The selection</p>
+        <h2 class="display">What we look <em>for.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          We are not looking for one idea of beauty. The panel looks for the woman who can
+          hold a room, tell an honest story and turn a platform into progress.
+        </p>
+
+        <ol class="partner-list" style="margin-top: 2rem;">
+          <li>Presence and poise — how you carry yourself, on and off the stage.</li>
+          <li>Cultural storytelling — a genuine connection to your heritage and community.</li>
+          <li>Communication — clarity, warmth and confidence when you speak.</li>
+          <li>Leadership potential — initiative, curiosity and the will to grow.</li>
+          <li>Purpose — a cause or community you want to serve beyond the crown.</li>
+        </ol>
+
+        <p class="small muted" style="margin-top: 1.2rem;">
+          The four looks are African attire, casual wear, one-piece swim wear and an evening
+          gown featuring African fabrics. There is no single body type, height or aesthetic
+          required.
+        </p>
+      </div>
+
+      <aside class="eligibility-card" data-reveal data-reveal-delay="100">
+        <p class="eligibility-card__kicker">What to prepare</p>
+        <h2 class="eligibility-card__title">Your application, in five pieces.</h2>
+        <p class="eligibility-card__deadline">
+          <Icon name="calendar" size={15} />
+          Deadline {site.deadlineLabel}
+        </p>
+        <ul class="checklist">
+          {requirements.map((item) => <li>{item.title} — {item.copy}</li>)}
+        </ul>
+        <a class="btn btn--gold btn--wide" href={site.applyPath}>
+          Open the application
+          <Icon name="arrowRight" size={15} />
+        </a>
+        <p class="eligibility-card__fine">
+          Shortlisted applicants will be asked for a valid ID before the audition stage.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <Roadmap />
+  <Looks />
+
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="kicker">The bootcamp</p>
+          <h2 class="display">Prepared for the<br /><em>next chapter.</em></h2>
+        </div>
+        <p class="section-head__aside lede" data-reveal data-reveal-delay="100">
+          Before the finale, finalists take part in a spring 2027 bootcamp designed to sharpen
+          the skills that outlast the season.
+        </p>
+      </div>
+
+      <div class="partner-values">
+        <article class="partner-value" data-reveal>
+          <span class="partner-value__icon">
+            <Icon name="crown" size={20} />
+          </span>
+          <h3 class="partner-value__title">Leadership development</h3>
+          <p class="partner-value__copy">
+            Personal branding, goal-setting and the practical work of leading a community
+            project from idea to impact.
+          </p>
+        </article>
+        <article class="partner-value" data-reveal data-reveal-delay="90">
+          <span class="partner-value__icon">
+            <Icon name="megaphone" size={20} />
+          </span>
+          <h3 class="partner-value__title">Media & public speaking</h3>
+          <p class="partner-value__copy">
+            Interview technique, stage presence and the confidence to speak clearly about
+            your heritage, your platform and your ambition.
+          </p>
+        </article>
+        <article class="partner-value" data-reveal data-reveal-delay="180">
+          <span class="partner-value__icon">
+            <Icon name="heritage" size={20} />
+          </span>
+          <h3 class="partner-value__title">Cultural workshops</h3>
+          <p class="partner-value__copy">
+            Styling, movement and storytelling rooted in African and Afro-diasporic
+            creativity — with practitioners who know the culture.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container partner-split" style="align-items: center;">
+      <div data-reveal>
+        <p class="kicker">The finale</p>
+        <h2 class="display">An evening in <em>Vienna.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          The 2027 grand gala finale brings contestants, judges, cultural leaders and partners
+          together for a celebration of the season — and the crowning of Miss Afro Austria
+          2027.
+        </p>
+        <p class="small muted" style="margin-top: 1rem;">
+          The venue and exact date will be announced during the 2027 season. Finalists and
+          ticket subscribers will be the first to know.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem;">
+          <a class="btn btn--ink" href={site.applyPath}>
+            Apply for 2027
+            <Icon name="arrowRight" size={15} />
+          </a>
+          <a class="btn btn--ghost" style="color: var(--ink); border-color: var(--line-dark-strong);" href={site.emailPartners}>
+            Partner with the finale
+            <Icon name="arrowUpRight" size={15} />
+          </a>
+        </div>
+      </div>
+
+      <aside class="eligibility-card" data-reveal data-reveal-delay="100">
+        <p class="eligibility-card__kicker">The grand gala</p>
+        <h2 class="eligibility-card__title">Vienna · Summer 2027</h2>
+        <ul class="checklist" style="margin-top: 1.4rem;">
+          <li>Four looks: African attire, casual, one-piece swim wear, evening gown.</li>
+          <li>A stage shared with cultural leaders, artists and partners.</li>
+          <li>The 2027 crown awarded in the heart of Vienna.</li>
+          <li>An audience of family, community, media and industry.</li>
+        </ul>
+        <p class="eligibility-card__fine">
+          Ticketing, venue and broadcast details will be published when confirmed. No
+          third-party ticket seller is authorised by Miss Afro Austria at this time.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

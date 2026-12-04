@@ -1,0 +1,7 @@
+---
+const { class: className = '', light = false, style } = Astro.props;
+---
+
+<div class:list={['ornament', className]} style={style} aria-hidden="true" data-light={light || undefined}>
+  <span class="ornament__diamond"></span>
+</div>

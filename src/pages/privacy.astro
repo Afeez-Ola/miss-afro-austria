@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+
+<BaseLayout
+  title={`Privacy Policy — ${site.name}`}
+  description="How Iroko Events International collects, uses and protects personal data submitted through the Miss Afro Austria 2027 website."
+>
+  <PageHero
+    kicker="Legal"
+    title="Privacy <em>Policy.</em>"
+    lede="How we handle the information you share with Miss Afro Austria 2027."
+    breadcrumb="Privacy"
+    compact
+  />
+
+  <section class="section section--paper prose-page">
+    <div class="container">
+      <div class="prose">
+        <p class="updated">Last updated: December 2026</p>
+
+        <h2>1. Who is responsible for your data</h2>
+        <p>
+          The data controller for this website and the Miss Afro Austria 2027 application
+          process is {site.organizer}, Vienna, Austria (“we”, “us”, “our”). You can reach us
+          at <a href={`mailto:${site.email}`}>{site.email}</a> or
+          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+        </p>
+
+        <h2>2. What we collect</h2>
+        <p>When you submit an application, we collect the information you provide:</p>
+        <ul>
+          <li>Your name, date of birth, email address, phone number and city in Austria.</li>
+          <li>Your heritage country, residency status, occupation and social media handle (if provided).</li>
+          <li>Your personal statement, headshot and full-length photograph.</li>
+          <li>Your preferred audition city, how you heard about us and your consent choices.</li>
+        </ul>
+        <p>
+          Our form delivery provider may also process limited technical information, such as
+          your IP address and browser type, to deliver the form securely and prevent spam.
+          This website does not use advertising or analytics cookies.
+        </p>
+
+        <h2>3. Why we use your data</h2>
+        <ul>
+          <li>To review your application and assess your eligibility for Miss Afro Austria 2027.</li>
+          <li>To contact you about auditions, the bootcamp, the finale and related updates you have asked for.</li>
+          <li>To keep a record of the selection process and respond to your questions.</li>
+          <li>To meet our legal obligations and protect the integrity of the pageant.</li>
+        </ul>
+        <p>
+          We rely on your consent for the processing of your application and photographs, and
+          on our legitimate interest in running a fair, transparent and secure selection
+          process. You can withdraw your consent at any time by contacting us.
+        </p>
+
+        <h2>4. Who we share it with</h2>
+        <p>
+          Your application is delivered to our official inbox through FormSubmit
+          (formsubmit.co), a third-party form relay service. We also use email and hosting
+          providers to operate the website and communicate with you. We do not sell your
+          personal data, and we do not share it with sponsors or third parties for their own
+          marketing.
+        </p>
+        <p>
+          Some providers may process data outside the European Economic Area. Where that
+          happens, we require appropriate safeguards consistent with applicable data
+          protection law.
+        </p>
+
+        <h2>5. How long we keep it</h2>
+        <p>
+          We keep application data for the 2027 selection cycle and for up to 12 months
+          afterwards, unless you ask us to delete it sooner or we are required to keep it for
+          a longer period. If you become a finalist or titleholder, we may keep the relevant
+          information for the duration of the 2027 season and any contractual obligations.
+        </p>
+
+        <h2>6. Your rights</h2>
+        <p>
+          You have the right to access, correct or delete your personal data, to restrict or
+          object to its processing, to receive a copy of the data you provided, and to withdraw
+          consent at any time. To exercise any of these rights, email
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+        <p>
+          If you believe we have not handled your data lawfully, you can complain to the
+          Austrian Data Protection Authority (Datenschutzbehörde),
+          <a href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">dsb.gv.at</a>.
+        </p>
+
+        <h2>7. Photographs and media</h2>
+        <p>
+          Photographs submitted with your application are used for the selection process. We
+          will ask for separate, specific consent before using your image in campaign,
+          editorial or promotional material. You can decline campaign use without affecting
+          your application.
+        </p>
+
+        <h2>8. Age</h2>
+        <p>
+          The application is intended for people aged 18 and over. We do not knowingly collect
+          data from anyone under 18. If you believe a minor has submitted data, contact us and
+          we will delete it.
+        </p>
+
+        <h2>9. Changes</h2>
+        <p>
+          We may update this policy as the 2027 season develops. The latest version will always
+          be published here, with the date above updated.
+        </p>
+
+        <h2>10. Contact</h2>
+        <p>
+          Questions about this policy or your data? Write to
+          <a href={`mailto:${site.email}`}>{site.email}</a> or call
+          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

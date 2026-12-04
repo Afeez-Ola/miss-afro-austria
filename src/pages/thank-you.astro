@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+---
+
+<BaseLayout
+  title={`Application received — ${site.name}`}
+  description="Thank you for applying to Miss Afro Austria 2027."
+  noindex
+>
+  <section class="status-page">
+    <div class="container status-page__inner">
+      <img
+        class="status-page__seal"
+        src="/brand/logo-256.webp"
+        width="512"
+        height="512"
+        alt="Miss Afro Austria 2027 emblem"
+      />
+      <p class="kicker kicker--light" style="justify-content: center;">Application received</p>
+      <h1 class="status-page__title">You have stepped <em>forward.</em></h1>
+      <p class="status-page__copy">
+        Thank you for applying to Miss Afro Austria 2027. Your application is on its way to
+        the selection team at {site.organizer}. A confirmation will arrive in your inbox.
+      </p>
+
+      <div class="next-steps">
+        <div class="next-step">
+          <span class="next-step__no">01</span>
+          <div>
+            <h2 class="next-step__title">We review your application</h2>
+            <p class="next-step__copy">
+              The team reads every application. If you are shortlisted, we will invite you to
+              a regional audition in Vienna, Graz, Linz or Salzburg in Q1 2027.
+            </p>
+          </div>
+        </div>
+        <div class="next-step">
+          <span class="next-step__no">02</span>
+          <div>
+            <h2 class="next-step__title">You prepare your story</h2>
+            <p class="next-step__copy">
+              Shortlisted applicants will be asked for valid ID and will receive audition
+              details, including what to prepare and what to wear.
+            </p>
+          </div>
+        </div>
+        <div class="next-step">
+          <span class="next-step__no">03</span>
+          <div>
+            <h2 class="next-step__title">The season begins</h2>
+            <p class="next-step__copy">
+              Finalists take part in the 2027 bootcamp before the grand gala finale in Vienna
+              in summer 2027.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="status-page__actions">
+        <a class="btn btn--gold" href="/">
+          Back to Miss Afro Austria
+          <Icon name="arrowRight" size={15} />
+        </a>
+        <a class="btn btn--ghost" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+          Message the team
+          <Icon name="arrowUpRight" size={15} />
+        </a>
+      </div>
+
+      <p class="small" style="margin-top: 2rem; color: var(--muted-light);">
+        No confirmation within 48 hours? Check your spam folder, then email
+        <a href={`mailto:${site.email}`} style="color: var(--gold-200);">{site.email}</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

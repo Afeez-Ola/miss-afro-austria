@@ -1,0 +1,33 @@
+{
+  "name": "Miss Afro Austria 2027",
+  "short_name": "Miss Afro AT",
+  "description": "Carrying the torch of excellence \u2014 Vienna, summer 2027.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#15071f",
+  "theme_color": "#15071f",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/brand/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

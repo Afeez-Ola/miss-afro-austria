@@ -1,0 +1,233 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site.js';
+
+const description =
+  'Partner with Miss Afro Austria 2027. Reach Austria’s African diaspora, cultural institutions and a new generation of leaders through a platform built on representation, heritage and women’s empowerment.';
+---
+
+<BaseLayout
+  title={`Partners & sponsors — ${site.name}`}
+  description={description}
+>
+  <PageHero
+    kicker="Partners & sponsors · 2027"
+    title="Partner with a <em>movement.</em>"
+    lede="Miss Afro Austria 2027 connects brands and institutions with a community that is creative, connected and ready to be seen. This is partnership with a point of view."
+    breadcrumb="Partners"
+    asideLabel="The 2027 platform"
+    asideValue="Vienna · Summer 2027"
+    asideItems={[
+      'A national call for contestants',
+      'Regional auditions in four cities',
+      'A leadership bootcamp for finalists',
+      'A gala finale in Vienna',
+    ]}
+  />
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="kicker">Why partner</p>
+          <h2 class="display">Visibility with<br /><em>meaning.</em></h2>
+        </div>
+        <p class="section-head__aside lede" data-reveal data-reveal-delay="100">
+          The 2027 edition is being built with a small group of founding partners who want
+          more than a logo on a backdrop.
+        </p>
+      </div>
+
+      <div class="partner-values" style="margin-top: 0;">
+        <article class="partner-value" data-reveal>
+          <span class="partner-value__icon">
+            <Icon name="users" size={20} />
+          </span>
+          <h3 class="partner-value__title">Reach a connected community</h3>
+          <p class="partner-value__copy">
+            Austria’s African diaspora, its cultural institutions, creatives and a
+            next-generation audience — reached through a platform they trust.
+          </p>
+        </article>
+        <article class="partner-value" data-reveal data-reveal-delay="90">
+          <span class="partner-value__icon">
+            <Icon name="spark" size={20} />
+          </span>
+          <h3 class="partner-value__title">Align with purpose</h3>
+          <p class="partner-value__copy">
+            Representation, heritage and women’s leadership are not add-ons. They are the
+            reason the platform exists, and the story your brand joins.
+          </p>
+        </article>
+        <article class="partner-value" data-reveal data-reveal-delay="180">
+          <span class="partner-value__icon">
+            <Icon name="crown" size={20} />
+          </span>
+          <h3 class="partner-value__title">Own a moment</h3>
+          <p class="partner-value__copy">
+            From the call for contestants to the Vienna finale, the season offers editorial,
+            stage, community and hospitality moments to make your own.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ivory">
+    <div class="container partner-split">
+      <div data-reveal>
+        <p class="kicker">Who you reach</p>
+        <h2 class="display">A room that<br /><em>represents.</em></h2>
+        <p class="lede" style="margin-top: 1.2rem;">
+          Miss Afro Austria is a meeting point for the African diaspora in Austria, the
+          cultural sector, media and the next generation of European leaders. Your brand does
+          not sit beside the community — it enters the conversation.
+        </p>
+
+        <ol class="partner-list" style="margin-top: 2rem;">
+          <li>African diaspora communities and cultural associations across Austria.</li>
+          <li>Young women aged 18–25 and their families, friends and networks.</li>
+          <li>Creatives, stylists, photographers and designers in Vienna and beyond.</li>
+          <li>Cultural institutions, media and brands invested in representation.</li>
+          <li>An international audience following the Miss Afro legacy from Budapest to Vienna.</li>
+        </ol>
+
+        <p class="small muted" style="margin-top: 1.4rem;">
+          A full audience profile, campaign calendar and sponsorship deck are available on
+          request. Press can request the logo pack, fact sheet and hi-res campaign imagery.
+        </p>
+      </div>
+
+      <div data-reveal data-reveal-delay="100">
+        <p class="kicker">Ways to partner</p>
+        <h2 class="display" style="font-size: clamp(1.9rem, 3vw, 2.6rem); margin-top: 1rem;">
+          Built around <em>your brand.</em>
+        </h2>
+
+        <div class="tiers" style="margin-top: 1.6rem;">
+          <div class="tier">
+            <span class="tier__no">01</span>
+            <div>
+              <h3 class="tier__name">Presenting partner</h3>
+              <span class="tier__desc">
+                Name the 2027 season with us. Integrated visibility across the campaign,
+                auditions, bootcamp and Vienna finale.
+              </span>
+            </div>
+            <span class="tier__tag">Founding</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">02</span>
+            <div>
+              <h3 class="tier__name">Category partner</h3>
+              <span class="tier__desc">
+                Own a category: beauty, fashion, travel, hospitality, media, culture or
+                technology.
+              </span>
+            </div>
+            <span class="tier__tag">Limited</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">03</span>
+            <div>
+              <h3 class="tier__name">Community partner</h3>
+              <span class="tier__desc">
+                Support access, mentorship and the leadership bootcamp for 2027 finalists.
+              </span>
+            </div>
+            <span class="tier__tag">Open</span>
+          </div>
+          <div class="tier">
+            <span class="tier__no">04</span>
+            <div>
+              <h3 class="tier__name">Media partner</h3>
+              <span class="tier__desc">
+                Editorial collaborations, interviews, campaign content and finale coverage.
+              </span>
+            </div>
+            <span class="tier__tag">Open</span>
+          </div>
+        </div>
+
+        <p class="partner-note">
+          <Icon name="star" size={16} />
+          <span>
+            Packages are tailored to your objectives and budget. Share your brief and we will
+            send the 2027 partnership deck with audience, deliverables and timelines.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div data-reveal>
+          <p class="kicker">In partnership</p>
+          <h2 class="display">What we can<br /><em>build together.</em></h2>
+        </div>
+        <p class="section-head__aside lede" data-reveal data-reveal-delay="100">
+          The best partnerships are collaborations, not placements. These are starting points
+          — bring us yours.
+        </p>
+      </div>
+
+      <div class="partner-values" style="margin-top: 0;">
+        <article class="partner-value">
+          <span class="partner-value__icon"><Icon name="megaphone" size={20} /></span>
+          <h3 class="partner-value__title">Stage integration</h3>
+          <p class="partner-value__copy">
+            Presence at the auditions and finale — from set design to a category award
+            presented in your name.
+          </p>
+        </article>
+        <article class="partner-value">
+          <span class="partner-value__icon"><Icon name="globe" size={20} /></span>
+          <h3 class="partner-value__title">Content series</h3>
+          <p class="partner-value__copy">
+            A co-created editorial series following the contestants, the craft and the culture
+            of the 2027 season.
+          </p>
+        </article>
+        <article class="partner-value">
+          <span class="partner-value__icon"><Icon name="users" size={20} /></span>
+          <h3 class="partner-value__title">Community activation</h3>
+          <p class="partner-value__copy">
+            Workshops, mentorship or a community project with the 2027 finalists — impact that
+            continues after the finale.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section vision">
+    <div class="container vision__inner">
+      <p class="kicker kicker--light" style="justify-content: center;">Let’s talk</p>
+      <h2 class="vision__quote">
+        Build the 2027 season <em>with us.</em>
+      </h2>
+      <p class="lede" style="color: var(--muted-light); margin: 1.2rem auto 0; text-align: center;">
+        Tell us what you want to achieve. We will come back with a tailored partnership
+        proposal — and a conversation about what the platform can do for your brand and for
+        this community.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem;">
+        <a class="btn btn--gold" href={site.emailPartners}>
+          Email partnerships
+          <Icon name="arrowUpRight" size={15} />
+        </a>
+        <a class="btn btn--ghost" href={`tel:${site.phoneHref}`}>
+          {site.phone}
+          <Icon name="phone" size={15} />
+        </a>
+      </div>
+      <p class="vision__cite">
+        {site.organizer} · {site.city}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

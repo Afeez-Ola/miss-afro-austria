@@ -1,0 +1,32 @@
+---
+import { looks } from '../data/site.js';
+---
+
+<section class="section looks" id="looks">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <p class="kicker kicker--light">The four looks</p>
+        <h2 class="display">A stage for every<br /><em>expression.</em></h2>
+      </div>
+      <p class="section-head__aside lede" data-reveal data-reveal-delay="120">
+        Heritage, ease, confidence and couture. Four chapters of the same story — told in
+        fabric, colour and presence.
+      </p>
+    </div>
+
+    <div class="looks__grid" data-reveal>
+      {
+        looks.map((look) => (
+          <article class:list={['look', look.theme]}>
+            <div class="look__content">
+              <span class="look__no">{look.no}</span>
+              <h3 class="look__title">{look.title}</h3>
+              <p class="look__copy">{look.copy}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

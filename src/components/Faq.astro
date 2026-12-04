@@ -1,0 +1,49 @@
+---
+import { faqs, site } from '../data/site.js';
+import Icon from './Icon.astro';
+
+const {
+  items = faqs,
+  limit,
+  title = 'Questions, answered.',
+  kicker = 'Before you apply',
+  lede = 'The details that matter most — eligibility, the application, the season and the stage.',
+  id = 'faq',
+  showContact = true,
+} = Astro.props;
+
+const list = limit ? items.slice(0, limit) : items;
+---
+
+<section class="section faq" id={id}>
+  <div class="container faq__grid">
+    <div class="faq__intro" data-reveal>
+      <p class="kicker">{kicker}</p>
+      <h2 class="display">{title}</h2>
+      <p class="lede">{lede}</p>
+      {
+        showContact && (
+          <p class="faq__contact">
+            Still wondering? Write to <a href={`mailto:${site.email}`}>{site.email}</a> or
+            message <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+            A member of the team will reply.
+          </p>
+        )
+      }
+    </div>
+
+    <div class="faq__list" data-reveal data-reveal-delay="100">
+      {
+        list.map((item) => (
+          <details class="faq__item">
+            <summary>
+              {item.q}
+              <span class="faq__icon" aria-hidden="true" />
+            </summary>
+            <div class="faq__answer">{item.a}</div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

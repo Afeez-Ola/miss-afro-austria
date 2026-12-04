@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+
+const {
+  kicker,
+  title,
+  lede,
+  breadcrumb,
+  asideLabel,
+  asideValue,
+  asideItems = [],
+  compact = false,
+} = Astro.props;
+---
+
+<section class:list={['page-hero', compact && 'page-hero--compact']}>
+  <div class="hero__pattern" aria-hidden="true"></div>
+  <div class="container">
+    {
+      breadcrumb && (
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>{breadcrumb}</span>
+        </nav>
+      )
+    }
+
+    <div class="page-hero__inner">
+      <div>
+        {kicker && <p class="kicker kicker--light">{kicker}</p>}
+        <h1 class="page-hero__title" set:html={title} />
+        {lede && <p class="page-hero__lede">{lede}</p>}
+      </div>
+
+      {
+        asideValue && (
+          <aside class="page-hero__aside">
+            <p class="page-hero__aside-label">{asideLabel}</p>
+            <p class="page-hero__aside-value">{asideValue}</p>
+            {asideItems.length > 0 && (
+              <ul class="page-hero__aside-list">
+                {asideItems.map((item: string) => (
+                  <li>
+                    <Icon name="check" size={14} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </aside>
+        )
+      }
+    </div>
+  </div>
+</section>

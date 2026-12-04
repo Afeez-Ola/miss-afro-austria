@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import { nav, site } from '../data/site.js';
+
+const normalize = (path: string) => path.replace(/\/+$/, '') || '/';
+const currentPath = normalize(Astro.url.pathname);
+const menuLinks = [{ label: 'Home', href: '/' }, ...nav];
+---
+
+<header class="site-header" data-header>
+  <div class="announce">
+    <div class="container announce__inner">
+      <span class="announce__long">Applications for 2027 are open</span>
+      <span class="announce__dot announce__long" aria-hidden="true"></span>
+      <span class="announce__long">Deadline</span>
+      <span class="announce__short">Applications close</span>
+      <span class="announce__date">{site.deadlineLabel}</span>
+      <a href={site.applyPath}>
+        Apply now
+        <Icon name="arrowUpRight" size={12} />
+      </a>
+    </div>
+  </div>
+
+  <div class="header-bar">
+    <div class="container header-bar__inner">
+      <a class="brand" href="/">
+        <img
+          class="brand__logo"
+          src="/brand/logo-256.webp"
+          width="512"
+          height="512"
+          alt=""
+          fetchpriority="high"
+        />
+        <span class="brand__text">
+          <span class="brand__name">Miss Afro Austria</span>
+          <span class="brand__edition">2027 · Vienna</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        {
+          nav.map((link) => (
+            <a
+              class="nav__link"
+              href={link.href}
+              aria-current={normalize(link.href) === currentPath ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--gold btn--small" href={site.applyPath}>
+          Apply now
+          <Icon name="arrowRight" size={14} />
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          data-menu-open
+        >
+          <Icon name="menu" size={22} />
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<dialog id="mobile-menu" class="menu-dialog" aria-label="Site menu">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="/brand/logo-256.webp" width="512" height="512" alt="" />
+        <span class="brand__text">
+          <span class="brand__name">Miss Afro Austria</span>
+          <span class="brand__edition">2027 · Vienna</span>
+        </span>
+      </a>
+      <button class="menu-dialog__close" type="button" aria-label="Close menu" data-menu-close>
+        <Icon name="close" size={20} />
+      </button>
+    </div>
+
+    <nav class="menu-nav" aria-label="Mobile">
+      {
+        menuLinks.map((link, index) => (
+          <a
+            href={link.href}
+            aria-current={normalize(link.href) === currentPath ? 'page' : undefined}
+          >
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="menu-dialog__foot">
+      <a class="btn btn--gold" href={site.applyPath}>
+        Apply for 2027
+        <Icon name="arrowRight" size={15} />
+      </a>
+      <div class="menu-dialog__contact">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+        <span>{site.city}</span>
+      </div>
+      <p class="small" style="color: var(--gold-300); margin: 0;">
+        Applications close {site.deadlineLabel}.
+      </p>
+    </div>
+  </div>
+</dialog>

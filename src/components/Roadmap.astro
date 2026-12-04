@@ -1,0 +1,45 @@
+---
+import Icon from './Icon.astro';
+import { phases, site } from '../data/site.js';
+---
+
+<section class="section roadmap" id="roadmap">
+  <div class="container">
+    <div class="section-head section-head--split">
+      <div data-reveal>
+        <p class="kicker">The journey</p>
+        <h2 class="display">Road to the <em>2027 crown.</em></h2>
+      </div>
+      <p class="section-head__aside lede" data-reveal data-reveal-delay="120">
+        From the call for applications to the grand gala finale in Vienna — four phases,
+        one season, a place in the story.
+      </p>
+    </div>
+
+    <div class="roadmap__grid">
+      {
+        phases.map((phase, index) => (
+          <article class="phase" data-reveal data-reveal-delay={String(index * 100)}>
+            <div class="phase__top">
+              <span class="phase__no">{phase.no}</span>
+              <span class="phase__date">{phase.date}</span>
+            </div>
+            <h3 class="phase__title">{phase.title}</h3>
+            <ul class="phase__list">
+              {phase.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="apply-bottom" data-reveal>
+      <a class="link-arrow link-arrow--dark" href={site.applyPath}>
+        Start your application
+        <Icon name="arrowRight" size={14} />
+      </a>
+    </div>
+  </div>
+</section>

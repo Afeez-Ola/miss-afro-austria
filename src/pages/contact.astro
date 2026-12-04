@@ -1,0 +1,146 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
+import { faqs, site } from '../data/site.js';
+
+const description =
+  'Contact Miss Afro Austria 2027 for applications, partnerships, press and general enquiries. Email irokoawards@gmail.com or message +36 20 351 0972.';
+---
+
+<BaseLayout
+  title={`Contact — ${site.name}`}
+  description={description}
+>
+  <PageHero
+    kicker="Contact"
+    title="We are <em>listening.</em>"
+    lede="Whether you are ready to apply, building a partnership or simply want to know more — the team behind Miss Afro Austria 2027 is one message away."
+    breadcrumb="Contact"
+    asideLabel="Official channels"
+    asideValue="One team, one inbox"
+    asideItems={[
+      'Applications & eligibility',
+      'Partnerships & sponsorship',
+      'Press & media',
+      'Community & events',
+    ]}
+  />
+
+  <section class="section contact">
+    <div class="container">
+      <div class="contact-grid">
+        <article class="contact-card" data-reveal>
+          <span class="contact-card__icon"><Icon name="mail" size={20} /></span>
+          <p class="contact-card__label">Email</p>
+          <p class="contact-card__value">
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          <p class="contact-card__copy">
+            The official inbox for applications, partnerships, press and general enquiries.
+          </p>
+          <div class="contact-card__action">
+            <a class="link-arrow link-arrow--dark" href={`mailto:${site.email}`}>
+              Write to us
+              <Icon name="arrowUpRight" size={14} />
+            </a>
+          </div>
+        </article>
+
+        <article class="contact-card" data-reveal data-reveal-delay="90">
+          <span class="contact-card__icon"><Icon name="phone" size={20} /></span>
+          <p class="contact-card__label">Phone & WhatsApp</p>
+          <p class="contact-card__value">
+            <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          </p>
+          <p class="contact-card__copy">
+            Call or message the team. WhatsApp is usually the fastest way to reach us.
+          </p>
+          <div class="contact-card__action">
+            <a
+              class="link-arrow link-arrow--dark"
+              href={site.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open WhatsApp
+              <Icon name="arrowUpRight" size={14} />
+            </a>
+          </div>
+        </article>
+
+        <article class="contact-card" data-reveal data-reveal-delay="180">
+          <span class="contact-card__icon"><Icon name="pin" size={20} /></span>
+          <p class="contact-card__label">Based in</p>
+          <p class="contact-card__value">Vienna, Austria</p>
+          <p class="contact-card__copy">
+            The 2027 grand gala finale takes place in Vienna in summer 2027. Venue and date
+            will be announced.
+          </p>
+          <div class="contact-card__action">
+            <a class="link-arrow link-arrow--dark" href="/experience/#roadmap">
+              See the season
+              <Icon name="arrowRight" size={14} />
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="contact-notes">
+        <div data-reveal>
+          <h2 class="contact-note__title">Applying</h2>
+          <p class="contact-note__copy">
+            Ready to apply? The full application takes about 20 minutes and asks for two
+            photographs and a 200–300 word statement.
+          </p>
+          <p class="contact-note__copy">
+            <a href={site.applyPath}>Open the application</a> — or email us if you need the
+            form in another format.
+          </p>
+        </div>
+
+        <div data-reveal data-reveal-delay="90">
+          <h2 class="contact-note__title">Partnerships & press</h2>
+          <p class="contact-note__copy">
+            For sponsorship, brand collaborations and media requests, write to
+            <a href={site.emailPartners}>the partnerships inbox</a> with a short brief. The
+            2027 deck, logo pack and campaign imagery are available on request.
+          </p>
+          <p class="contact-note__copy">
+            We usually reply within 2–3 working days.
+          </p>
+        </div>
+
+        <div data-reveal>
+          <h2 class="contact-note__title">Official channels only</h2>
+          <p class="contact-note__copy">
+            Miss Afro Austria will never ask you to pay an application fee through social
+            media direct messages. Our official channels are this website,
+            <a href={`mailto:${site.email}`}>{site.email}</a> and
+            <a href={`tel:${site.phoneHref}`}>{site.phone}</a>.
+          </p>
+          <p class="contact-note__copy">
+            If you are unsure whether a message is genuine, contact us directly before
+            responding or sending any payment.
+          </p>
+        </div>
+
+        <div data-reveal data-reveal-delay="90">
+          <h2 class="contact-note__title">Organiser</h2>
+          <p class="contact-note__copy">
+            Miss Afro Austria 2027 is presented by {site.organizer}, {site.established} —
+            creating cultural events and platforms for over three decades.
+          </p>
+          <p class="contact-note__copy">
+            Legal and privacy information is available in our
+            <a href="/privacy/">Privacy Policy</a>, <a href="/terms/">Terms</a> and
+            <a href="/imprint/">Imprint</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} id="faq" />
+</BaseLayout>

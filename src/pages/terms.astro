@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site.js';
+---
+
+<BaseLayout
+  title={`Terms — ${site.name}`}
+  description="Terms for using the Miss Afro Austria 2027 website and submitting an application."
+>
+  <PageHero
+    kicker="Legal"
+    title="Terms of <em>use.</em>"
+    lede="The ground rules for using this website and applying for Miss Afro Austria 2027."
+    breadcrumb="Terms"
+    compact
+  />
+
+  <section class="section section--paper prose-page">
+    <div class="container">
+      <div class="prose">
+        <p class="updated">Last updated: December 2026</p>
+
+        <h2>1. About these terms</h2>
+        <p>
+          This website is operated by {site.organizer}, Vienna, Austria. By using the site or
+          submitting an application, you agree to these terms. If you do not agree, please do
+          not use the site.
+        </p>
+
+        <h2>2. The pageant</h2>
+        <p>
+          Miss Afro Austria 2027 is a pageant and cultural platform presented by
+          {site.organizer}. The 2027 season includes an application phase, regional auditions,
+          a preparation bootcamp and a grand gala finale in Vienna in summer 2027. Dates,
+          venues and programme details may change.
+        </p>
+
+        <h2>3. Eligibility</h2>
+        <ul>
+          <li>Applicants must be aged 18–25 at the time of application.</li>
+          <li>Applicants must be of African origin, including women of mixed heritage with a strong African cultural connection and identity.</li>
+          <li>Applicants must be resident in Austria or legally able to participate in the event in Austria.</li>
+          <li>Applicants must be able to attend auditions, rehearsals and official activities if selected.</li>
+        </ul>
+        <p>
+          We may ask for identification to verify eligibility. Providing false or misleading
+          information may result in disqualification.
+        </p>
+
+        <h2>4. Applications and selection</h2>
+        <p>
+          Submitting an application does not create a contract or guarantee a place in the
+          audition, bootcamp or finale. Selection decisions are made by the Miss Afro Austria
+          team and its panel, and are final. We may contact shortlisted applicants for
+          additional information or an interview.
+        </p>
+        <p>
+          There is no fee to submit an application through this website. If you are selected,
+          you may be asked to agree to a separate participation agreement covering the 2027
+          season.
+        </p>
+
+        <h2>5. Your content</h2>
+        <p>
+          You confirm that the information, photographs and statement you submit are yours to
+          share and are accurate. You keep ownership of your photographs. By applying, you
+          grant us a limited licence to review and store your submission for the selection
+          process. We will ask for separate consent before using your image in campaign or
+          promotional material.
+        </p>
+
+        <h2>6. Code of conduct</h2>
+        <p>
+          We expect everyone interacting with Miss Afro Austria — applicants, finalists,
+          partners and audience — to treat others with respect. Harassment, discrimination,
+          threats or abusive behaviour may lead to removal from the process or the site.
+        </p>
+
+        <h2>7. Intellectual property</h2>
+        <p>
+          The Miss Afro Austria name, logo, campaign artwork and website content are owned by
+          or licensed to {site.organizer}. You may not copy, reproduce or use them for
+          commercial purposes without written permission. Press may request approved assets.
+        </p>
+
+        <h2>8. Third-party links and services</h2>
+        <p>
+          This site links to third-party services, including our form delivery provider,
+          WhatsApp and the Austrian Data Protection Authority. We are not responsible for their
+          content or privacy practices. Please review their terms before using them.
+        </p>
+
+        <h2>9. Liability</h2>
+        <p>
+          We work to keep the site accurate and available, but we do not guarantee uninterrupted
+          access or that all information is complete at all times. To the extent permitted by
+          law, we are not liable for indirect or consequential loss arising from use of the
+          site. Nothing in these terms limits rights you have under mandatory Austrian or EU
+          consumer law.
+        </p>
+
+        <h2>10. Governing law and changes</h2>
+        <p>
+          These terms are governed by Austrian law. We may update them as the 2027 season
+          develops; the latest version will be published here. If you have a question, contact
+          <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
