@@ -1,6 +1,5 @@
 import {
   createSession,
-  isAdminEmail,
   publicUser,
   recentFailedAttempts,
   recordLoginAttempt,
@@ -26,7 +25,7 @@ export async function onRequestPost({ request, env }) {
   }
 
   const user = await env.DB.prepare('SELECT * FROM users WHERE email = ? LIMIT 1').bind(email).first();
-  const valid = user ? await verifyPassword(password, user.password_hash) : false;
+  const valid = user?.role === 'applicant' ? await verifyPassword(password, user.password_hash) : false;
 
   if (!user || !valid) {
     await recordLoginAttempt(env, request, email, false);
@@ -34,12 +33,6 @@ export async function onRequestPost({ request, env }) {
   }
 
   await recordLoginAttempt(env, request, email, true);
-  if (isAdminEmail(env, email) && user.role !== 'admin') {
-    await env.DB.prepare("UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?")
-      .bind(nowIso(), user.id)
-      .run();
-    user.role = 'admin';
-  }
   await env.DB.prepare('UPDATE users SET last_login_at = ?, updated_at = ? WHERE id = ?')
     .bind(nowIso(), nowIso(), user.id)
     .run();

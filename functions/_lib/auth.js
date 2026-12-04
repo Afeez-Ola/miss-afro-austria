@@ -108,12 +108,7 @@ export async function getSessionUser(request, env) {
     return null;
   }
 
-  if (isAdminEmail(env, row.email) && row.role !== 'admin') {
-    await env.DB.prepare("UPDATE users SET role = 'admin', updated_at = ? WHERE id = ?")
-      .bind(nowIso(), row.id)
-      .run();
-    row.role = 'admin';
-  }
+  if (row.role === 'admin' && !token.startsWith('admin.')) return null;
 
   return row;
 }
@@ -134,7 +129,7 @@ export async function requireAdmin(request, env) {
 }
 
 export async function createSession(request, env, user) {
-  const token = randomToken(32);
+  const token = (user.role === 'admin' ? 'admin.' : '') + randomToken(32);
   const sessionId = await sha256(token);
   const createdAt = nowIso();
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400 * 1000).toISOString();
@@ -189,7 +184,7 @@ export async function createUser(env, { email, password, fullName }) {
   const id = uid();
   const timestamp = nowIso();
   const passwordHash = await hashPassword(password);
-  const role = isAdminEmail(env, email) ? 'admin' : 'applicant';
+  const role = 'applicant';
 
   await env.DB.prepare(
     `INSERT INTO users (id, email, password_hash, full_name, role, email_verified, created_at, updated_at)

@@ -1,0 +1,30 @@
+---
+import PortalLayout from '../../layouts/PortalLayout.astro';
+---
+
+<PortalLayout title="Staff sign-in — Miss Afro Austria" bare>
+  <div class="auth__panel">
+    <div class="auth__card">
+      <h1>Staff sign-in</h1>
+      <p class="auth__intro">Sign in with your administrator credentials.</p>
+      <form class="auth__form portal-form" data-login-form>
+        <p class="form-alert" data-auth-error role="alert" hidden></p>
+        <div class="field">
+          <label for="admin-email">Staff email</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="portal-btn portal-btn--gold" type="submit">Sign in</button>
+      </form>
+      <p class="auth__switch"><a href="/portal/login/">Applicant sign-in</a></p>
+    </div>
+  </div>
+</PortalLayout>
+
+<script>
+  import { initLogin } from '../../scripts/auth.js';
+  initLogin(true);
+</script>

@@ -1,4 +1,4 @@
-import { createSession, createUser, publicUser } from '../../_lib/auth.js';
+import { createSession, createUser, isAdminEmail, publicUser } from '../../_lib/auth.js';
 import { ensureCsrf, fail, ok, readJson, csrfValid } from '../../_lib/utils.js';
 import { normalizeEmail, validateRegistration } from '../../_lib/validate.js';
 
@@ -13,6 +13,8 @@ export async function onRequestPost({ request, env }) {
   const password = String(body.password || '');
   const errors = validateRegistration({ fullName, email, password, acceptTerms: body.acceptTerms });
   if (Object.keys(errors).length) return fail('Please check the highlighted fields.', 422, 'validation', errors);
+
+  if (isAdminEmail(env, email)) return fail('This email is reserved for staff sign-in.', 403, 'reserved_email');
 
   const existing = await env.DB.prepare('SELECT id FROM users WHERE email = ? LIMIT 1').bind(email).first();
   if (existing) return fail('An account with this email already exists. Try signing in instead.', 409, 'email_exists');

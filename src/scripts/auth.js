@@ -1,8 +1,9 @@
 import { api } from './api.js';
 
-function nextPath() {
+function nextPath(admin = false) {
   const value = new URLSearchParams(window.location.search).get('next');
-  if (!value || !value.startsWith('/') || value.startsWith('//')) return '/portal/';
+  if (admin) return value?.startsWith('/admin/') && !value.startsWith('/admin/login/') ? value : '/admin/';
+  if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/portal/';
   return value;
 }
 
@@ -35,19 +36,19 @@ function applyFieldErrors(form, errors) {
   if (first instanceof HTMLElement) first.focus();
 }
 
-async function redirectIfSignedIn() {
+async function redirectIfSignedIn(admin = false) {
   try {
-    await api('/api/auth/me');
-    window.location.replace(nextPath());
+    const { user } = await api('/api/auth/me');
+    if (!admin || user.role === 'admin') window.location.replace(nextPath(admin));
   } catch {
     // Not signed in — stay on the page.
   }
 }
 
-export function initLogin() {
+export function initLogin(admin = false) {
   const form = document.querySelector('[data-login-form]');
   if (!form) return;
-  redirectIfSignedIn();
+  redirectIfSignedIn(admin);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -63,14 +64,14 @@ export function initLogin() {
     }
 
     try {
-      await api('/api/auth/login', {
+      await api(admin ? '/api/auth/admin-login' : '/api/auth/login', {
         method: 'POST',
         body: JSON.stringify({
           email: data.get('email'),
           password: data.get('password'),
         }),
       });
-      window.location.href = nextPath();
+      window.location.href = nextPath(admin);
     } catch (error) {
       showFormError(form, error.message);
       applyFieldErrors(form, error.errors);

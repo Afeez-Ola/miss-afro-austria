@@ -123,9 +123,9 @@ The old FormSubmit form has been replaced by a first-party portal:
 - **Photos** are stored privately in R2 and streamed only through authenticated routes.
 - **Statuses** are `draft → submitted → under_review → shortlisted / audition → finalist`,
   plus `declined` and `withdrawn`. Every change is recorded in `application_events`.
-- **Admin access** is granted to any email listed in `ADMIN_EMAILS` (currently
-  `irokoawards@gmail.com`). Register normally with that email to create the first admin
-  account. You can change the list in `wrangler.toml`.
+- **Admin access** uses the dedicated staff sign-in at `/admin/login/`. Public signup
+  creates applicant accounts. Staff sign-in requires an address in `ADMIN_EMAILS` and
+  the staff password configured in the production secret.
 - **Emails** are queued in D1 and sent through Resend when `RESEND_API_KEY` is set. Without
   it, nothing is lost: every message is visible in `/admin/emails/`.
 
@@ -135,11 +135,18 @@ The old FormSubmit form has been replaced by a first-party portal:
 npx wrangler d1 migrations apply miss-afro-austria --remote --config wrangler.toml
 ```
 
-### First admin account
+### Staff sign-in
 
-1. Open `/portal/register/` and register with `irokoawards@gmail.com`.
-2. The account is created with the `admin` role automatically.
-3. Sign in and open `/admin/`.
+1. Set `ADMIN_EMAILS` to the staff address. It defaults to `irokoawards@gmail.com`.
+2. Run the command below from the project directory and enter a new staff password.
+3. Save the printed hash as an encrypted Cloudflare Pages production secret named
+   `ADMIN_PASSWORD_HASH`. Deploy after saving the secret, then open `/admin/login/`.
+
+```bash
+python3 -c 'import base64, getpass, hashlib, secrets; p = getpass.getpass("Staff password: "); assert len(p) >= 16, "Use at least 16 characters"; s = secrets.token_bytes(16); b = lambda x: base64.b64encode(x).decode(); print("pbkdf2$100000$" + b(s) + "$" + b(hashlib.pbkdf2_hmac("sha256", p.encode(), s, 100000)))'
+```
+
+The first successful staff sign-in creates or updates the staff account.
 
 To use Resend, add the secret in Cloudflare Pages → Settings → Environment variables:
 `RESEND_API_KEY`, and optionally `EMAIL_FROM` (a verified sender).
@@ -172,7 +179,7 @@ Keep the same filenames and the site will pick them up. Run `npm run build` afte
 
 ## Pre-launch checklist
 
-- [ ] Register the first admin account with `irokoawards@gmail.com`.
+- [ ] Configure `ADMIN_PASSWORD_HASH` and verify staff sign-in at `/admin/login/`.
 - [ ] Complete the **imprint** with the registered company name, address, company register
       number and VAT ID (Austrian ECG/ECG requirements). The current imprint is marked
       pending.

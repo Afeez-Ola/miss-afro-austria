@@ -105,7 +105,8 @@ export function currentPath() {
 
 export function redirectToLogin() {
   const next = encodeURIComponent(currentPath());
-  window.location.href = `/portal/login/?next=${next}`;
+  const login = window.location.pathname.startsWith('/admin/') ? '/admin/login/' : '/portal/login/';
+  window.location.href = `${login}?next=${next}`;
 }
 
 export async function requireUser() {
