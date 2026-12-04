@@ -313,7 +313,6 @@ export async function initAdminApplicationDetail() {
           }
         }
       }
-      if (savedText) savedText.textContent = '';
     } catch (error) {
       showToast(error.message, 'error');
       if (subtitleEl) subtitleEl.textContent = 'Could not load this application.';
@@ -331,9 +330,9 @@ export async function initAdminApplicationDetail() {
         method: 'PATCH',
         body: JSON.stringify({ status: statusSelect.value, adminNotes: notes.value }),
       });
-      if (savedText) savedText.textContent = 'Saved. The applicant will be notified where relevant.';
       showToast('Review saved.');
       await load();
+      if (savedText) savedText.textContent = 'Saved. The applicant will be notified where relevant.';
     } catch (error) {
       showToast(error.message, 'error');
     } finally {
