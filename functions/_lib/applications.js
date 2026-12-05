@@ -1,5 +1,7 @@
 import { nowIso, uid } from './utils.js';
 
+export const AUDITION_CITY = 'Vienna';
+
 export function mapApplication(row) {
   if (!row) return null;
   return {
@@ -15,7 +17,7 @@ export function mapApplication(row) {
     instagram: row.instagram || '',
     heard: row.heard || '',
     statement: row.statement || '',
-    preferredCity: row.preferred_city || '',
+    preferredCity: AUDITION_CITY,
     photoLink: row.photo_link || '',
     consents: {
       truthful: Boolean(row.consent_truthful),
@@ -42,10 +44,10 @@ export async function getOrCreateApplication(env, user) {
     const id = uid();
     const timestamp = nowIso();
     await env.DB.prepare(
-      `INSERT INTO applications (id, user_id, status, full_name, created_at, updated_at)
-       VALUES (?, ?, 'draft', ?, ?, ?)`,
+      `INSERT INTO applications (id, user_id, status, full_name, preferred_city, created_at, updated_at)
+       VALUES (?, ?, 'draft', ?, ?, ?, ?)`,
     )
-      .bind(id, user.id, user.full_name || '', timestamp, timestamp)
+      .bind(id, user.id, user.full_name || '', AUDITION_CITY, timestamp, timestamp)
       .run();
     row = await env.DB.prepare('SELECT * FROM applications WHERE id = ?').bind(id).first();
   }

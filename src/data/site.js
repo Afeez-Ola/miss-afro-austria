@@ -65,8 +65,8 @@ export const phases = [
   {
     no: 'Phase 2',
     date: 'Q1 2027',
-    title: 'Regional auditions',
-    items: ['Vienna · Graz · Linz · Salzburg', 'Shortlisted applicants invited', 'Selection panel & interviews'],
+    title: 'Auditions in Vienna',
+    items: ['Vienna, Austria', 'Shortlisted applicants invited', 'Selection panel & interviews'],
   },
   {
     no: 'Phase 3',
@@ -178,11 +178,11 @@ export const faqs = [
   },
   {
     q: 'What does the application involve?',
-    a: 'A completed form, a clear headshot and a full-length photograph, and a 200–300 word personal statement about yourself, your heritage and why you want to represent Miss Afro Austria. Shortlisted applicants will be invited to a regional audition and asked for valid identification.',
+    a: 'A completed form, a clear headshot and a full-length photograph, and a 200–300 word personal statement about yourself, your heritage and why you want to represent Miss Afro Austria. Shortlisted applicants will be invited to an audition in Vienna and asked for valid identification.',
   },
   {
     q: 'When is the application deadline?',
-    a: 'Applications close on 28 February 2027 at 23:59 CET. We recommend applying early: regional auditions take place in Q1 2027 and invitations are sent as applications are reviewed.',
+    a: 'Applications close on 28 February 2027 at 23:59 CET. We recommend applying early: auditions in Vienna take place in Q1 2027 and invitations are sent as applications are reviewed.',
   },
   {
     q: 'Where and when is the grand finale?',
@@ -190,7 +190,7 @@ export const faqs = [
   },
   {
     q: 'Do I have to be based in Vienna?',
-    a: 'No. You must be resident in Austria or legally able to participate in the event in Austria, and able to travel to auditions and rehearsals. Regional auditions are planned for Vienna, Graz, Linz and Salzburg.',
+    a: 'No. You must be resident in Austria or legally able to participate in the event in Austria, and able to travel to auditions and rehearsals. All auditions take place in Vienna.',
   },
   {
     q: 'Is there a fee to apply?',
@@ -206,5 +206,5 @@ export const stats = [
   { value: '2001', label: 'A legacy born in Budapest' },
   { value: '2027', label: 'A new chapter in Vienna' },
   { value: '18–25', label: 'Applications open to' },
-  { value: '4', label: 'Cities in the regional search' },
+  { value: '1', label: 'Casting city · Vienna' },
 ];

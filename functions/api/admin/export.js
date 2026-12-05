@@ -1,3 +1,4 @@
+import { AUDITION_CITY } from '../../_lib/applications.js';
 import { requireAdmin } from '../../_lib/auth.js';
 import { csvEscape } from '../../_lib/utils.js';
 
@@ -13,7 +14,7 @@ export async function onRequestGet({ request, env }) {
 
   const headers = [
     'Application ID', 'Status', 'Full name', 'Email', 'Date of birth', 'Phone', 'City',
-    'Heritage', 'Residency', 'Occupation', 'Instagram', 'Heard about us', 'Preferred audition city',
+    'Heritage', 'Residency', 'Occupation', 'Instagram', 'Heard about us', 'Audition location',
     'Statement', 'Photo link', 'Headshot', 'Full-length photo', 'Submitted at', 'Updated at',
   ];
 
@@ -21,7 +22,7 @@ export async function onRequestGet({ request, env }) {
   for (const row of rows.results || []) {
     lines.push([
       row.id, row.status, row.full_name, row.user_email, row.date_of_birth, row.phone, row.city,
-      row.heritage, row.residency, row.occupation, row.instagram, row.heard, row.preferred_city,
+      row.heritage, row.residency, row.occupation, row.instagram, row.heard, AUDITION_CITY,
       row.statement, row.photo_link,
       row.headshot_key ? 'yes' : 'no', row.full_length_key ? 'yes' : 'no',
       row.submitted_at, row.updated_at,

@@ -11,7 +11,7 @@ const STATUS_COPY = {
   },
   audition: {
     subject: 'Your audition invitation — Miss Afro Austria 2027',
-    body: 'Your application has progressed to the audition stage. We will send your audition details, including the city, date and what to prepare, by email.',
+    body: 'Your application has progressed to the audition stage. We will send your audition details, including the venue in Vienna, date and what to prepare, by email.',
   },
   finalist: {
     subject: 'You are a Miss Afro Austria 2027 finalist',

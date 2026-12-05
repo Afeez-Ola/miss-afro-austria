@@ -5,8 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import Pillars from '../../components/Pillars.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Icon from '../../components/Icon.astro';
-import aboutPortrait from '../../assets/archive-portrait.webp';
-import ArchivePortraitCredit from '../../components/ArchivePortraitCredit.astro';
+import aboutPortrait from '../../assets/story-portrait.webp';
 import { siteDe } from '../../data/site-de.js';
 
 const description =
@@ -35,14 +34,14 @@ const description =
         <figure class="about-story__portrait">
           <Image
             src={aboutPortrait}
-            alt="Prissy Gomes trägt die Krone und Schärpe von Miss Afrique 2021"
+            alt="Illustriertes Kampagnenporträt einer Frau mit Krone und westafrikanischem Kente-Stoff"
             widths={[360, 536, 760]}
             sizes="(max-width: 960px) 90vw, 34vw"
             format="webp"
             quality={86}
             loading="lazy"
           />
-          <figcaption class="about-story__caption"><ArchivePortraitCredit lang="de" /></figcaption>
+          <figcaption class="about-story__caption">Miss Afro Austria 2027 · Kampagnenporträt</figcaption>
         </figure>
         <p class="about-story__mark">„Die Fackel der Exzellenz weitertragen.“</p>
       </div>
@@ -64,7 +63,7 @@ const description =
 
         <p>
           Produziert von Iroko Events International (gegründet 1994), führt Miss Afro Austria
-          2027 diesen Entwurf in Wien weiter — mit regionalen Castings in vier Städten, einem
+          2027 diesen Entwurf in Wien weiter — mit Castings in Wien, einem
           Leadership-Bootcamp und dem großen Galafinale im Sommer 2027.
         </p>
 

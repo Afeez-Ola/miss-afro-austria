@@ -110,7 +110,7 @@ export async function initDashboard() {
     ['Email', user.email],
     ['City', application.city || 'Not added yet'],
     ['Heritage', application.heritage || 'Not added yet'],
-    ['Preferred audition city', application.preferredCity || 'Not added yet'],
+    ['Audition location', t(application.preferredCity)],
     ['Submitted', application.submittedAt ? formatDate(application.submittedAt) : 'Not yet'],
   ];
 
@@ -122,7 +122,7 @@ export async function initDashboard() {
       const term = document.createElement('dt');
       term.textContent = t(label);
       const description = document.createElement('dd');
-      description.textContent = label === "Preferred audition city" || value === "Not added yet" || value === "Not yet" ? t(value) : value;
+      description.textContent = value === "Not added yet" || value === "Not yet" ? t(value) : value;
       wrapper.append(term, description);
       details.append(wrapper);
     }

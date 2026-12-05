@@ -20,7 +20,6 @@ const FIELD_STEP = {
   heritage: 1,
   residency: 1,
   statement: 2,
-  preferredCity: 2,
   headshot: 3,
   fullLength: 3,
   photoLink: 3,
@@ -147,7 +146,6 @@ export async function initApplication() {
     instagram: fieldValue('instagram'),
     heard: fieldValue('heard'),
     statement: fieldValue('statement'),
-    preferredCity: fieldValue('preferredCity'),
     photoLink: fieldValue('photoLink'),
     consentTruthful: checked('consentTruthful'),
     consentAvailability: checked('consentAvailability'),
@@ -174,7 +172,6 @@ export async function initApplication() {
       instagram: application.instagram,
       heard: application.heard,
       statement: application.statement,
-      preferredCity: application.preferredCity,
       photoLink: application.photoLink,
     };
 
@@ -329,7 +326,6 @@ export async function initApplication() {
       const count = wordCount(values.statement);
       if (count < 200) errors.statement = portalGerman() ? `Dein Text hat ${count} Wörter. Schreibe mindestens 200 Wörter.` : `Your statement is ${count} words. Please write at least 200 words.`;
       else if (count > 300) errors.statement = portalGerman() ? `Dein Text hat ${count} Wörter. Kürze ihn auf höchstens 300 Wörter.` : `Your statement is ${count} words. Please keep it to 300 words or fewer.`;
-      if (!values.preferredCity) errors.preferredCity = 'Please choose a preferred audition city.';
     }
 
     if (step === 3) {
@@ -458,7 +454,7 @@ export async function initApplication() {
         ['Occupation', values.occupation],
         ['Instagram', values.instagram],
       ], 1),
-      reviewBlock('Your story', [['Preferred audition city', values.preferredCity]], 2, true),
+      reviewBlock('Your story', [['Audition location', t('Vienna')]], 2, true),
       reviewBlock('Photographs', [['Additional photos', values.photoLink]], 3, false, true),
     );
   };

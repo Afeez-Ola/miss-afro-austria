@@ -1,6 +1,6 @@
 import { applicationsAreOpen } from '../../../src/data/application-season.js';
 import { requireUser } from '../../_lib/auth.js';
-import { getOrCreateApplication, logApplicationEvent, mapApplication } from '../../_lib/applications.js';
+import { AUDITION_CITY, getOrCreateApplication, logApplicationEvent, mapApplication } from '../../_lib/applications.js';
 import { notifyAdmins, queueEmail } from '../../_lib/email.js';
 import { validateApplicationForSubmit } from '../../_lib/validate.js';
 import { csrfValid, fail, nowIso, ok } from '../../_lib/utils.js';
@@ -33,11 +33,11 @@ export async function onRequestPost({ request, env }) {
 
   const updated = await env.DB.prepare(
     `UPDATE applications
-     SET status = 'submitted', submitted_at = COALESCE(submitted_at, ?), updated_at = ?
+     SET status = 'submitted', preferred_city = ?, submitted_at = COALESCE(submitted_at, ?), updated_at = ?
      WHERE id = ? AND status = ? AND updated_at = ?
      RETURNING *`,
   )
-    .bind(timestamp, timestamp, application.id, application.status, application.updated_at)
+    .bind(AUDITION_CITY, timestamp, timestamp, application.id, application.status, application.updated_at)
     .first();
 
   if (!updated) {
@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
     `Email: ${user.email}`,
     `Heritage: ${application.heritage}`,
     `City: ${application.city}`,
-    `Preferred audition city: ${application.preferred_city}`,
+    `Audition location: ${AUDITION_CITY}`,
     `Submitted: ${timestamp}`,
     '',
     `Review in the admin portal: ${adminLink}`,
@@ -73,7 +73,7 @@ export async function onRequestPost({ request, env }) {
       '',
       'Thank you for applying to Miss Afro Austria 2027. Your application has been received by the selection team.',
       '',
-      'If you are shortlisted, we will contact you about a regional audition in Vienna, Graz, Linz or Salzburg.',
+      'If you are shortlisted, we will contact you about an audition in Vienna.',
       'You can return to the portal at any time to view your application status.',
       '',
       'With warmth,',

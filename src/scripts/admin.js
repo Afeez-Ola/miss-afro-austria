@@ -254,7 +254,7 @@ export async function initAdminApplicationDetail() {
           detailRow('Occupation', application.occupation),
           detailRow('Instagram', application.instagram),
           detailRow('Heard about us', application.heard),
-          detailRow('Preferred audition city', application.preferredCity),
+          detailRow('Audition location', application.preferredCity),
           detailRow('Photo link', application.photoLink),
           detailRow('Submitted', application.submittedAt ? formatDateTime(application.submittedAt) : 'Not submitted'),
           detailRow('Last updated', formatDateTime(application.updatedAt)),

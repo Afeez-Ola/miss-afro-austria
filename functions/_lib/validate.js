@@ -19,14 +19,6 @@ export const RESIDENCY_OPTIONS = [
   'Other — I will explain by email',
 ];
 
-export const AUDITION_CITIES = [
-  'Vienna',
-  'Graz',
-  'Linz',
-  'Salzburg',
-  'I can travel to any city',
-];
-
 export function normalizeEmail(value) {
   return String(value || '').trim().toLowerCase();
 }
@@ -79,9 +71,6 @@ export function validateApplicationForSubmit(application) {
     errors.statement = `Your statement is ${words} words. Please write at least 200 words.`;
   } else if (words > 300) {
     errors.statement = `Your statement is ${words} words. Please keep it to 300 words or fewer.`;
-  }
-  if (!AUDITION_CITIES.includes(application.preferred_city)) {
-    errors.preferredCity = 'Please choose a preferred audition city.';
   }
   if (!application.headshot_key) errors.headshot = 'Please upload a headshot.';
   if (!application.full_length_key) errors.fullLength = 'Please upload a full-length photograph.';

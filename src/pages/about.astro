@@ -5,8 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Pillars from '../components/Pillars.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import aboutPortrait from '../assets/archive-portrait.webp';
-import ArchivePortraitCredit from '../components/ArchivePortraitCredit.astro';
+import aboutPortrait from '../assets/story-portrait.webp';
 import { site } from '../data/site.js';
 
 const description =
@@ -38,14 +37,14 @@ const description =
         <figure class="about-story__portrait">
           <Image
             src={aboutPortrait}
-            alt="Prissy Gomes wearing her Miss Afrique 2021 crown and sash"
+            alt="Illustrated campaign portrait of a crowned woman wearing West African kente"
             widths={[360, 536, 760]}
             sizes="(max-width: 960px) 90vw, 34vw"
             format="webp"
             quality={86}
             loading="lazy"
           />
-          <figcaption class="about-story__caption"><ArchivePortraitCredit /></figcaption>
+          <figcaption class="about-story__caption">Miss Afro Austria 2027 · Campaign portrait</figcaption>
         </figure>
         <p class="about-story__mark">
           “Carrying the torch of excellence.”
@@ -85,7 +84,7 @@ const description =
         <p>
           The 2027 edition is produced by Iroko Events International, a cultural events
           company established in 1994. It expands the original blueprint into a modern
-          showcase of identity, intellect and community leadership — with a regional search,
+          showcase of identity, intellect and community leadership — with auditions in Vienna,
           a leadership bootcamp and a gala finale in Vienna.
         </p>
 

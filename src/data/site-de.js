@@ -66,8 +66,8 @@ export const phasesDe = [
   {
     no: 'Phase 2',
     date: 'Q1 2027',
-    title: 'Regionale Castings',
-    items: ['Wien · Graz · Linz · Salzburg', 'Einladung an ausgewählte Bewerberinnen', 'Jurygespräche & Interviews'],
+    title: 'Castings in Wien',
+    items: ['Wien, Österreich', 'Einladung an ausgewählte Bewerberinnen', 'Jurygespräche & Interviews'],
   },
   {
     no: 'Phase 3',
@@ -183,7 +183,7 @@ export const faqsDe = [
   },
   {
     q: 'Wann endet die Bewerbungsfrist?',
-    a: 'Die Frist endet am 28. Februar 2027 um 23:59 Uhr MEZ. Wir empfehlen eine frühzeitige Bewerbung, da die regionalen Castings bereits im 1. Quartal 2027 stattfinden.',
+    a: 'Die Frist endet am 28. Februar 2027 um 23:59 Uhr MEZ. Wir empfehlen eine frühzeitige Bewerbung, da die Castings in Wien bereits im 1. Quartal 2027 stattfinden.',
   },
   {
     q: 'Wo und wann findet das große Finale statt?',
@@ -191,7 +191,7 @@ export const faqsDe = [
   },
   {
     q: 'Muss ich in Wien wohnen?',
-    a: 'Nein. Du kannst aus jedem Bundesland teilnehmen — die regionalen Castings sind für Wien, Graz, Linz und Salzburg geplant.',
+    a: 'Nein. Du kannst aus jedem Bundesland teilnehmen — alle Castings finden in Wien statt.',
   },
   {
     q: 'Kostet die Bewerbung eine Gebühr?',

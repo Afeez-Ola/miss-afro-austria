@@ -1,6 +1,6 @@
 import { applicationsAreOpen } from '../../../src/data/application-season.js';
 import { requireUser } from '../../_lib/auth.js';
-import { getOrCreateApplication, mapApplication } from '../../_lib/applications.js';
+import { AUDITION_CITY, getOrCreateApplication, mapApplication } from '../../_lib/applications.js';
 import {
   cleanText,
   csrfValid,
@@ -21,7 +21,6 @@ const TEXT_FIELDS = {
   instagram: ['instagram', 80],
   heard: ['heard', 120],
   photoLink: ['photo_link', 500],
-  preferredCity: ['preferred_city', 120],
 };
 const CONSENT_FIELDS = {
   consentTruthful: 'consent_truthful',
@@ -89,8 +88,8 @@ export async function onRequestPut({ request, env }) {
   if (!sets.length) return ok({ application: mapApplication(row) });
 
   const timestamp = nowIso();
-  sets.push('updated_at = ?');
-  values.push(timestamp, row.id);
+  sets.push('preferred_city = ?', 'updated_at = ?');
+  values.push(AUDITION_CITY, timestamp, row.id);
 
   const updated = await env.DB.prepare(
     `UPDATE applications SET ${sets.join(', ')} WHERE id = ? AND status IN ('draft', 'submitted') RETURNING *`,
