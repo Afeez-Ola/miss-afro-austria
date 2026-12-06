@@ -27,6 +27,7 @@ export const navDe = [
   { label: 'Erlebnis', href: '/de/experience/' },
   { label: 'Kandidatinnen', href: '/contestants/' },
   { label: 'Journal', href: '/news/' },
+  { label: 'Medienarchiv', href: '/de/media/' },
   { label: 'Bewerben', href: '/de/apply/' },
   { label: 'Partner', href: '/de/partners/' },
   { label: 'Kontakt', href: '/de/contact/' },

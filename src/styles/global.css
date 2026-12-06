@@ -726,6 +726,7 @@ ol {
 
 .nav__link {
   position: relative;
+  white-space: nowrap;
   padding-block: 0.4rem;
   font-size: 0.7rem;
   font-weight: 400;
@@ -3554,9 +3555,9 @@ ol {
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .nav {
-    gap: 1.1rem;
+    gap: 0.85rem;
   }
 
   .nav__link {
@@ -3564,6 +3565,9 @@ ol {
     letter-spacing: 0.12em;
   }
 
+}
+
+@media (max-width: 1120px) {
   .hero__inner {
     gap: 2.5rem;
   }
@@ -3587,11 +3591,7 @@ ol {
   }
 }
 
-@media (max-width: 960px) {
-  :root {
-    --section-y: clamp(4rem, 9vw, 6.5rem);
-  }
-
+@media (max-width: 1040px) {
   .nav,
   .header-actions .btn {
     display: none;
@@ -3599,6 +3599,12 @@ ol {
 
   .menu-toggle {
     display: grid;
+  }
+}
+
+@media (max-width: 960px) {
+  :root {
+    --section-y: clamp(4rem, 9vw, 6.5rem);
   }
 
   .hero {
