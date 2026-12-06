@@ -83,15 +83,19 @@ const photos = [
       <h2 class="display" id="archive-2007-title">Miss Afro Hungary 2007</h2>
       <div class="archive-video-grid">
         <div class="archive-video">
+          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
+            <img src="https://i.ytimg.com/vi/5uSr0oNuxsk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <span class="archive-video__play" aria-hidden="true">▶</span>
+          </button>
           <iframe
-            src="https://www.youtube-nocookie.com/embed/5uSr0oNuxsk"
+            data-src="https://www.youtube-nocookie.com/embed/5uSr0oNuxsk"
             title={de ? 'Video zur Ungarn-Ausgabe 2007 auf YouTube ansehen' : 'Watch the 2007 Hungary edition video on YouTube'}
-            loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen"
+            hidden
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <a href="https://www.youtube.com/watch?v=5uSr0oNuxsk">{de ? 'Video zur Ungarn-Ausgabe 2007 auf YouTube ansehen' : 'Watch the 2007 Hungary edition video on YouTube'}</a>
+          <a class="archive-video__link" href="https://www.youtube.com/watch?v=5uSr0oNuxsk"><span>{de ? 'Video zur Ungarn-Ausgabe 2007 auf YouTube ansehen' : 'Watch the 2007 Hungary edition video on YouTube'}</span><span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -101,48 +105,64 @@ const photos = [
       <h2 class="display" id="archive-2024-title">Miss Afro Hungary 2024</h2>
       <div class="archive-video-grid">
         <div class="archive-video">
+          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
+            <img src="https://i.ytimg.com/vi/MOqKym5bXw8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <span class="archive-video__play" aria-hidden="true">▶</span>
+          </button>
           <iframe
-            src="https://www.youtube-nocookie.com/embed/MOqKym5bXw8"
+            data-src="https://www.youtube-nocookie.com/embed/MOqKym5bXw8"
             title={de ? 'Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the 2024 edition video on YouTube'}
-            loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen"
+            hidden
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <a href="https://www.youtube.com/watch?v=MOqKym5bXw8">{de ? 'Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the 2024 edition video on YouTube'}</a>
+          <a class="archive-video__link" href="https://www.youtube.com/watch?v=MOqKym5bXw8"><span>{de ? 'Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the 2024 edition video on YouTube'}</span><span aria-hidden="true">↗</span></a>
         </div>
         <div class="archive-video">
+          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
+            <img src="https://i.ytimg.com/vi/2EjDBbVLGtg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <span class="archive-video__play" aria-hidden="true">▶</span>
+          </button>
           <iframe
-            src="https://www.youtube-nocookie.com/embed/2EjDBbVLGtg"
+            data-src="https://www.youtube-nocookie.com/embed/2EjDBbVLGtg"
             title={de ? 'Interview mit der Gewinnerin von 2024 auf YouTube ansehen' : 'Watch the interview with the 2024 winner on YouTube'}
-            loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen"
+            hidden
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <a href="https://www.youtube.com/watch?v=2EjDBbVLGtg">{de ? 'Interview mit der Gewinnerin von 2024 auf YouTube ansehen' : 'Watch the interview with the 2024 winner on YouTube'}</a>
+          <a class="archive-video__link" href="https://www.youtube.com/watch?v=2EjDBbVLGtg"><span>{de ? 'Interview mit der Gewinnerin von 2024 auf YouTube ansehen' : 'Watch the interview with the 2024 winner on YouTube'}</span><span aria-hidden="true">↗</span></a>
         </div>
         <div class="archive-video">
+          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
+            <img src="https://i.ytimg.com/vi/osEADhoU8h8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <span class="archive-video__play" aria-hidden="true">▶</span>
+          </button>
           <iframe
-            src="https://www.youtube-nocookie.com/embed/osEADhoU8h8"
+            data-src="https://www.youtube-nocookie.com/embed/osEADhoU8h8"
             title={de ? 'Weiteres Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch another video from the 2024 edition on YouTube'}
-            loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen"
+            hidden
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <a href="https://www.youtube.com/watch?v=osEADhoU8h8">{de ? 'Weiteres Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch another video from the 2024 edition on YouTube'}</a>
+          <a class="archive-video__link" href="https://www.youtube.com/watch?v=osEADhoU8h8"><span>{de ? 'Weiteres Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch another video from the 2024 edition on YouTube'}</span><span aria-hidden="true">↗</span></a>
         </div>
         <div class="archive-video">
+          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
+            <img src="https://i.ytimg.com/vi/ge0zQARyu7Q/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <span class="archive-video__play" aria-hidden="true">▶</span>
+          </button>
           <iframe
-            src="https://www.youtube-nocookie.com/embed/ge0zQARyu7Q"
+            data-src="https://www.youtube-nocookie.com/embed/ge0zQARyu7Q"
             title={de ? 'Viertes Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the fourth video from the 2024 edition on YouTube'}
-            loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen"
+            hidden
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin"
           ></iframe>
-          <a href="https://www.youtube.com/watch?v=ge0zQARyu7Q">{de ? 'Viertes Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the fourth video from the 2024 edition on YouTube'}</a>
+          <a class="archive-video__link" href="https://www.youtube.com/watch?v=ge0zQARyu7Q"><span>{de ? 'Viertes Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the fourth video from the 2024 edition on YouTube'}</span><span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -160,6 +180,22 @@ const photos = [
 </BaseLayout>
 
 <script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-archive-play]')) {
+    const player = button.parentElement?.querySelector('iframe');
+    const source = player?.dataset.src;
+    if (!player || !source) continue;
+
+    const title = player.title;
+    button.setAttribute('aria-label', title);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      player.src = source + '?autoplay=1';
+      player.hidden = false;
+      button.hidden = true;
+      player.focus();
+    });
+  }
+
   const grid = document.querySelector('[data-archive-photos]');
   const more = document.querySelector('[data-archive-more]');
 
@@ -252,15 +288,57 @@ const photos = [
     gap: 1.5rem;
     margin-top: 2rem;
   }
-  .archive-video { max-width: 48rem; }
-  .archive-video iframe {
+  .archive-video {
+    max-width: 48rem;
+    padding: .5rem;
+    border: 1px solid var(--gold-500);
+    background: var(--plum-900);
+  }
+  .archive-video iframe,
+  .archive-video__preview {
     display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border: 0;
     background: #111;
   }
-  .archive-video a { display: inline-block; margin-top: 0.75rem; text-decoration: underline; }
+  .archive-video [hidden] { display: none; }
+  .archive-video__preview {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .archive-video__preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .archive-video__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--gold-400);
+    border-radius: 50%;
+    color: var(--gold-100);
+    background: var(--plum-900);
+  }
+  .archive-video__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .85rem .65rem .5rem;
+    color: var(--gold-100);
+    font-family: var(--font-display);
+  }
+  .archive-video__link:hover { color: var(--gold-300); text-decoration: underline; }
+  .archive-video :focus-visible { outline: 2px solid var(--gold-400); outline-offset: -2px; }
   .archive-actions { display: flex; justify-content: center; margin-top: 2rem; }
   .archive-actions button[hidden] { display: none; }
   @media (min-width: 38rem) {
