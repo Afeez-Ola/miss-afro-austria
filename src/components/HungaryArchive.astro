@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+
+const { lang = 'en' } = Astro.props;
+const de = lang === 'de';
+const title = de ? 'Medienarchiv' : 'Media archive';
+const description = de
+  ? 'Archivfotos von Miss Afro Hungary 2001 in Budapest.'
+  : 'Archival photographs from Miss Afro Hungary 2001 in Budapest.';
+const photos = [
+  [10, 'Contestants pose together around the stage throne', 'Teilnehmerinnen posieren gemeinsam am Thron auf der Bühne'],
+  [3, 'A speaker addresses the audience beside a presenter', 'Ein Redner spricht neben einer Moderatorin zum Publikum'],
+  [7, 'Contestants line up in patterned outfits', 'Teilnehmerinnen stehen in gemusterten Outfits nebeneinander'],
+  [12, 'Performers hold decorated shields at the front of the stage', 'Bühnenkünstler halten verzierte Schilde am Bühnenrand'],
+  [4, 'Contestants perform in patterned outfits', 'Teilnehmerinnen treten in gemusterten Outfits auf'],
+  [6, 'Two contestants dance in front of the group', 'Zwei Teilnehmerinnen tanzen vor der Gruppe'],
+  [9, 'Two contestants step forward in patterned outfits', 'Zwei Teilnehmerinnen treten in gemusterten Outfits nach vorn'],
+  [19, 'Contestants gather in colourful outfits around the throne', 'Teilnehmerinnen versammeln sich in farbenfrohen Outfits um den Thron'],
+  [21, 'Two contestants dance face to face on stage', 'Zwei Teilnehmerinnen tanzen einander zugewandt auf der Bühne'],
+  [1, 'A contestant holds a blue veil above her head', 'Eine Teilnehmerin hält einen blauen Schleier über ihrem Kopf'],
+  [2, 'Contestants on stage during the swimwear round', 'Teilnehmerinnen auf der Bühne während der Bademodenrunde'],
+  [5, 'A contestant raises her arm during the stage presentation', 'Eine Teilnehmerin hebt während der Präsentation den Arm'],
+  [8, 'Contestants pass one another during the swimwear round', 'Teilnehmerinnen begegnen sich während der Bademodenrunde auf der Bühne'],
+  [11, 'Three contestants stand together during the swimwear round', 'Drei Teilnehmerinnen stehen während der Bademodenrunde zusammen'],
+  [13, 'A smiling contestant steps forward on stage', 'Eine lächelnde Teilnehmerin tritt auf der Bühne nach vorn'],
+  [14, 'Contestants walk on stage in white swimwear', 'Teilnehmerinnen gehen in weißer Bademode über die Bühne'],
+  [15, 'Contestants cross the stage in white swimwear', 'Teilnehmerinnen kreuzen die Bühne in weißer Bademode'],
+  [16, 'A contestant leads a group across the stage', 'Eine Teilnehmerin führt eine Gruppe über die Bühne'],
+  [17, 'A contestant performs with a blue veil in front of the throne', 'Eine Teilnehmerin tritt vor dem Thron mit einem blauen Schleier auf'],
+  [18, 'Contestants turn toward the audience during the swimwear round', 'Teilnehmerinnen wenden sich während der Bademodenrunde dem Publikum zu'],
+  [20, 'A contestant walks beneath the event banner', 'Eine Teilnehmerin geht unter dem Veranstaltungsbanner entlang'],
+  [22, 'Contestants walk across the stage during the swimwear round', 'Teilnehmerinnen überqueren die Bühne während der Bademodenrunde'],
+  [23, 'Contestants dance together on stage', 'Teilnehmerinnen tanzen gemeinsam auf der Bühne'],
+] as const;
+---
+
+<BaseLayout title={`${title} — Miss Afro Austria`} {description} {lang} alternateHref={de ? '/media/' : '/de/media/'}>
+  <PageHero {lang} kicker={title} title="Miss Afro <em>Hungary.</em>" lede={description} breadcrumb={title} />
+  <section class="section section--paper" aria-labelledby="archive-title">
+    <div class="container">
+      <h2 class="display" id="archive-title">Budapest, 2001</h2>
+      <ul class="archive-grid" data-archive-photos>
+        {photos.map(([id, en, german], index) => {
+          const caption = de ? german : en;
+          const url = `/media/miss-afro-hungary/${String(id).padStart(2, '0')}.webp`;
+          return (
+            <li>
+              <a href={url}>
+                <figure>
+                  <img src={url} alt={caption} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+                  <figcaption>{caption}</figcaption>
+                </figure>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <dialog class="archive-viewer" aria-label={title} data-archive-viewer>
+        <form method="dialog"><button class="btn btn--ink" autofocus>{de ? 'Schließen' : 'Close'}</button></form>
+        <img alt="" data-archive-image />
+        <p data-archive-caption></p>
+      </dialog>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const grid = document.querySelector('[data-archive-photos]');
+  const viewer = document.querySelector('[data-archive-viewer]');
+  const image = viewer?.querySelector('[data-archive-image]');
+  const caption = viewer?.querySelector('[data-archive-caption]');
+
+  if (viewer instanceof HTMLDialogElement && image instanceof HTMLImageElement && caption && grid) {
+    grid.addEventListener('click', (event) => {
+      if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      const thumbnail = link?.querySelector('img');
+      if (!link || !thumbnail) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = thumbnail.alt;
+      caption.textContent = thumbnail.alt;
+      viewer.showModal();
+    });
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>
+
+<style>
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: clamp(1rem, 3vw, 2rem);
+    list-style: none;
+    padding: 0;
+    margin-block: 2rem 0;
+  }
+  .archive-grid a {
+    display: block;
+    height: 100%;
+    border: 1px solid var(--line-dark);
+    color: inherit;
+    text-decoration: none;
+  }
+  .archive-grid a:hover figcaption,
+  .archive-grid a:focus-visible figcaption { text-decoration: underline; }
+  .archive-grid figure { margin: 0; }
+  .archive-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+    background: var(--ink);
+  }
+  figcaption { padding: .8rem 1rem; }
+  .archive-viewer {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-width: min(94vw, 56rem);
+    max-height: 92dvh;
+    padding: 1rem;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  .archive-viewer::backdrop { background: rgb(0 0 0 / 82%); }
+  .archive-viewer form { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+  .archive-viewer img { display: block; max-width: 100%; max-height: 68dvh; margin-inline: auto; }
+  .archive-viewer p { margin-top: .75rem; }
+</style>
