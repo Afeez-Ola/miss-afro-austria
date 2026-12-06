@@ -76,9 +76,43 @@ const photos2024 = [
   [39, "Contestants in their 2024 sashes sit inside the limousine", "Teilnehmerinnen mit ihren Schärpen von 2024 sitzen in der Limousine"],
   [40, "Contestants pose in front of a colonnade", "Teilnehmerinnen posieren vor einer Säulenhalle"],
 ] as const;
-const editions = [
-  { year: 2024, heading: 'Miss Afro Hungary 2024', folder: 'miss-afro-hungary-2024', photos: photos2024 },
-  { year: 2001, heading: 'Budapest, 2001', folder: 'miss-afro-hungary', photos: photos2001 },
+type Edition = {
+  year: number;
+  anchor: string;
+  photos?: { folder: string; items: readonly (readonly [number, string, string])[] };
+  videos?: { id: string; title: string; preview?: string; linkOnly?: boolean }[];
+};
+const editions: Edition[] = [
+  {
+    year: 2001,
+    anchor: 'edition-2001',
+    photos: { folder: 'miss-afro-hungary', items: photos2001 },
+  },
+  {
+    year: 2007,
+    anchor: 'archive-2007-title',
+    videos: [
+      { id: '5uSr0oNuxsk', title: de ? 'Video zur Ausgabe 2007' : '2007 edition video' },
+    ],
+  },
+  {
+    year: 2024,
+    anchor: 'edition-2024',
+    photos: { folder: 'miss-afro-hungary-2024', items: photos2024 },
+    videos: [
+      { id: 'MOqKym5bXw8', preview: '16', title: de ? 'Video zur Ausgabe 2024' : '2024 edition video' },
+      { id: '2EjDBbVLGtg', preview: '08', title: de ? 'Interview mit der Siegerin' : 'Winner’s interview' },
+      { id: 'osEADhoU8h8', preview: '30', title: de ? 'Weiteres Video zur Ausgabe 2024' : 'Another video from the 2024 edition' },
+      { id: 'ge0zQARyu7Q', preview: '01', title: de ? 'Viertes Video zur Ausgabe 2024' : 'Fourth video from the 2024 edition' },
+    ],
+  },
+  {
+    year: 2027,
+    anchor: 'archive-2027-title',
+    videos: [
+      { id: 'd0qhVaF5Rag', title: de ? 'Video zur Ausgabe 2027' : '2027 edition video', linkOnly: true },
+    ],
+  },
 ];
 ---
 
@@ -86,40 +120,79 @@ const editions = [
   <PageHero {lang} kicker={title} title="Miss Afro <em>Hungary.</em>" lede={description} breadcrumb={title} />
   <nav class="archive-editions section--paper" aria-label={de ? 'Ausgaben im Medienarchiv' : 'Media archive editions'}>
     <div class="container archive-editions__links">
-      <a class="btn btn--ink" href="#edition-2001">2001</a>
-      <a class="btn btn--ink" href="#archive-2007-title">2007</a>
-      <a class="btn btn--ink" href="#edition-2024">2024</a>
-      <a class="btn btn--ink" href="#archive-2027-title">2027</a>
+      {editions.map(({ year, anchor }) => <a class="btn btn--ink" href={`#${anchor}`}>{year}</a>)}
     </div>
   </nav>
-  <section class="section section--paper" aria-labelledby="archive-title">
+
+  <div class="section section--paper" id="archive-title">
     <div class="container">
-      <h2 class="display" id="archive-title">{de ? 'Fotoarchiv' : 'Photo archive'}</h2>
-      {editions.map(({ year, heading, folder, photos }) => (
-        <section class="archive-edition" aria-labelledby={`edition-${year}`} data-archive-edition>
-          <h3 class="display" id={`edition-${year}`}>{heading}</h3>
-          {year === 2024 && <a href="#archive-2024-title">{de ? "Zu den Videos von 2024" : "Watch the 2024 videos"}</a>}
-          <ul class="archive-grid" id={`archive-photos-${year}`} data-archive-photos data-batch-size={batchSize}>
-            {photos.map(([id, en, german], index) => {
-              const caption = de ? german : en;
-              const url = `/media/${folder}/${String(id).padStart(2, '0')}.webp`;
-              return (
-                <li class:list={['archive-card', { 'archive-card--featured': index === 0 }]} hidden={index >= batchSize}>
-                  <a href={url}>
-                    <figure>
-                      <img src={url} alt={caption} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class:list={{ "archive-image--centered": year === 2024 && (id === 3 || id === 36) }} />
-                      <figcaption>{caption}</figcaption>
-                    </figure>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <div class="archive-actions">
-            <button class="btn btn--ink" type="button" aria-controls={`archive-photos-${year}`} data-archive-more hidden>
-              {de ? 'Weitere Fotos anzeigen' : 'Show more photos'}
-            </button>
-          </div>
+      {editions.map(({ year, anchor, photos, videos }) => (
+        <section class="archive-edition" aria-labelledby={anchor} data-archive-edition>
+          <h2 class="display" id={anchor}>Miss Afro Hungary {year}</h2>
+          {photos && videos && (
+            <p class="archive-edition__links">
+              <a href={`#archive-photos-${year}-title`}>{de ? 'Fotos ansehen' : 'Browse photos'}</a>
+              <a href={`#archive-${year}-title`}>{de ? 'Videos ansehen' : 'Watch videos'}</a>
+            </p>
+          )}
+
+          {photos && (
+            <div class="archive-edition__media">
+              <h3 id={`archive-photos-${year}-title`}>{de ? 'Fotos' : 'Photos'}</h3>
+              <ul class="archive-grid" id={`archive-photos-${year}`} data-archive-photos data-batch-size={batchSize}>
+                {photos.items.map(([id, en, german], index) => {
+                  const caption = de ? german : en;
+                  const url = `/media/${photos.folder}/${String(id).padStart(2, '0')}.webp`;
+                  return (
+                    <li class:list={['archive-card', { 'archive-card--featured': index === 0 }]} hidden={index >= batchSize}>
+                      <a href={url}>
+                        <figure>
+                          <img src={url} alt={caption} loading="lazy" decoding="async" class:list={{ 'archive-image--centered': year === 2024 && (id === 3 || id === 36) }} />
+                          <figcaption>{caption}</figcaption>
+                        </figure>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div class="archive-actions">
+                <button class="btn btn--ink" type="button" aria-controls={`archive-photos-${year}`} data-archive-more hidden>
+                  {de ? 'Weitere Fotos anzeigen' : 'Show more photos'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {videos && (
+            <div class="archive-edition__media">
+              <h3 id={photos ? `archive-${year}-title` : undefined}>Videos</h3>
+              <div class="archive-video-grid">
+                {videos.map(({ id, title, preview, linkOnly }) => (
+                  <div class="archive-video">
+                    {!linkOnly && (
+                      <>
+                        <button type="button" class="archive-video__preview" aria-label={title} data-archive-play hidden>
+                          {preview && <img src={`/media/miss-afro-hungary-2024/${preview}.webp`} alt="" loading="lazy" decoding="async" />}
+                          <span class="archive-video__play" aria-hidden="true">▶</span>
+                        </button>
+                        <iframe
+                          data-src={`https://www.youtube-nocookie.com/embed/${id}`}
+                          {title}
+                          hidden
+                          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                          allowfullscreen
+                          referrerpolicy="strict-origin-when-cross-origin"
+                        ></iframe>
+                      </>
+                    )}
+                    <a class="archive-video__link" href={`https://www.youtube.com/watch?v=${id}`}>
+                      <span>{title} · YouTube</span><span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       ))}
       <noscript><style is:inline>[data-archive-photos] > li[hidden] { display: list-item; }</style></noscript>
@@ -129,105 +202,7 @@ const editions = [
         <p data-archive-caption></p>
       </dialog>
     </div>
-  </section>
-  <section class="section section--paper" aria-labelledby="archive-2007-title">
-    <div class="container">
-      <h2 class="display" id="archive-2007-title">Miss Afro Hungary 2007</h2>
-      <div class="archive-video-grid">
-        <div class="archive-video">
-          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <span class="archive-video__play" aria-hidden="true">▶</span>
-          </button>
-          <iframe
-            data-src="https://www.youtube-nocookie.com/embed/5uSr0oNuxsk"
-            title={de ? 'Video zur Ungarn-Ausgabe 2007 auf YouTube ansehen' : 'Watch the 2007 Hungary edition video on YouTube'}
-            hidden
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-          <a class="archive-video__link" href="https://www.youtube.com/watch?v=5uSr0oNuxsk"><span>{de ? 'Video zur Ungarn-Ausgabe 2007 auf YouTube ansehen' : 'Watch the 2007 Hungary edition video on YouTube'}</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section section--paper" aria-labelledby="archive-2024-title">
-    <div class="container">
-      <h2 class="display" id="archive-2024-title">{de ? "Videos der Ausgabe 2024" : "Videos from the 2024 edition"}</h2>
-      <div class="archive-video-grid">
-        <div class="archive-video">
-          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="/media/miss-afro-hungary-2024/16.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
-            <span class="archive-video__play" aria-hidden="true">▶</span>
-          </button>
-          <iframe
-            data-src="https://www.youtube-nocookie.com/embed/MOqKym5bXw8"
-            title={de ? 'Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the 2024 edition video on YouTube'}
-            hidden
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-          <a class="archive-video__link" href="https://www.youtube.com/watch?v=MOqKym5bXw8"><span>{de ? 'Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the 2024 edition video on YouTube'}</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="archive-video">
-          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="/media/miss-afro-hungary-2024/08.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
-            <span class="archive-video__play" aria-hidden="true">▶</span>
-          </button>
-          <iframe
-            data-src="https://www.youtube-nocookie.com/embed/2EjDBbVLGtg"
-            title={de ? 'Interview mit der Gewinnerin von 2024 auf YouTube ansehen' : 'Watch the interview with the 2024 winner on YouTube'}
-            hidden
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-          <a class="archive-video__link" href="https://www.youtube.com/watch?v=2EjDBbVLGtg"><span>{de ? 'Interview mit der Gewinnerin von 2024 auf YouTube ansehen' : 'Watch the interview with the 2024 winner on YouTube'}</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="archive-video">
-          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="/media/miss-afro-hungary-2024/30.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
-            <span class="archive-video__play" aria-hidden="true">▶</span>
-          </button>
-          <iframe
-            data-src="https://www.youtube-nocookie.com/embed/osEADhoU8h8"
-            title={de ? 'Weiteres Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch another video from the 2024 edition on YouTube'}
-            hidden
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-          <a class="archive-video__link" href="https://www.youtube.com/watch?v=osEADhoU8h8"><span>{de ? 'Weiteres Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch another video from the 2024 edition on YouTube'}</span><span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="archive-video">
-          <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="/media/miss-afro-hungary-2024/01.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
-            <span class="archive-video__play" aria-hidden="true">▶</span>
-          </button>
-          <iframe
-            data-src="https://www.youtube-nocookie.com/embed/ge0zQARyu7Q"
-            title={de ? 'Viertes Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the fourth video from the 2024 edition on YouTube'}
-            hidden
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin"
-          ></iframe>
-          <a class="archive-video__link" href="https://www.youtube.com/watch?v=ge0zQARyu7Q"><span>{de ? 'Viertes Video zur Ausgabe 2024 auf YouTube ansehen' : 'Watch the fourth video from the 2024 edition on YouTube'}</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="section section--paper" aria-labelledby="archive-2027-title">
-    <div class="container">
-      <h2 class="display" id="archive-2027-title">Miss Afro Hungary 2027</h2>
-      <div class="archive-actions">
-        <a class="btn btn--ink" href="https://www.youtube.com/watch?v=d0qhVaF5Rag">
-          {de ? 'Video zur Ungarn-Ausgabe 2027 auf YouTube ansehen' : 'Watch the 2027 Hungary edition video on YouTube'}
-        </a>
-      </div>
-    </div>
-  </section>
+  </div>
 </BaseLayout>
 
 <script>
@@ -298,8 +273,17 @@ const editions = [
     border-top: 1px solid var(--line-dark-strong);
   }
   h2[id^="archive-"] { scroll-margin-top: 7rem; }
-  .archive-edition { margin-top: clamp(2.5rem, 5vw, 4rem); }
-  .archive-edition h3 { scroll-margin-top: 7rem; }
+  .archive-edition + .archive-edition {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--line-dark);
+  }
+  .archive-edition :is(h2, h3) { scroll-margin-top: 7rem; }
+  .archive-edition__media { margin-top: 1.5rem; }
+  .archive-edition__media + .archive-edition__media { margin-top: 2.5rem; }
+  .archive-edition__media h3 { font-family: var(--font-display); font-size: 1.4rem; }
+  .archive-edition__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .75rem; }
+  .archive-edition__links a { text-decoration: underline; text-underline-offset: .2em; }
   .archive-card img.archive-image--centered { object-position: center; }
   .archive-grid {
     display: grid;
