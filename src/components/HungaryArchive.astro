@@ -57,6 +57,24 @@ const photos2024 = [
   [20, "Contestants congratulate one another on stage", "Teilnehmerinnen gratulieren einander auf der Bühne"],
   [21, "Contestants gather around the stage throne after the awards", "Teilnehmerinnen versammeln sich nach der Preisverleihung am Thron"],
   [22, "The first runner-up receives congratulations", "Die Zweitplatzierte nimmt Glückwünsche entgegen"],
+  [23, "A contestant poses in a teal evening gown", "Eine Teilnehmerin posiert in einem petrolfarbenen Abendkleid"],
+  [24, "A contestant in red answers a question on stage", "Eine Teilnehmerin in Rot beantwortet eine Frage auf der Bühne"],
+  [25, "A contestant poses with a colourful wrap in the swimwear round", "Eine Teilnehmerin posiert in der Bademodenrunde mit einem bunten Tuch"],
+  [26, "A contestant in blue swimwear carries a red wrap", "Eine Teilnehmerin in blauer Bademode trägt ein rotes Tuch"],
+  [27, "Two contestants walk side by side during the swimwear round", "Zwei Teilnehmerinnen laufen während der Bademodenrunde nebeneinander"],
+  [28, "Contestants carry red patterned wraps on the runway", "Teilnehmerinnen tragen rot gemusterte Tücher auf dem Laufsteg"],
+  [29, "A contestant dances on the runway in a colourful printed dress", "Eine Teilnehmerin tanzt in einem bunt gemusterten Kleid auf dem Laufsteg"],
+  [30, "Contestants line up in Miss Afro shirts and jeans", "Teilnehmerinnen stehen in Miss-Afro-Shirts und Jeans nebeneinander"],
+  [31, "Two contestants pose in jeans in front of the 2024 stage banner", "Zwei Teilnehmerinnen posieren in Jeans vor dem Bühnenbanner von 2024"],
+  [32, "Two contestants strike a pose during the casualwear round", "Zwei Teilnehmerinnen posieren während der Freizeitmode-Runde"],
+  [33, "A contestant smiles in a Miss Afro shirt and jeans", "Eine Teilnehmerin lächelt in einem Miss-Afro-Shirt und Jeans"],
+  [34, "A contestant with red braids poses in the casualwear round", "Eine Teilnehmerin mit roten Zöpfen posiert während der Freizeitmode-Runde"],
+  [35, "A close view of a contestant in a Miss Afro shirt and jeans", "Eine Nahaufnahme einer Teilnehmerin in Miss-Afro-Shirt und Jeans"],
+  [36, "Contestants in sashes gather around a white sports car", "Teilnehmerinnen mit Schärpen versammeln sich um einen weißen Sportwagen"],
+  [37, "Six contestants in sashes pose in front of a gold limousine", "Sechs Teilnehmerinnen mit Schärpen posieren vor einer goldenen Limousine"],
+  [38, "Contestants gather outside by the limousine", "Teilnehmerinnen versammeln sich draußen an der Limousine"],
+  [39, "Contestants in their 2024 sashes sit inside the limousine", "Teilnehmerinnen mit ihren Schärpen von 2024 sitzen in der Limousine"],
+  [40, "Contestants pose in front of a colonnade", "Teilnehmerinnen posieren vor einer Säulenhalle"],
 ] as const;
 const editions = [
   { year: 2024, heading: 'Miss Afro Hungary 2024', folder: 'miss-afro-hungary-2024', photos: photos2024 },
@@ -89,7 +107,7 @@ const editions = [
                 <li class:list={['archive-card', { 'archive-card--featured': index === 0 }]} hidden={index >= batchSize}>
                   <a href={url}>
                     <figure>
-                      <img src={url} alt={caption} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class:list={{ "archive-image--centered": year === 2024 && id === 3 }} />
+                      <img src={url} alt={caption} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class:list={{ "archive-image--centered": year === 2024 && (id === 3 || id === 36) }} />
                       <figcaption>{caption}</figcaption>
                     </figure>
                   </a>

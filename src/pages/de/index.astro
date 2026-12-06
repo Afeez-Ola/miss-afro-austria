@@ -9,8 +9,8 @@ import Looks from '../../components/Looks.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Ornament from '../../components/Ornament.astro';
-import heroPortrait from '../../assets/hero-portrait.webp';
-import storyPortrait from '../../assets/story-portrait.webp';
+import heroPortrait from '../../assets/hungary-2024/winner.webp';
+import storyPortrait from '../../assets/hungary-2024/tiara.webp';
 import { benefitsDe, eligibilityDe, faqsDe, siteDe } from '../../data/site-de.js';
 
 const homeFaqs = faqsDe.slice(0, 6);
@@ -71,7 +71,7 @@ const description =
             <Image
               class="hero__image"
               src={heroPortrait}
-              alt="Kampagnenporträt einer lächelnden Frau mit Kristallkrone und goldenem Abendkleid"
+              alt="Die Siegerin von Miss Afro Hungary 2024 mit Krone und Blumen"
               widths={[360, 480, 640, 800, 1024]}
               sizes="(max-width: 960px) 80vw, 30rem"
               format="webp"
@@ -89,7 +89,7 @@ const description =
             alt=""
             aria-hidden="true"
           />
-          <span class="hero__side-note">Kampagne 2027 · Wien</span>
+          <span class="hero__side-note">Archivfoto · Miss Afro Hungary 2024</span>
           <span class="hero__flag" aria-hidden="true"></span>
         </div>
       </div>
@@ -139,17 +139,18 @@ const description =
         <p class="kicker">Unsere Geschichte</p>
         <h2 class="display">Ein Erbe aus Budapest.<br /><em>Ein neues Kapitel in Wien.</em></h2>
 
-        <div class="story__portrait">
+        <figure class="story__portrait">
           <Image
             src={storyPortrait}
-            alt="Illustriertes Kampagnenporträt einer gekrönten Frau in westafrikanischem Kente-Stoff"
+            alt="Die Zweitplatzierte erhält ihr Diadem bei Miss Afro Hungary 2024"
             widths={[300, 430, 640, 800]}
             sizes="(max-width: 960px) 60vw, 22rem"
             format="webp"
             quality={84}
             loading="lazy"
           />
-        </div>
+          <figcaption class="story__portrait-caption"><a href="/de/media/#edition-2024">Miss Afro Hungary 2024</a></figcaption>
+        </figure>
 
         <div class="story__years">
           <div>
@@ -220,7 +221,7 @@ const description =
   </section>
 
   <Roadmap lang="de" />
-  <Looks lang="de" />
+  <Looks lang="de" archive />
 
   <section class="section benefits" id="benefits">
     <div class="container benefits__grid">

@@ -4,12 +4,18 @@ import africanAttire from '../assets/look-1.webp';
 import casualWear from '../assets/look-2.webp';
 import swimwear from '../assets/look-3.webp';
 import eveningGown from '../assets/look-4.webp';
+import archivalAttire from '../assets/hungary-2024/attire.webp';
+import archivalCasual from '../assets/hungary-2024/casual.webp';
+import archivalSwimwear from '../assets/hungary-2024/swimwear.webp';
+import archivalEvening from '../assets/hungary-2024/evening.webp';
 import { looks } from '../data/site.js';
 import { looksDe } from '../data/site-de.js';
 
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', archive = false } = Astro.props;
 const isDe = lang === 'de';
-const images = [africanAttire, casualWear, swimwear, eveningGown];
+const images = archive
+  ? [archivalAttire, archivalCasual, archivalSwimwear, archivalEvening]
+  : [africanAttire, casualWear, swimwear, eveningGown];
 const items = isDe ? looksDe : looks;
 ---
 
@@ -33,11 +39,12 @@ const items = isDe ? looksDe : looks;
       </p>
     </div>
 
+    {archive && <p class="small"><a href={isDe ? '/de/media/#edition-2024' : '/media/#edition-2024'}>{isDe ? 'Archivfotos von Miss Afro Hungary 2024' : 'Archive photos from Miss Afro Hungary 2024'}</a></p>}
     <div class="looks__grid" data-reveal>
       {
         items.map((look, index) => (
           <article class="look">
-            <Image class="look__image" src={images[index]} alt="" loading="lazy" decoding="async" />
+            <Image class="look__image" src={images[index]} alt="" widths={[300, 480, 720]} sizes="(max-width: 580px) 90vw, (max-width: 960px) 45vw, 25vw" format="webp" loading="lazy" decoding="async" />
             <div class="look__content">
               <h3 class="look__title">{look.title}</h3>
               <p class="look__copy">{look.copy}</p>

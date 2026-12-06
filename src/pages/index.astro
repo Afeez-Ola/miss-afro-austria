@@ -9,8 +9,8 @@ import Looks from '../components/Looks.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Ornament from '../components/Ornament.astro';
-import heroPortrait from '../assets/hero-portrait.webp';
-import storyPortrait from '../assets/story-portrait.webp';
+import heroPortrait from '../assets/hungary-2024/winner.webp';
+import storyPortrait from '../assets/hungary-2024/tiara.webp';
 import { benefits, eligibility, faqs, site } from '../data/site.js';
 
 const homeFaqs = faqs.slice(0, 6);
@@ -85,7 +85,7 @@ const description =
             <Image
               class="hero__image"
               src={heroPortrait}
-              alt="Campaign portrait of a smiling woman wearing a crystal crown and gold evening gown"
+              alt="The Miss Afro Hungary 2024 winner wearing her crown and holding flowers"
               widths={[360, 480, 640, 800, 1024]}
               sizes="(max-width: 960px) 80vw, 30rem"
               format="webp"
@@ -103,7 +103,7 @@ const description =
             alt=""
             aria-hidden="true"
           />
-          <span class="hero__side-note">The 2027 campaign · Vienna</span>
+          <span class="hero__side-note">Archive photo · Miss Afro Hungary 2024</span>
           <span class="hero__flag" aria-hidden="true"></span>
         </div>
       </div>
@@ -153,17 +153,18 @@ const description =
         <p class="kicker">Our story</p>
         <h2 class="display">A legacy born in Budapest.<br /><em>A new chapter in Vienna.</em></h2>
 
-        <div class="story__portrait">
+        <figure class="story__portrait">
           <Image
             src={storyPortrait}
-            alt="Illustrated campaign portrait of a crowned woman wearing West African kente"
+            alt="The first runner-up receives her tiara at Miss Afro Hungary 2024"
             widths={[300, 430, 640, 800]}
             sizes="(max-width: 960px) 60vw, 22rem"
             format="webp"
             quality={84}
             loading="lazy"
           />
-        </div>
+          <figcaption class="story__portrait-caption"><a href="/media/#edition-2024">Miss Afro Hungary 2024</a></figcaption>
+        </figure>
 
         <div class="story__years">
           <div>
@@ -234,7 +235,7 @@ const description =
   </section>
 
   <Roadmap />
-  <Looks />
+  <Looks archive />
 
   <section class="section benefits" id="benefits">
     <div class="container benefits__grid">
