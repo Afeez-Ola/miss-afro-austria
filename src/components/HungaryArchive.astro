@@ -9,7 +9,7 @@ const description = de
   ? 'Fotos der Budapester Ausgabe von 2001 und Videos zu den Ungarn-Ausgaben 2007, 2024 und 2027.'
   : 'Photos from the 2001 Budapest edition and videos from the 2007, 2024 and 2027 Hungary editions.';
 const batchSize = 5;
-const photos = [
+const photos2001 = [
   [10, 'Contestants pose together around the stage throne', 'Teilnehmerinnen posieren gemeinsam am Thron auf der Bühne'],
   [3, 'A speaker addresses the audience beside a presenter', 'Ein Redner spricht neben einer Moderatorin zum Publikum'],
   [7, 'Contestants line up in patterned outfits', 'Teilnehmerinnen stehen in gemusterten Outfits nebeneinander'],
@@ -34,43 +34,77 @@ const photos = [
   [22, 'Contestants walk across the stage during the swimwear round', 'Teilnehmerinnen überqueren die Bühne während der Bademodenrunde'],
   [23, 'Contestants dance together on stage', 'Teilnehmerinnen tanzen gemeinsam auf der Bühne'],
 ] as const;
+const photos2024 = [
+  [1, "Contestants in their 2024 sashes pose by a gold limousine", "Teilnehmerinnen mit ihren Schärpen posieren vor einer goldenen Limousine"],
+  [4, "The winner adjusts her crown amid bouquets", "Die Siegerin richtet zwischen Blumensträußen ihre Krone"],
+  [8, "The winner and runners-up pose together after the awards", "Die Siegerin und die Zweit- und Drittplatzierten posieren nach der Preisverleihung"],
+  [2, "Two contestants walk the runway during the swimwear round", "Zwei Teilnehmerinnen laufen während der Bademodenrunde über den Laufsteg"],
+  [19, "The winner and runners-up display their awards", "Die Siegerin und die Zweit- und Drittplatzierten zeigen ihre Auszeichnungen"],
+  [3, "Three contestants pose together in the limousine", "Drei Teilnehmerinnen posieren gemeinsam in der Limousine"],
+  [5, "A contestant in a blue gown poses with a supporter holding an Ethiopia sign", "Eine Teilnehmerin im blauen Kleid posiert mit einem Unterstützer und einem Äthiopien-Schild"],
+  [6, "A contestant in a blue gown shakes hands with a guest", "Eine Teilnehmerin im blauen Kleid schüttelt einem Gast die Hand"],
+  [7, "The crowned winner holds a bouquet between two guests", "Die gekrönte Siegerin hält zwischen zwei Gästen einen Blumenstrauß"],
+  [9, "Close-up of the winner and her red-stone crown", "Nahaufnahme der Siegerin mit ihrer rot besetzten Krone"],
+  [10, "A group portrait with bouquets after the crowning", "Ein Gruppenporträt mit Blumensträußen nach der Krönung"],
+  [11, "The winner smiles beside a guest", "Die Siegerin lächelt neben einem Gast"],
+  [12, "The winner shares a laugh with a guest in a colourful headwrap", "Die Siegerin lacht mit einem Gast in einer farbenfrohen Kopfbedeckung"],
+  [13, "A portrait of the winner holding flowers", "Ein Porträt der Siegerin mit Blumen"],
+  [14, "The winner smiles with her crown, sash and bouquet", "Die Siegerin lächelt mit Krone, Schärpe und Blumenstrauß"],
+  [15, "A speaker addresses the audience during the awards", "Ein Redner spricht während der Preisverleihung zum Publikum"],
+  [16, "A wide view of the 2024 awards ceremony", "Ein Blick auf die Bühne während der Preisverleihung 2024"],
+  [17, "The first runner-up stands beside the crowned winner", "Die Zweitplatzierte steht neben der gekrönten Siegerin"],
+  [18, "Contestants pose on stage with their certificates", "Teilnehmerinnen posieren mit ihren Urkunden auf der Bühne"],
+  [20, "Contestants congratulate one another on stage", "Teilnehmerinnen gratulieren einander auf der Bühne"],
+  [21, "Contestants gather around the stage throne after the awards", "Teilnehmerinnen versammeln sich nach der Preisverleihung am Thron"],
+  [22, "The first runner-up receives congratulations", "Die Zweitplatzierte nimmt Glückwünsche entgegen"],
+] as const;
+const editions = [
+  { year: 2024, heading: 'Miss Afro Hungary 2024', folder: 'miss-afro-hungary-2024', photos: photos2024 },
+  { year: 2001, heading: 'Budapest, 2001', folder: 'miss-afro-hungary', photos: photos2001 },
+];
 ---
 
 <BaseLayout title={`${title} — Miss Afro Austria`} {description} {lang} alternateHref={de ? '/media/' : '/de/media/'}>
   <PageHero {lang} kicker={title} title="Miss Afro <em>Hungary.</em>" lede={description} breadcrumb={title} />
   <nav class="archive-editions section--paper" aria-label={de ? 'Ausgaben im Medienarchiv' : 'Media archive editions'}>
     <div class="container archive-editions__links">
-      <a class="btn btn--ink" href="#archive-title">2001</a>
+      <a class="btn btn--ink" href="#edition-2001">2001</a>
       <a class="btn btn--ink" href="#archive-2007-title">2007</a>
-      <a class="btn btn--ink" href="#archive-2024-title">2024</a>
+      <a class="btn btn--ink" href="#edition-2024">2024</a>
       <a class="btn btn--ink" href="#archive-2027-title">2027</a>
     </div>
   </nav>
   <section class="section section--paper" aria-labelledby="archive-title">
     <div class="container">
-      <h2 class="display" id="archive-title">Miss Afro Hungary 2001</h2>
-      <ul class="archive-grid" id="archive-photos" data-archive-photos data-batch-size={batchSize}>
-        {photos.map(([id, en, german], index) => {
-          const caption = de ? german : en;
-          const url = `/media/miss-afro-hungary/${String(id).padStart(2, '0')}.webp`;
-          return (
-            <li class:list={['archive-card', { 'archive-card--featured': index === 0 }]} hidden={index >= batchSize}>
-              <a href={url}>
-                <figure>
-                  <img src={url} alt={caption} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
-                  <figcaption>{caption}</figcaption>
-                </figure>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
-      <div class="archive-actions">
-        <button class="btn btn--ink" type="button" aria-controls="archive-photos" data-archive-more hidden>
-          {de ? 'Weitere Fotos anzeigen' : 'Show more photos'}
-        </button>
-      </div>
-      <noscript><style is:inline>#archive-photos > li[hidden] { display: list-item; }</style></noscript>
+      <h2 class="display" id="archive-title">{de ? 'Fotoarchiv' : 'Photo archive'}</h2>
+      {editions.map(({ year, heading, folder, photos }) => (
+        <section class="archive-edition" aria-labelledby={`edition-${year}`} data-archive-edition>
+          <h3 class="display" id={`edition-${year}`}>{heading}</h3>
+          {year === 2024 && <a href="#archive-2024-title">{de ? "Zu den Videos von 2024" : "Watch the 2024 videos"}</a>}
+          <ul class="archive-grid" id={`archive-photos-${year}`} data-archive-photos data-batch-size={batchSize}>
+            {photos.map(([id, en, german], index) => {
+              const caption = de ? german : en;
+              const url = `/media/${folder}/${String(id).padStart(2, '0')}.webp`;
+              return (
+                <li class:list={['archive-card', { 'archive-card--featured': index === 0 }]} hidden={index >= batchSize}>
+                  <a href={url}>
+                    <figure>
+                      <img src={url} alt={caption} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" class:list={{ "archive-image--centered": year === 2024 && id === 3 }} />
+                      <figcaption>{caption}</figcaption>
+                    </figure>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="archive-actions">
+            <button class="btn btn--ink" type="button" aria-controls={`archive-photos-${year}`} data-archive-more hidden>
+              {de ? 'Weitere Fotos anzeigen' : 'Show more photos'}
+            </button>
+          </div>
+        </section>
+      ))}
+      <noscript><style is:inline>[data-archive-photos] > li[hidden] { display: list-item; }</style></noscript>
       <dialog class="archive-viewer" aria-label={title} data-archive-viewer>
         <form method="dialog"><button class="btn btn--ink" autofocus>{de ? 'Schließen' : 'Close'}</button></form>
         <img alt="" data-archive-image />
@@ -102,7 +136,7 @@ const photos = [
   </section>
   <section class="section section--paper" aria-labelledby="archive-2024-title">
     <div class="container">
-      <h2 class="display" id="archive-2024-title">Miss Afro Hungary 2024</h2>
+      <h2 class="display" id="archive-2024-title">{de ? "Videos der Ausgabe 2024" : "Videos from the 2024 edition"}</h2>
       <div class="archive-video-grid">
         <div class="archive-video">
           <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
@@ -196,10 +230,11 @@ const photos = [
     });
   }
 
-  const grid = document.querySelector('[data-archive-photos]');
-  const more = document.querySelector('[data-archive-more]');
+  for (const edition of document.querySelectorAll('[data-archive-edition]')) {
+    const grid = edition.querySelector('[data-archive-photos]');
+    const more = edition.querySelector('[data-archive-more]');
+    if (!(grid instanceof HTMLElement) || !(more instanceof HTMLButtonElement)) continue;
 
-  if (grid instanceof HTMLElement && more instanceof HTMLButtonElement) {
     const batchSize = Number(grid.dataset.batchSize);
     more.hidden = false;
     more.addEventListener('click', () => {
@@ -214,12 +249,12 @@ const photos = [
   const image = viewer?.querySelector('[data-archive-image]');
   const caption = viewer?.querySelector('[data-archive-caption]');
 
-  if (viewer instanceof HTMLDialogElement && image instanceof HTMLImageElement && caption && grid) {
-    grid.addEventListener('click', (event) => {
+  if (viewer instanceof HTMLDialogElement && image instanceof HTMLImageElement && caption) {
+    document.addEventListener('click', (event) => {
       if (!(event instanceof MouseEvent) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      const link = event.target instanceof Element ? event.target.closest('[data-archive-photos] a') : null;
       const thumbnail = link?.querySelector('img');
-      if (!link || !thumbnail) return;
+      if (!(link instanceof HTMLAnchorElement) || !thumbnail) return;
       event.preventDefault();
       image.src = link.href;
       image.alt = thumbnail.alt;
@@ -246,6 +281,9 @@ const photos = [
     border-top: 1px solid var(--line-dark-strong);
   }
   h2[id^="archive-"] { scroll-margin-top: 7rem; }
+  .archive-edition { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  .archive-edition h3 { scroll-margin-top: 7rem; }
+  .archive-card img.archive-image--centered { object-position: center; }
   .archive-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
