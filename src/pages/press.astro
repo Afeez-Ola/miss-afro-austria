@@ -1,14 +1,13 @@
 ---
 import { Image } from 'astro:assets';
+import winner from '../assets/hungary-2024/winner.webp';
+import tiara from '../assets/hungary-2024/tiara.webp';
+import attire from '../assets/hungary-2024/attire.webp';
+import evening from '../assets/hungary-2024/evening.webp';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/content.css';
-import heroPortrait from '../assets/hero-portrait.webp';
-import aboutPortrait from '../assets/archive-portrait.webp';
-import ArchivePortraitCredit from '../components/ArchivePortraitCredit.astro';
-import posterApply from '../assets/poster-apply.jpg';
-import posterStory from '../assets/poster-story.jpg';
 import { site } from '../data/site.js';
 
 const description =
@@ -83,11 +82,11 @@ const description =
             <Icon name="arrowUpRight" size={16} />
           </a>
 
-          <a class="press-asset" href="/og.jpg" download="miss-afro-austria-2027-banner.jpg">
-            <img src="/og.jpg" alt="Miss Afro Austria 2027 banner" width="72" height="40" style="aspect-ratio: 16/10; object-fit: cover;" />
+          <a class="press-asset" href="/media/miss-afro-hungary-2024/08.webp" download="miss-afro-hungary-2024-finale.webp">
+            <img src="/media/miss-afro-hungary-2024/08.webp" alt="Miss Afro Hungary 2024 winner and runners-up" width="72" height="40" style="aspect-ratio: 16/10; object-fit: cover;" />
             <div>
-              <strong>Campaign Key Visual (JPG)</strong>
-              <span>1200 × 630 landscape press card</span>
+              <strong>2024 Archive Photo (WebP)</strong>
+              <span>2048 × 1152 finale photograph</span>
             </div>
             <Icon name="arrowUpRight" size={16} />
           </a>
@@ -112,27 +111,27 @@ const description =
       <div class="content-head">
         <div>
           <p class="kicker">Press imagery</p>
-          <h2 class="display" style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">Campaign <em>visuals.</em></h2>
+          <h2 class="display" style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">Archive <em>photography.</em></h2>
         </div>
-        <p class="lede">Approved editorial stills for press coverage and partner announcements.</p>
+        <p class="lede">Event photography from the Miss Afro Hungary 2024 edition.</p>
       </div>
 
       <div class="press-gallery">
         <figure class="press-photo">
-          <Image src={heroPortrait} alt="Miss Afro Austria 2027 campaign portrait" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
-          <figcaption>Campaign Portrait I · Vienna 2027</figcaption>
+          <Image src={winner} alt="The 2024 winner wearing her crown and holding flowers" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Winner’s portrait · Miss Afro Hungary 2024</figcaption>
         </figure>
         <figure class="press-photo">
-          <Image src={aboutPortrait} alt="Prissy Gomes wearing her Miss Afrique 2021 crown and sash" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
-          <figcaption><ArchivePortraitCredit /></figcaption>
+          <Image src={tiara} alt="The first runner-up receives her tiara" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Tiara presentation · Miss Afro Hungary 2024</figcaption>
         </figure>
         <figure class="press-photo">
-          <Image src={posterApply} alt="Applications open campaign poster" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
-          <figcaption>Applications Open · 2027</figcaption>
+          <Image src={attire} alt="A contestant dances on the runway in printed attire" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Runway performance · Miss Afro Hungary 2024</figcaption>
         </figure>
         <figure class="press-photo">
-          <Image src={posterStory} alt="Carrying the torch campaign poster" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
-          <figcaption>Carrying the Torch · Legacy</figcaption>
+          <Image src={evening} alt="A contestant poses in a teal evening gown" widths={[400, 720]} sizes="(max-width: 700px) 92vw, 24vw" format="webp" quality={86} />
+          <figcaption>Evening wear · Miss Afro Hungary 2024</figcaption>
         </figure>
       </div>
     </div>

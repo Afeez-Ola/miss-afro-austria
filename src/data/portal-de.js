@@ -6,8 +6,6 @@ export const portalDe = {
   "starts here.": "beginnt hier.",
   "A quiet place to tell your story, upload your photographs and follow your application through the 2027 season.": "Erzähle deine Geschichte, lade deine Fotos hoch und verfolge deine Bewerbung für die Saison 2027.",
   "Carrying the torch of excellence": "Die Fackel der Exzellenz weitertragen",
-  "Archive portrait of Prissy Gomes ·": "Archivporträt von Prissy Gomes ·",
-  "· cropped in display": "· Bildausschnitt",
   "Welcome back.": "Willkommen zurück.",
   "Sign in to continue your Miss Afro Austria 2027 application.": "Melde dich an, um deine Bewerbung für Miss Afro Austria 2027 fortzusetzen.",
   "Email address": "E-Mail-Adresse",

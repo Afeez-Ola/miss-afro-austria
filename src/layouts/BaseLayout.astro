@@ -7,7 +7,7 @@ import { site } from '../data/site.js';
 const {
   title = `${site.name} — ${site.tagline}`,
   description = 'Miss Afro Austria 2027 is a new chapter of African beauty, heritage and leadership in the heart of Europe. Applications close 28 February 2027.',
-  image = '/og.jpg',
+  image = '/media/miss-afro-hungary-2024/08.webp',
   noindex = false,
   schema,
   bodyClass = '',
@@ -79,9 +79,9 @@ const schemas = [organisation, ...extraSchemas];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Miss Afro Austria 2027 — the official mark on a deep plum background" />
+    <meta property="og:image:width" content="2048" />
+    <meta property="og:image:height" content="1152" />
+    <meta property="og:image:alt" content={lang === 'de' ? 'Siegerin und Platzierte von Miss Afro Hungary 2024' : 'Miss Afro Hungary 2024 winner and runners-up'} />
     <meta property="og:locale" content={lang === 'de' ? 'de_AT' : 'en_AT'} />
 
     <meta name="twitter:card" content="summary_large_image" />

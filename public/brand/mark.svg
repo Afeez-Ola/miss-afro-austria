@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <circle cx="256" cy="256" r="248" fill="#15071f" stroke="#d4ad66" stroke-width="8"/>
+  <circle cx="256" cy="256" r="229" fill="none" stroke="#d4ad66" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M206 149l-12-47 34 21 28-35 28 35 34-21-12 47z" fill="#d4ad66"/>
+  <path d="M206 160h100" stroke="#d4ad66" stroke-width="4"/>
+  <g fill="#f8efd8" text-anchor="middle" font-family="Georgia, serif">
+    <text x="256" y="215" font-size="35" letter-spacing="9">MISS</text>
+    <text x="256" y="304" font-size="100" font-style="italic">Afro</text>
+    <text x="256" y="366" font-size="36" letter-spacing="8">AUSTRIA</text>
+  </g>
+  <path d="M222 407h23m22 0h23" stroke="#d4ad66" stroke-width="2"/>
+  <path d="M256 402l5 5-5 5-5-5z" fill="#d4ad66"/>
+</svg>

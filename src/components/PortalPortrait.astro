@@ -1,1 +1,5 @@
-<img class="auth__portrait" src="/brand/portal-crowned-portrait.webp" width="1024" height="1205" alt="" />
+---
+import { Image } from 'astro:assets';
+import winner from '../assets/hungary-2024/winner.webp';
+---
+<Image class="auth__portrait" src={winner} alt="" widths={[480, 720, 960]} sizes="(max-width: 720px) 100vw, 45vw" format="webp" />

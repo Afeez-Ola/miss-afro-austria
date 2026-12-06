@@ -6,8 +6,8 @@ const { lang = 'en' } = Astro.props;
 const de = lang === 'de';
 const title = de ? 'Medienarchiv' : 'Media archive';
 const description = de
-  ? 'Fotos der Budapester Ausgabe von 2001 und Videos zu den Ungarn-Ausgaben 2007, 2024 und 2027.'
-  : 'Photos from the 2001 Budapest edition and videos from the 2007, 2024 and 2027 Hungary editions.';
+  ? 'Fotos der Ausgaben 2001 und 2024 sowie Videos zu den Ungarn-Ausgaben 2007, 2024 und 2027.'
+  : 'Photos from the 2001 and 2024 editions and videos from the 2007, 2024 and 2027 Hungary editions.';
 const batchSize = 5;
 const photos2001 = [
   [10, 'Contestants pose together around the stage throne', 'Teilnehmerinnen posieren gemeinsam am Thron auf der Bühne'],
@@ -136,7 +136,6 @@ const editions = [
       <div class="archive-video-grid">
         <div class="archive-video">
           <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="https://i.ytimg.com/vi/5uSr0oNuxsk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
             <span class="archive-video__play" aria-hidden="true">▶</span>
           </button>
           <iframe
@@ -158,7 +157,7 @@ const editions = [
       <div class="archive-video-grid">
         <div class="archive-video">
           <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="https://i.ytimg.com/vi/MOqKym5bXw8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <img src="/media/miss-afro-hungary-2024/16.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
             <span class="archive-video__play" aria-hidden="true">▶</span>
           </button>
           <iframe
@@ -173,7 +172,7 @@ const editions = [
         </div>
         <div class="archive-video">
           <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="https://i.ytimg.com/vi/2EjDBbVLGtg/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <img src="/media/miss-afro-hungary-2024/08.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
             <span class="archive-video__play" aria-hidden="true">▶</span>
           </button>
           <iframe
@@ -188,7 +187,7 @@ const editions = [
         </div>
         <div class="archive-video">
           <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="https://i.ytimg.com/vi/osEADhoU8h8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <img src="/media/miss-afro-hungary-2024/30.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
             <span class="archive-video__play" aria-hidden="true">▶</span>
           </button>
           <iframe
@@ -203,7 +202,7 @@ const editions = [
         </div>
         <div class="archive-video">
           <button type="button" class="archive-video__preview" aria-label={de ? 'Video abspielen' : 'Play video'} data-archive-play hidden>
-            <img src="https://i.ytimg.com/vi/ge0zQARyu7Q/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" />
+            <img src="/media/miss-afro-hungary-2024/01.webp" alt="" width="480" height="360" loading="lazy" decoding="async" />
             <span class="archive-video__play" aria-hidden="true">▶</span>
           </button>
           <iframe

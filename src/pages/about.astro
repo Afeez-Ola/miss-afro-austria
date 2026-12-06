@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import Pillars from '../components/Pillars.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import aboutPortrait from '../assets/story-portrait.webp';
+import aboutPortrait from '../assets/hungary-2024/tiara.webp';
 import { site } from '../data/site.js';
 
 const description =
@@ -15,7 +15,6 @@ const description =
 <BaseLayout
   title={`Our story — ${site.name}`}
   description={description}
-  image="/og.jpg"
 >
   <PageHero
     kicker="Our story"
@@ -37,14 +36,14 @@ const description =
         <figure class="about-story__portrait">
           <Image
             src={aboutPortrait}
-            alt="Illustrated campaign portrait of a crowned woman wearing West African kente"
+            alt="The first runner-up receives her tiara at Miss Afro Hungary 2024"
             widths={[360, 536, 760]}
             sizes="(max-width: 960px) 90vw, 34vw"
             format="webp"
             quality={86}
             loading="lazy"
           />
-          <figcaption class="about-story__caption">Miss Afro Austria 2027 · Campaign portrait</figcaption>
+          <figcaption class="about-story__caption">Miss Afro Hungary 2024</figcaption>
         </figure>
         <p class="about-story__mark">
           “Carrying the torch of excellence.”

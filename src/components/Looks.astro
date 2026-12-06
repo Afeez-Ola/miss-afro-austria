@@ -1,9 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import africanAttire from '../assets/look-1.webp';
-import casualWear from '../assets/look-2.webp';
-import swimwear from '../assets/look-3.webp';
-import eveningGown from '../assets/look-4.webp';
 import archivalAttire from '../assets/hungary-2024/attire.webp';
 import archivalCasual from '../assets/hungary-2024/casual.webp';
 import archivalSwimwear from '../assets/hungary-2024/swimwear.webp';
@@ -11,11 +7,9 @@ import archivalEvening from '../assets/hungary-2024/evening.webp';
 import { looks } from '../data/site.js';
 import { looksDe } from '../data/site-de.js';
 
-const { lang = 'en', archive = false } = Astro.props;
+const { lang = 'en' } = Astro.props;
 const isDe = lang === 'de';
-const images = archive
-  ? [archivalAttire, archivalCasual, archivalSwimwear, archivalEvening]
-  : [africanAttire, casualWear, swimwear, eveningGown];
+const images = [archivalAttire, archivalCasual, archivalSwimwear, archivalEvening];
 const items = isDe ? looksDe : looks;
 ---
 
@@ -39,7 +33,7 @@ const items = isDe ? looksDe : looks;
       </p>
     </div>
 
-    {archive && <p class="small"><a href={isDe ? '/de/media/#edition-2024' : '/media/#edition-2024'}>{isDe ? 'Archivfotos von Miss Afro Hungary 2024' : 'Archive photos from Miss Afro Hungary 2024'}</a></p>}
+    <p class="small"><a href={isDe ? '/de/media/#edition-2024' : '/media/#edition-2024'}>{isDe ? 'Archivfotos von Miss Afro Hungary 2024' : 'Archive photos from Miss Afro Hungary 2024'}</a></p>
     <div class="looks__grid" data-reveal>
       {
         items.map((look, index) => (

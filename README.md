@@ -171,8 +171,8 @@ with original high-resolution photography from a shoot:
 
 - `src/assets/hero-portrait.jpg` — portrait for the homepage hero (portrait crop)
 - `src/assets/about-portrait.jpg` — portrait for the story section
-- `src/assets/poster-story.jpg`, `poster-apply.jpg`, `poster-activation.jpg` — campaign gallery
-- `public/og.jpg` — 1200×630 social share image
+- `public/media/miss-afro-hungary-2024/` — event photography and social preview
+- `public/brand/mark.svg` — typographic brand seal
 - `public/brand/logo.png`, `logo.webp`, `logo-256.webp`, icons — official mark
 
 Keep the same filenames and the site will pick them up. Run `npm run build` afterwards.
